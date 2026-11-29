@@ -3233,5 +3233,5242 @@
     "centrality": "core"
    }
   ]
+ },
+ "e25": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Strive to overcome yourself and help bring about a higher type of human; treat present humanity as a bridge, not a goal.",
+    "argued_against": "complacent people content with humanity as it is",
+    "applies_to": "everyone who hears the teacher, especially exceptional individuals",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Stay faithful to the earth and this life; do not trust those who promise rewards in another world.",
+    "argued_against": "preachers of otherworldly hopes and an afterlife",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Honor the body as the seat of a deeper wisdom rather than despising it in favor of a separate soul.",
+    "argued_against": "despisers of the body",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Create your own values instead of obeying inherited tables of good and evil.",
+    "argued_against": "the 'good and just' who cling to old moral codes",
+    "applies_to": "creators and those seeking to become themselves",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Move from dutifully bearing burdens, through defiant refusal, to the innocent, playful creativity of a child.",
+    "argued_against": "the reverent spirit that only obeys 'thou shalt'",
+    "applies_to": "the spirit in its development",
+    "centrality": "passing"
+   },
+   {
+    "id": "m6",
+    "advice": "Affirm your life so completely that you would will every moment of it to recur endlessly.",
+    "argued_against": "those who curse life and the heavy spirit of gravity",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Avoid comfort, safety, and contentment as life's highest goals; do not become the smug, small, final kind of human.",
+    "argued_against": "people who seek only small happiness and sameness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Flee into solitude when the petty crowd and its celebrated performers sting and drain you.",
+    "argued_against": "the crowd of the marketplace and its showmen",
+    "applies_to": "people of depth worn down by society",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Overcome pity; do not let compassion for suffering drag you down or shame the one who suffers.",
+    "argued_against": "preachers of pity and the compassionate",
+    "applies_to": "the teacher and higher individuals",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Free yourself from revenge and resentment, including resentment against time and what has already happened.",
+    "argued_against": "preachers of equality driven by hidden vengefulness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Redeem the past by willing it, turning every 'it was' into 'thus I wanted it.'",
+    "argued_against": "the will's helpless rage against the past",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Love the far-off friend and future humanity more than the nearest neighbor.",
+    "argued_against": "love of neighbor as escape from oneself",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Be a friend who challenges, who can also be a worthy opponent, rather than a comforting flatterer.",
+    "argued_against": "soft, pitying friendship",
+    "applies_to": "friends",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Distrust the state as a new idol; real human life begins where the state ends.",
+    "argued_against": "worship of the state and the superfluous many it serves",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Learn to laugh and dance; defeat the spirit of heaviness with lightness.",
+    "argued_against": "gloomy, solemn seriousness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Give out of overflowing abundance, making gift-giving your highest virtue.",
+    "argued_against": "greedy, needy selfishness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Do not simply follow the teacher; leave him, find yourself, and even deny him.",
+    "argued_against": "disciples who believe without finding themselves",
+    "applies_to": "the teacher's followers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Die at the right time, making your death a fulfillment rather than lingering on.",
+    "argued_against": "those who cling to life too long",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m19",
+    "advice": "Marry only to create something higher than both partners, not out of loneliness or convenience.",
+    "argued_against": "marriages of two souls in poverty and comfort",
+    "applies_to": "those who wish to marry",
+    "centrality": "passing"
+   },
+   {
+    "id": "m20",
+    "advice": "Practice chastity only if it comes naturally to you; forced abstinence breeds worse vices.",
+    "argued_against": "forced, unnatural self-denial",
+    "applies_to": "those for whom chastity is difficult",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Do not expect rewards for virtue; let your virtue be your own self, not payment.",
+    "argued_against": "the virtuous who want to be paid",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Become hard and seek what is difficult, as a creator must.",
+    "argued_against": "softness and yielding",
+    "applies_to": "creators",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m23",
+    "advice": "Value struggle and courage; love peace mainly as preparation for new struggles.",
+    "argued_against": "long, comfortable peace",
+    "applies_to": "seekers of knowledge as warriors",
+    "centrality": "passing"
+   },
+   {
+    "id": "m24",
+    "advice": "Distrust scholars and poets who merely reflect, embellish, or chew on others' thoughts.",
+    "argued_against": "scholars and poets",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m25",
+    "advice": "Reject those who preach that life is only suffering and should be renounced.",
+    "argued_against": "preachers of death",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e26": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Face honestly the basic question of whether life is worth living before other philosophical questions.",
+    "argued_against": "abstract philosophical problems treated as more important",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Do not respond to life's absurdity by killing yourself; that accepts the absurd instead of defying it.",
+    "argued_against": "suicide as a solution",
+    "applies_to": "those who feel life's absurdity",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Avoid leaping into hope or faith that dissolves the absurd into a transcendent meaning.",
+    "argued_against": "existential thinkers who take a leap toward the divine or the irrational",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Keep the absurd alive by staying lucidly aware of the gap between your longing for meaning and the silent world.",
+    "argued_against": "evasion through habit or illusion",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Live without appeal, refusing consolations that reason cannot verify.",
+    "argued_against": "religious and metaphysical consolation",
+    "applies_to": "the absurd person",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Hold a constant revolt against your condition; this defiance gives life its value.",
+    "argued_against": "resignation",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Value the inner freedom that comes from no longer believing in a future purpose or eternity.",
+    "argued_against": "living for future goals or eternal ends",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Live as fully and intensely as possible, valuing quantity and richness of experience over a hoped-for quality.",
+    "argued_against": "scales of value derived from beyond life",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Accept only what you can actually know, and refuse to claim more than reason can establish.",
+    "argued_against": "thinkers who claim unity or deify the irrational",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Do not let hope for tomorrow pull you away from the present.",
+    "argued_against": "hope in a later life or future meaning",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Keep the certainty of death in view, letting it sharpen rather than cancel your life.",
+    "argued_against": "hiding from death",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Notice when routine breaks and weariness arises; use that moment to awaken to consciousness.",
+    "argued_against": "mechanical daily habit",
+    "applies_to": "people living by routine",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Look to the seducer, the actor, and the conqueror as models of living lucidly in the moment, without judging them.",
+    "argued_against": "moralizing condemnation",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Take responsibility for your actions even without moral rules handed down from above.",
+    "argued_against": "the belief that absurdity means nothing matters",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Create art that describes experience rather than explains it, without hoping it will last forever.",
+    "argued_against": "art or novels that end in consoling hope",
+    "applies_to": "artists and creators",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Scorn the fate you cannot change; defiance can overcome it.",
+    "argued_against": "despair and submission",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Imagine the eternally toiling laborer happy: find fulfillment in the struggle itself, not in its outcome.",
+    "argued_against": "the idea that futile labor must mean misery",
+    "applies_to": "all who face repetitive, pointless toil",
+    "centrality": "core"
+   }
+  ]
+ },
+ "e27": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Look inside yourself and ask whether you must write; if so, build your whole life around that need.",
+    "argued_against": "seeking validation from others",
+    "applies_to": "a young aspiring poet",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Stop sending your work to critics and editors for judgment; no one outside can advise you.",
+    "argued_against": "reliance on outside approval",
+    "applies_to": "a young aspiring poet",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Write about your own life, sorrows, desires, and memories rather than common forms like love poems.",
+    "argued_against": "conventional, overused subjects",
+    "applies_to": "beginning writers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "If daily life seems poor, blame yourself for not being poet enough to draw out its riches.",
+    "argued_against": "blaming one's surroundings",
+    "applies_to": "writers who feel their lives are dull",
+    "centrality": "passing"
+   },
+   {
+    "id": "m5",
+    "advice": "Love your solitude and bear the pain it causes, since it helps you grow.",
+    "argued_against": "escaping into superficial company",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Be patient with what is unresolved; love the questions themselves and gradually live your way into answers.",
+    "argued_against": "demanding answers too soon",
+    "applies_to": "a young person full of doubts",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Trust what is difficult, and hold to it, since nearly everything serious is hard.",
+    "argued_against": "conventional easy solutions",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Let your work ripen patiently like a tree, without counting time or forcing results.",
+    "argued_against": "impatience",
+    "applies_to": "artists",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Read as little criticism as possible; approach works of art through love, not commentary.",
+    "argued_against": "aesthetic critics",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Do not let irony dominate you; go to the depth of things where irony cannot reach.",
+    "argued_against": "habitual irony",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Accept great sadness as a moment when something new enters you, rather than fleeing it.",
+    "argued_against": "distracting oneself from sorrow",
+    "applies_to": "people in grief or sadness",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Consider that your fears may be things in need of your love and help.",
+    "argued_against": "fleeing what frightens us",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Treat love as the hardest task, requiring long preparation; young people should not throw themselves into it prematurely.",
+    "argued_against": "hasty merging of young lovers",
+    "applies_to": "young people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Regard sexuality as serious and beautiful, not shameful, and experience it maturely.",
+    "argued_against": "conventional shame and misuse of sex",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Let love be two solitudes that protect, border, and greet each other.",
+    "argued_against": "love as total fusion",
+    "applies_to": "partners",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Do not let social convention decide how you live; find your own way.",
+    "argued_against": "conventions and easy social answers",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Stay close to nature and its small, unnoticed things.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Train your doubt so it questions wisely and becomes a useful tool.",
+    "argued_against": "self-destructive doubt",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m19",
+    "advice": "Keep only a few books that matter and return to them repeatedly.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m20",
+    "advice": "Even if you never write again, turning inward will still have made your life worthwhile.",
+    "argued_against": "none",
+    "applies_to": "the young poet",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Even in a profession hostile to inner life, preserve your solitude within it.",
+    "argued_against": "despair over one's work situation",
+    "applies_to": "someone in a confining career such as the military",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Do not assume the advisor's calm words come from an easy life; he struggles too.",
+    "argued_against": "idealizing the advisor",
+    "applies_to": "the young poet",
+    "centrality": "passing"
+   },
+   {
+    "id": "m23",
+    "advice": "Think of the deity as something coming in the future, which we help build, rather than something lost.",
+    "argued_against": "mourning a lost faith",
+    "applies_to": "those who have lost belief",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e28": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Cultivate your own garden: focus on practical, productive work close to home.",
+    "argued_against": "endless speculation about the world's meaning",
+    "applies_to": "everyone after life's disasters",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Reject the doctrine that everything happens for the best in the best possible world.",
+    "argued_against": "the tutor's optimistic philosophy",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Work, because labor keeps away boredom, vice, and poverty.",
+    "argued_against": "idleness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Avoid fruitless metaphysical arguing; it does not reduce suffering.",
+    "argued_against": "philosophers who reason endlessly",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Do not embrace bleak pessimism either; it offers no better guide than blind optimism.",
+    "argued_against": "the cynical scholar's view that all is evil",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Distrust religious authorities' hypocrisy, fanaticism, and cruelty.",
+    "argued_against": "inquisitors and corrupt clergy",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "See war as senseless butchery, however rulers glorify it.",
+    "argued_against": "rulers and armies who celebrate war",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Do not expect wealth or luxury to make you happy.",
+    "argued_against": "the rich, jaded aristocrat",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Avoid pride in noble birth and social rank.",
+    "argued_against": "the snobbish nobleman who forbids his sister's marriage",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Stay out of politics and court intrigue; tend your own affairs.",
+    "argued_against": "involvement in affairs of state",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Recognize that nearly everyone suffers; do not assume others are happy.",
+    "argued_against": "the belief in widespread happiness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Learn from actual experience rather than from received theory.",
+    "argued_against": "dogmatic teaching",
+    "applies_to": "the young and naive",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Value simple kindness to strangers, like the humble traveler who helps the needy.",
+    "argued_against": "cruelty and indifference of the respectable",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Recognize that luxury goods are bought with the brutal suffering of enslaved people.",
+    "argued_against": "colonial slavery",
+    "applies_to": "consumers of colonial goods",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Beware swindlers and flatterers in fashionable society who exploit naive outsiders.",
+    "argued_against": "polished urban society",
+    "applies_to": "naive travelers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Do not let sophistication make you incapable of enjoying anything.",
+    "argued_against": "the bored connoisseur who despises everything",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Do not abandon a peaceful, sufficient life out of vanity or desire for more.",
+    "argued_against": "restless ambition",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Live in a small community where each contributes their own skills to shared work.",
+    "argued_against": "none",
+    "applies_to": "the household at the end",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e29": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Pursue moral improvement by listing virtues, focusing on one each week, and marking daily faults in a little book.",
+    "argued_against": "relying on good intentions alone",
+    "applies_to": "anyone seeking moral perfection",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Be industrious: waste no time and always be doing something useful.",
+    "argued_against": "idleness",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Be frugal: spend only on what benefits others or yourself, and waste nothing.",
+    "argued_against": "extravagance",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Eat not to dullness and drink not to intoxication.",
+    "argued_against": "heavy drinking common among workers",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Speak only what benefits others or yourself; avoid trifling conversation.",
+    "argued_against": "idle chatter and joking",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m6",
+    "advice": "Keep order: give everything its place and each part of your business its time, following a daily schedule.",
+    "argued_against": "disorganization",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Resolve to do what you ought, and do without fail what you resolve.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m8",
+    "advice": "Be sincere and just: use no hurtful deceit and wrong no one.",
+    "argued_against": "deceit and injury",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Avoid extremes, and refrain from resenting injuries as much as you think they deserve.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Keep your body, clothes, and home clean.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Stay calm about trifles and unavoidable accidents.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Use sex rarely, for health or children, never to dullness or harming anyone's peace or reputation.",
+    "argued_against": "youthful indiscretions",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Practice humility by imitating the great moral teachers of the past.",
+    "argued_against": "pride",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Avoid blunt contradiction and dogmatic words; phrase opinions modestly, saying 'I imagine' or 'it appears to me.'",
+    "argued_against": "disputatious, argumentative habits",
+    "applies_to": "anyone wishing to persuade",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Make sure you are seen to be industrious and frugal, to build credit and reputation.",
+    "argued_against": "none",
+    "applies_to": "a young tradesman",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Form clubs with friends for mutual improvement, discussing questions of morals, politics, and science.",
+    "argued_against": "none",
+    "applies_to": "ambitious young people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Launch public projects as the idea of a group of friends, not your own, to avoid envy.",
+    "argued_against": "self-promotion",
+    "applies_to": "people organizing civic improvements",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Organize voluntary civic institutions such as libraries, fire companies, and hospitals through collective subscription.",
+    "argued_against": "none",
+    "applies_to": "citizens",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Educate yourself by reading widely and improve your writing by imitating good models.",
+    "argued_against": "none",
+    "applies_to": "young people with little schooling",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Eat simple food to save money and time for books and study.",
+    "argued_against": "none",
+    "applies_to": "a young apprentice",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Win over an opponent by asking to borrow something from them.",
+    "argued_against": "none",
+    "applies_to": "dealing with a rival",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Treat your mistakes as errors to correct in later conduct.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m23",
+    "advice": "Pay your debts promptly and build a reputation for honesty in business.",
+    "argued_against": "none",
+    "applies_to": "tradesmen",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m24",
+    "advice": "Beware how easily reason finds excuses for doing whatever you already want.",
+    "argued_against": "self-serving rationalization",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e30": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Recognize that life is long enough if used well; we make it short by wasting it.",
+    "argued_against": "the common complaint that nature gives us too little time",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Guard your time more carefully than your money, and do not let others take it from you.",
+    "argued_against": "people who freely give away their time",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Avoid being consumed by busy pursuits such as ambition, business, and pleasure.",
+    "argued_against": "the preoccupied",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Devote your leisure to philosophy and to the company of the great thinkers of the past.",
+    "argued_against": "the preoccupied who neglect wisdom",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Do not postpone living until retirement or old age.",
+    "argued_against": "those who plan to live well later",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Live now; waiting on tomorrow loses today.",
+    "argued_against": "constant planning and expectation",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Avoid trivial scholarly pursuits, such as obscure historical questions with no bearing on life.",
+    "argued_against": "pedantic antiquarians",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m8",
+    "advice": "Avoid busy idleness: excessive grooming, banquets, collecting, and luxurious amusements.",
+    "argued_against": "the idle rich",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Do not chase public office and honors; even the most powerful longed for leisure.",
+    "argued_against": "ambitious politicians",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Value the past as a secure possession, reviewed calmly by those with clear consciences.",
+    "argued_against": "the busy whose guilt prevents looking back",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Withdraw from demanding public duties toward a quieter, reflective life.",
+    "argued_against": "endless public service",
+    "applies_to": "a high official in charge of the grain supply",
+    "centrality": "core"
+   },
+   {
+    "id": "m12",
+    "advice": "Do not judge a life's length by gray hair or years; someone may have existed long but lived little.",
+    "argued_against": "measuring life by age",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Stop spending your life on others' agendas, clients, and social calls.",
+    "argued_against": "those devoted to patrons and obligations",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Be ready to meet death calmly, as the wise do.",
+    "argued_against": "the busy who fear and cling to life",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Do not depend on fortune's gifts; what fortune gives brings anxiety about losing it.",
+    "argued_against": "relying on wealth and success",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Avoid working until death so that busyness is all that is remembered of you.",
+    "argued_against": "those who refuse to stop working in old age",
+    "applies_to": "the elderly",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e31": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Study philosophy at every age; it is never too early or too late to care for your soul.",
+    "argued_against": "the idea that philosophy is for one stage of life",
+    "applies_to": "young and old alike",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Believe the gods are blessed and immortal, but reject popular beliefs that they punish or reward humans.",
+    "argued_against": "common religious opinions",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Accept that death is nothing to us, since where death is, we are not.",
+    "argued_against": "fear of death",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Seek the most pleasant time, not the longest life, neither craving life nor fleeing it.",
+    "argued_against": "craving immortality",
+    "applies_to": "the wise",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Do not say it is better never to be born; if serious, one would leave life.",
+    "argued_against": "pessimistic sayings about life",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m6",
+    "advice": "Sort desires into natural and necessary, merely natural, and empty ones, and act accordingly.",
+    "argued_against": "unexamined desire",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Aim at bodily health and peace of mind as the goal of a happy life.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Choose pleasures carefully; sometimes forgo pleasure or accept pain for a greater good.",
+    "argued_against": "grasping every pleasure",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Value self-sufficiency and learn to be content with little.",
+    "argued_against": "luxury",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Accustom yourself to plain food, which pleases as much as costly fare and keeps you healthy.",
+    "argued_against": "extravagant dining",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Understand pleasure as freedom from bodily pain and mental disturbance, not drinking, feasting, or sensuality.",
+    "argued_against": "those who misrepresent the teaching as indulgence",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Value practical wisdom most; one cannot live pleasantly without living wisely, honorably, and justly.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m13",
+    "advice": "Reject belief in an all-controlling fate; even myths about the gods are better than that.",
+    "argued_against": "natural philosophers who teach necessity",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Do not treat chance as a god; better to fail through good reasoning than succeed by luck.",
+    "argued_against": "the many who worship fortune",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Remember the future is neither wholly ours nor wholly beyond us.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Meditate on these teachings day and night, alone and with a like-minded companion.",
+    "argued_against": "none",
+    "applies_to": "the letter's recipient",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e32": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Revere the deity as the starting point of knowledge and wisdom.",
+    "argued_against": "fools who despise wisdom and instruction",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Seek wisdom and understanding more eagerly than silver or gold.",
+    "argued_against": "those who chase only wealth",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Listen to your parents' instruction and accept their discipline.",
+    "argued_against": "rebellious, scoffing children",
+    "applies_to": "sons and young people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Avoid the seductive adulterous woman; her path leads to ruin and death.",
+    "argued_against": "the adulteress",
+    "applies_to": "young men",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Work diligently like the ant and avoid laziness, which brings poverty.",
+    "argued_against": "the sluggard",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Guard your tongue: speak few, gentle words, since a soft answer turns away anger.",
+    "argued_against": "the quarrelsome and the babbler",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Refuse to join violent people who ambush others for loot.",
+    "argued_against": "gangs of sinners",
+    "applies_to": "young people being enticed",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Do not be wise in your own eyes; welcome correction and rebuke.",
+    "argued_against": "the proud fool who hates reproof",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Trust the deity wholeheartedly instead of leaning on your own understanding.",
+    "argued_against": "self-reliance",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Do not put up security for a stranger's or neighbor's debts.",
+    "argued_against": "rash pledges",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Be generous to the poor and never oppress them.",
+    "argued_against": "those who exploit the poor",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Use honest weights and measures in trade.",
+    "argued_against": "dishonest merchants",
+    "applies_to": "traders",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Avoid pride, which comes before destruction; value humility.",
+    "argued_against": "the arrogant",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Discipline your children firmly, including physical correction, so they learn the right way.",
+    "argued_against": "parents who withhold discipline",
+    "applies_to": "parents",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Avoid drunkenness and gluttony, which lead to poverty and misery.",
+    "argued_against": "drunkards and gluttons",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Prefer a good name and reputation over great riches.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Avoid hot-tempered and quarrelsome people, and do not befriend them.",
+    "argued_against": "angry, contentious people",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Do not envy wicked people or desire their company.",
+    "argued_against": "the wicked who prosper",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Make plans with many advisers rather than alone.",
+    "argued_against": "acting without counsel",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Avoid gossips and talebearers, who separate close friends.",
+    "argued_against": "gossips",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m21",
+    "advice": "Never lie or bear false witness.",
+    "argued_against": "liars and false witnesses",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m22",
+    "advice": "Do not gloat when your enemy falls; feed him if he is hungry.",
+    "argued_against": "vengefulness",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m23",
+    "advice": "Do not move old boundary markers to take others' land.",
+    "argued_against": "land grabbers",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m24",
+    "advice": "Value a capable, hardworking, wise wife more than jewels.",
+    "argued_against": "the nagging, quarrelsome wife",
+    "applies_to": "husbands",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m25",
+    "advice": "Speak up for those who cannot defend themselves and judge the poor fairly.",
+    "argued_against": "rulers who drink and pervert justice",
+    "applies_to": "kings and rulers",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e33": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Recognize that toil, wealth, pleasure, and even wisdom are fleeting vapor under the sun.",
+    "argued_against": "belief that achievements bring lasting gain",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Enjoy eating, drinking, and satisfaction in your work as gifts from the deity.",
+    "argued_against": "endless striving without enjoyment",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Revere the deity and keep the commandments; this is the whole duty of humanity.",
+    "argued_against": "none",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Accept that everything has its season, such as times to weep and laugh, to mourn and dance.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Accept that you cannot fully grasp the deity's work or know what comes after you.",
+    "argued_against": "the wise who claim to understand everything",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Do not love money; those who love wealth are never satisfied.",
+    "argued_against": "hoarders",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Prefer one handful with tranquility to two handfuls with toil and chasing wind.",
+    "argued_against": "overwork driven by envy",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m8",
+    "advice": "Value companionship, since two are better than one in work and hardship.",
+    "argued_against": "the lonely, endless worker",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Make no rash vows to the deity, and fulfill promptly the vows you make.",
+    "argued_against": "fools who offer careless sacrifices",
+    "applies_to": "worshippers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Let your words be few before the deity.",
+    "argued_against": "many careless words",
+    "applies_to": "worshippers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Value wisdom over folly, even though it cannot save you from death.",
+    "argued_against": "fools",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Avoid being overly righteous or overly wicked; avoid extremes.",
+    "argued_against": "self-destructive extremes",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Do not be quick to anger, which lodges in the hearts of fools.",
+    "argued_against": "hot-tempered fools",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Do not ask why former days were better than these.",
+    "argued_against": "nostalgia",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Consider death; a house of mourning teaches more than a house of feasting.",
+    "argued_against": "constant revelry",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Whatever work you do, do it with full strength, since there is no work in the grave.",
+    "argued_against": "none",
+    "applies_to": "the living",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Enjoy life with the spouse you love throughout your brief days.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Be careful with rulers: obey the king and do not curse him even privately.",
+    "argued_against": "rash defiance of authority",
+    "applies_to": "subjects of a king",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Ignore every rumor of what others say about you; you have also spoken ill of others.",
+    "argued_against": "overreacting to gossip",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m20",
+    "advice": "Invest and give widely, and sow without waiting for perfect weather, since you cannot foresee outcomes.",
+    "argued_against": "overcaution",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Rejoice in your youth, yet remember you will be judged for what you do.",
+    "argued_against": "none",
+    "applies_to": "the young",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Remember your creator in youth, before the troubles of old age come.",
+    "argued_against": "none",
+    "applies_to": "the young",
+    "centrality": "passing"
+   },
+   {
+    "id": "m23",
+    "advice": "Beware endless study; there is no end to making books, and much study wearies the body.",
+    "argued_against": "excessive scholarship",
+    "applies_to": "students",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e34": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Value humility, mourning, meekness, hunger for righteousness, mercy, purity of heart, and peacemaking; such people are blessed.",
+    "argued_against": "none",
+    "applies_to": "the teacher's disciples and the crowds",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Rejoice when persecuted or insulted for righteousness, since your reward is great.",
+    "argued_against": "none",
+    "applies_to": "followers who are persecuted",
+    "centrality": "passing"
+   },
+   {
+    "id": "m3",
+    "advice": "Let your good deeds be seen so that others praise the heavenly father.",
+    "argued_against": "hiding one's light",
+    "applies_to": "disciples",
+    "centrality": "passing"
+   },
+   {
+    "id": "m4",
+    "advice": "Live with a righteousness greater than the religious scholars', fulfilling the law's deeper intent.",
+    "argued_against": "the religious scholars and strict legalists",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Do not hold anger or insult others; reconcile with your brother before offering gifts at the altar.",
+    "argued_against": "the view that only murder is forbidden",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Avoid lustful looking, not just adultery; remove whatever causes you to sin.",
+    "argued_against": "a merely outward view of adultery",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m7",
+    "advice": "Do not divorce your wife except for sexual immorality.",
+    "argued_against": "easy divorce by certificate",
+    "applies_to": "husbands",
+    "centrality": "passing"
+   },
+   {
+    "id": "m8",
+    "advice": "Do not swear oaths at all; let your yes be yes and your no be no.",
+    "argued_against": "swearing by heaven, earth, or the city",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Do not retaliate against evil; turn the other cheek, give your cloak, and go the extra mile.",
+    "argued_against": "eye-for-an-eye retaliation",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m10",
+    "advice": "Love your enemies and pray for those who persecute you.",
+    "argued_against": "loving only those who love you",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m11",
+    "advice": "Give to the needy in secret, not to be praised by others.",
+    "argued_against": "hypocrites who announce their charity",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Pray privately and simply, without heaping up empty phrases.",
+    "argued_against": "hypocrites praying on street corners and babbling outsiders",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Forgive others their wrongs, so that your heavenly father forgives you.",
+    "argued_against": "unforgiveness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "When fasting, wash and groom yourself so no one notices.",
+    "argued_against": "hypocrites who look gloomy to show off",
+    "applies_to": "those who fast",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Store up treasures in heaven rather than on earth, where moth and rust destroy.",
+    "argued_against": "hoarding earthly wealth",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "You cannot serve both the deity and money; choose the deity.",
+    "argued_against": "divided loyalty to wealth",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Do not worry about food, clothing, or tomorrow; seek first the deity's kingdom and righteousness.",
+    "argued_against": "anxious striving like outsiders",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m18",
+    "advice": "Do not judge others; remove the plank from your own eye first.",
+    "argued_against": "hypocritical judging",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Do not give what is holy to dogs or throw pearls before pigs.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m20",
+    "advice": "Ask, seek, and knock in prayer, trusting the father to give good gifts.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m21",
+    "advice": "Treat others as you would want them to treat you.",
+    "argued_against": "none",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m22",
+    "advice": "Enter through the narrow gate and hard road that lead to life.",
+    "argued_against": "the wide, easy road many follow",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m23",
+    "advice": "Beware false prophets; recognize them by their fruits.",
+    "argued_against": "false prophets in sheep's clothing",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m24",
+    "advice": "Do the father's will rather than merely calling the teacher 'Lord.'",
+    "argued_against": "those who profess but do not obey",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m25",
+    "advice": "Hear and act on these words, like a wise builder setting a house on rock.",
+    "argued_against": "the foolish builder on sand",
+    "applies_to": "all who hear",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e35": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Examine yourself and others constantly; a life without such examination is not worth living.",
+    "argued_against": "the unexamined life",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Recognize the limits of your knowledge and never claim wisdom you lack.",
+    "argued_against": "those who think they know what they don't",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Care for your soul and virtue more than wealth, reputation, or bodily concerns.",
+    "argued_against": "citizens who chase money and honors",
+    "applies_to": "fellow citizens",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Do not fear death; no one knows whether it is an evil, and it may be a blessing.",
+    "argued_against": "the presumption that death is the greatest evil",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Never commit injustice, even at the risk of death; stay at your post as a soldier would.",
+    "argued_against": "weighing life and death above right and wrong",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Obey the deity rather than the city when they conflict, and keep philosophizing even if ordered to stop.",
+    "argued_against": "a court that would silence him",
+    "applies_to": "the speaker and his judges",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Do not try to sway judges with weeping relatives and pleas; argue from truth and justice.",
+    "argued_against": "defendants who beg for mercy",
+    "applies_to": "defendants and jurors",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Question those reputed wise, such as politicians, poets, and craftsmen, to test their claims.",
+    "argued_against": "reputation-based authority",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Speak plainly and truthfully rather than with polished rhetoric.",
+    "argued_against": "clever speakers and accusers",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Understand that a good person cannot truly be harmed by a worse one, in life or death.",
+    "argued_against": "fear of accusers",
+    "applies_to": "good people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Remember that escaping wickedness is harder than escaping death.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Refuse unjust orders from those in power, even when it endangers you.",
+    "argued_against": "rulers demanding unjust acts",
+    "applies_to": "citizens under any regime",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "If you would fight for justice, act as a private person rather than in public office, to survive.",
+    "argued_against": "political careers",
+    "applies_to": "those who truly fight for justice",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Heed the inner warning voice that holds you back from wrongdoing.",
+    "argued_against": "none",
+    "applies_to": "the speaker",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Do not take fees for teaching or conversing about virtue.",
+    "argued_against": "paid teachers of rhetoric and wisdom",
+    "applies_to": "teachers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Do not silence critics by killing them; improve yourselves instead.",
+    "argued_against": "the jurors who condemn him",
+    "applies_to": "the city's citizens",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Rebuke your children if they care for money before virtue.",
+    "argued_against": "none",
+    "applies_to": "the jurors, regarding the speaker's sons",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e36": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Seek wisdom through your own lived experience rather than through any teacher's doctrine.",
+    "argued_against": "following teachers and doctrines",
+    "applies_to": "seekers",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Understand that knowledge can be taught, but wisdom cannot be passed on in words.",
+    "argued_against": "reliance on teachings",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m3",
+    "advice": "Learn from the river: listen patiently, and see that past, present, and future are one.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Listen attentively and openly, without judgment, as the ferryman does.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Avoid extreme self-denial as a path to enlightenment; it only escapes the self temporarily.",
+    "argued_against": "ascetic wanderers",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Avoid getting lost in wealth, gambling, and pleasure, which lead to emptiness and disgust.",
+    "argued_against": "the worldly, childlike people",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Do not cling to a goal; excessive seeking prevents finding.",
+    "argued_against": "the restless seeker",
+    "applies_to": "seekers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Love the world and all beings rather than despise or explain it.",
+    "argued_against": "contempt for the world",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "See the unity of all things; each being contains the whole.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m10",
+    "advice": "Value things and experiences over words and thoughts, which distort.",
+    "argued_against": "excess of words",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Find the self within, not through rituals, sacrifices, or prayers.",
+    "argued_against": "priestly rituals and sacrifices",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Let your children make their own mistakes; you cannot spare them their path.",
+    "argued_against": "protective parental control",
+    "applies_to": "parents",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Cultivate the abilities to think, wait, and fast.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Treat business and money as a game, without letting them master you.",
+    "argued_against": "anxious traders",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Learn the art of love from an experienced teacher of it.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Accept despair and error as necessary stages on the road to wisdom.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Value simple, humble work, such as ferrying travelers.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e37": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "See with the heart, since what is essential is invisible to the eye.",
+    "argued_against": "adults who see only surfaces",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Take lasting responsibility for whatever you have tamed or bonded with.",
+    "argued_against": "people who forget this truth",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Recognize that the time you spend on something is what makes it important.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Form friendships patiently, through regular meetings, rituals, and growing closeness.",
+    "argued_against": "people who buy things ready-made and so have no friends",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Avoid the adult obsession with numbers, figures, possessions, and ownership.",
+    "argued_against": "grown-ups and the businessman who counts stars",
+    "applies_to": "adults",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Avoid vanity, empty power, and drinking to forget shame.",
+    "argued_against": "the king, the conceited man, the drunkard",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Pull up dangerous weeds while small, before they take over.",
+    "argued_against": "neglect and procrastination",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m8",
+    "advice": "Judge yourself before others; it is harder and true wisdom.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Judge loved ones by their actions rather than their words.",
+    "argued_against": "none",
+    "applies_to": "people in love",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Keep the imagination of childhood instead of adults' literal-mindedness.",
+    "argued_against": "grown-ups who see only a hat",
+    "applies_to": "adults",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Give orders only that can be reasonably obeyed.",
+    "argued_against": "unreasonable authority",
+    "applies_to": "those with authority",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Value what you love as unique because of your care, even among thousands like it.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Look for hidden beauty; something unseen gives value, like a well hidden in the desert.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Do not rush or save time with shortcuts; spend time on meaningful things.",
+    "argued_against": "the merchant's time-saving pills and hurried travelers",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Accept that the sorrow of parting is worth the bond, which leaves lasting memories.",
+    "argued_against": "none",
+    "applies_to": "friends who part",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Be faithful to your duties and useful to what you care for.",
+    "argued_against": "useless ownership",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Do not judge ideas by the clothes or appearance of the one presenting them.",
+    "argued_against": "adults who dismissed the astronomer in foreign dress",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e38": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Face honestly the question of what meaning your life has that death will not destroy, instead of pushing it aside.",
+    "argued_against": "people who live on without ever asking why they live",
+    "applies_to": "anyone, especially in middle age when success no longer satisfies",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Do not expect experimental science or abstract philosophy to tell you why you live; they answer other questions.",
+    "argued_against": "scholars and thinkers who claim science or philosophy can give life its meaning",
+    "applies_to": "educated people looking for meaning",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Do not hide from the question of meaning through ignorance or by chasing pleasure.",
+    "argued_against": "people of the wealthy class who escape despair through ignorance or enjoyment",
+    "applies_to": "people of the author's own privileged class",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Do not take your own life out of despair, and do not drift on in weak passivity while believing life is meaningless.",
+    "argued_against": "suicide as the logical answer to meaninglessness; living on out of mere weakness",
+    "applies_to": "those who have concluded that life is empty",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Avoid writing and working for fame, money, and praise; vanity corrupts those who think they teach others.",
+    "argued_against": "writers and artists who believed they were teachers of humanity while serving their own vanity",
+    "applies_to": "writers, artists, and intellectuals",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Do not trust a faith in progress as an answer to how you should live.",
+    "argued_against": "the educated belief that progress itself gives life meaning",
+    "applies_to": "educated people of the author's time",
+    "centrality": "passing"
+   },
+   {
+    "id": "m7",
+    "advice": "Learn from the faith of ordinary working people, who find meaning in life and meet suffering and death calmly.",
+    "argued_against": "the educated elite who regard common people as ignorant",
+    "applies_to": "people of the privileged and educated classes",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Recognize that faith, not reason alone, is what makes it possible to live.",
+    "argued_against": "the view that reason alone can sustain life",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Seek a link between your finite life and the infinite; knowing the deity and truly living are the same thing.",
+    "argued_against": "a life lived only for the finite self",
+    "applies_to": "anyone seeking meaning",
+    "centrality": "core"
+   },
+   {
+    "id": "m10",
+    "advice": "Live according to the will of the one who sent you into the world rather than for your own desires.",
+    "argued_against": "living for personal pleasure and gain",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m11",
+    "advice": "Give up an idle, parasitic life and live simply by your own work, like the working people.",
+    "argued_against": "the idle life of the wealthy class supported by others' labor",
+    "applies_to": "the privileged classes",
+    "centrality": "core"
+   },
+   {
+    "id": "m12",
+    "advice": "Do not accept religious teaching blindly; separate its truth from the falsehoods mixed into it.",
+    "argued_against": "uncritical acceptance of church doctrine and ritual",
+    "applies_to": "believers and seekers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Reject religious institutions that approve war, executions, and hostility toward people of other faiths.",
+    "argued_against": "churches that bless killing and condemn other believers as heretics",
+    "applies_to": "members of established churches",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Be wary of believers whose comfortable, self-serving lives contradict the faith they profess.",
+    "argued_against": "wealthy, educated believers whose conduct betrays their creed",
+    "applies_to": "people of the author's class",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Recognize as wrong the killing in war, gambling, lust, lying, and cruelty that the author regrets from his youth.",
+    "argued_against": "the moral standards of fashionable society that praised such vices",
+    "applies_to": "young men of the upper class",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e39": {
+  "knowledge_basis": "secondary",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Hold a true faith: understand your relation to the source of all life and live by it.",
+    "argued_against": "faith reduced to outward belief and ritual",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Understand that your true self is a spiritual soul, not your body.",
+    "argued_against": "identifying oneself with the body",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Recognize that one and the same spirit lives in all people and all living beings.",
+    "argued_against": "seeing others as separate and alien",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Love all people, including those who wrong you and your enemies.",
+    "argued_against": "love limited to family, friends, or one's own people",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Deny the demands of the bodily self so the spiritual self can grow.",
+    "argued_against": "living to satisfy the body's desires",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Avoid excess in food and drink; refrain from alcohol, tobacco, and eating animals.",
+    "argued_against": "gluttony, drunkenness, smoking, and killing animals for food",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Resist sexual lust and strive for chastity.",
+    "argued_against": "indulgence of sexual desire",
+    "applies_to": "all people, married and unmarried",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Avoid idleness; do your own physical work instead of living off others' labor.",
+    "argued_against": "idle people supported by the work of others",
+    "applies_to": "especially the wealthy",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Do not accumulate wealth; owning much while others lack is wrong.",
+    "argued_against": "greed and the rich who hold property gained through others",
+    "applies_to": "all people, especially the rich",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Overcome anger; answer ill will with kindness.",
+    "argued_against": "anger and hostility toward others",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Do not be proud or think yourself better than others; all people are equal.",
+    "argued_against": "pride and the belief that some people are higher than others",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Never use violence, and do not resist evil with evil.",
+    "argued_against": "violence as a means to correct wrongs",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m13",
+    "advice": "Do not punish or take revenge; forgive those who wrong you.",
+    "argued_against": "punishment and retribution, including by courts",
+    "applies_to": "all people and institutions",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Do not take part in state violence such as war, armies, and courts.",
+    "argued_against": "governments that rule by force",
+    "applies_to": "all people, especially those asked to serve the state",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Do not live for the praise or opinion of others.",
+    "argued_against": "vanity and concern for reputation",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Reject false faith that replaces moral living with dogmas, rites, and miracles.",
+    "argued_against": "church teachings that obscure the true moral law",
+    "applies_to": "believers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Reject false science that studies trivial things while ignoring how one should live.",
+    "argued_against": "learning that does not address the question of how to live",
+    "applies_to": "scholars and the educated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Make constant inner effort to free yourself from sins and superstitions.",
+    "argued_against": "waiting for outside help or circumstances to make one good",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Live in the present moment, since only now can you do good.",
+    "argued_against": "dwelling on the past or planning far into the future",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Be humble and conscious of your faults.",
+    "argued_against": "self-righteousness",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m21",
+    "advice": "Guard your speech; avoid condemning others and speaking idly.",
+    "argued_against": "gossip and judging others",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m22",
+    "advice": "Accept suffering as useful for the soul's growth.",
+    "argued_against": "seeing suffering as purely evil",
+    "applies_to": "all people who suffer",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m23",
+    "advice": "Do not fear death; it is only a change for the spiritual self.",
+    "argued_against": "fear of death",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m24",
+    "advice": "See life as good and joyful for whoever lives for the soul.",
+    "argued_against": "despair about life",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e40": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Cultivate leisure and the art of loafing; value idle time as essential to a cultured life.",
+    "argued_against": "the hurried, overworked, industrious modern Western life",
+    "applies_to": "modern people, especially in busy industrial societies",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Avoid the vices of efficiency, punctuality, and desire for success when they crowd out enjoyment.",
+    "argued_against": "the business ethic of constant achievement",
+    "applies_to": "modern Western people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m3",
+    "advice": "Follow a middle path: be neither too ambitious nor completely idle; aim for half-and-half living.",
+    "argued_against": "extremes of striving and of withdrawal from the world",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Enjoy everyday pleasures such as tea, food, wine, smoking, lying in bed, and sitting comfortably.",
+    "argued_against": "the view that sensual enjoyment is frivolous or sinful",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Keep a playful curiosity, a capacity for dreams, a sense of humor, and unpredictable waywardness.",
+    "argued_against": "mechanical, disciplined, regimented human beings",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Value a sense of humor; it keeps thinking sane and leaders from folly.",
+    "argued_against": "humorless solemnity and fanaticism",
+    "applies_to": "all people, including leaders",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Be reasonable rather than rigidly logical; trust common sense and feeling.",
+    "argued_against": "cold logical systems and abstract philosophy",
+    "applies_to": "thinkers and all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Accept and enjoy the body and senses; happiness is largely physical and sensuous.",
+    "argued_against": "spiritual views that despise the body",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Accept that life is short and death certain, and enjoy life the more for it.",
+    "argued_against": "longing for immortality or an afterlife as the point of life",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Be content with a modest lot instead of endlessly striving for more.",
+    "argued_against": "restless ambition",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m11",
+    "advice": "Avoid becoming enslaved by fame, wealth, and power.",
+    "argued_against": "ambitious people driven by status and riches",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Spend time in nature, enjoying mountains, trees, rocks, flowers, and the seasons.",
+    "argued_against": "city life cut off from nature",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Travel as a carefree wanderer, not as a tourist checking off sights.",
+    "argued_against": "organized sightseeing tourism",
+    "applies_to": "travelers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Treasure family life, marriage, children, and caring for the old.",
+    "argued_against": "individualism that neglects family and sends the old away",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Grow old gracefully and respect old age rather than fearing it.",
+    "argued_against": "the cult of youth",
+    "applies_to": "the aging and their families",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Read for pleasure, choosing books that suit your taste rather than ones you are told to read.",
+    "argued_against": "reading out of duty or for self-improvement",
+    "applies_to": "readers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Enjoy relaxed conversation with friends at leisure.",
+    "argued_against": "hurried, purpose-driven social contact",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Write in a personal, natural style that expresses who you are.",
+    "argued_against": "rigid, formal writing rules",
+    "applies_to": "writers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m19",
+    "advice": "Protect individual freedom against regimentation by states and machines.",
+    "argued_against": "mechanized societies and regimented political systems",
+    "applies_to": "modern people",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e41": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Treat happiness as the purpose of life and believe it can be reached by training the mind.",
+    "argued_against": "the view that happiness depends mainly on outer circumstances",
+    "applies_to": "all people, religious or not",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Train your mind systematically, strengthening positive states and weakening negative ones over time.",
+    "argued_against": "expecting quick fixes",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Learn the benefits of positive states and harms of negative ones to build conviction and determination to change.",
+    "argued_against": "none",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Distinguish happiness from pleasure; before choosing, ask whether it will bring you lasting happiness.",
+    "argued_against": "chasing short-term pleasures",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Cultivate contentment by wanting what you have rather than having all you want.",
+    "argued_against": "endless desire for more possessions and status",
+    "applies_to": "all people, especially in affluent societies",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Develop compassion and warmth toward others as the most reliable source of happiness.",
+    "argued_against": "self-centeredness",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Approach strangers openly, remembering they share your wish to be happy and avoid suffering.",
+    "argued_against": "suspicion and isolation",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Seek intimacy with many people such as family, friends, and strangers, not just one romantic partner.",
+    "argued_against": "relying on a single partner for all closeness",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Build lasting relationships on respect, kindness, and knowing each other, not only on attraction.",
+    "argued_against": "relationships based mainly on romantic or sexual attraction",
+    "applies_to": "couples",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Face suffering openly as a natural part of life instead of avoiding or denying it.",
+    "argued_against": "avoiding or denying suffering",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m11",
+    "advice": "Avoid adding to your pain by dwelling on it, blaming, or feeling unfairly singled out.",
+    "argued_against": "rumination and self-pity",
+    "applies_to": "people facing difficulties",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Look at problems from different angles, including seeing an enemy as a teacher of patience.",
+    "argued_against": "rigid, narrow views of hardship",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Counter anger and hatred with patience and tolerance, and reflect on the harm anger causes.",
+    "argued_against": "the view that venting anger is healthy or useful",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m14",
+    "advice": "If a problem can be fixed, act; if it cannot, worrying is useless.",
+    "argued_against": "chronic worry",
+    "applies_to": "anxious people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Act from sincere motivation to help others; it lowers anxiety and self-consciousness.",
+    "argued_against": "self-centered fear of failure",
+    "applies_to": "people with anxiety or low confidence",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Base self-confidence on honest self-assessment, balancing it with humility.",
+    "argued_against": "arrogance and self-hatred",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Feel sincere regret for wrongdoing and resolve to do better, without sinking into lasting guilt.",
+    "argued_against": "prolonged self-blame",
+    "applies_to": "people who have done wrong",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Find meaning in work by seeing how it helps others, and do not let your job define you.",
+    "argued_against": "equating identity and worth with occupation",
+    "applies_to": "working people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Recognize that basic human nature is gentle and compassionate.",
+    "argued_against": "the view that humans are basically aggressive and selfish",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Cultivate basic spiritual values such as kindness, tolerance, and forgiveness, whether or not you are religious.",
+    "argued_against": "the view that spirituality requires religion",
+    "applies_to": "believers and nonbelievers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m21",
+    "advice": "Reflect on death beforehand so you can meet it calmly.",
+    "argued_against": "avoiding thought about death",
+    "applies_to": "all people",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Be patient with yourself; real inner change comes gradually through steady effort.",
+    "argued_against": "expecting instant transformation",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e42": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Wash dishes just to wash them, fully aware of every movement, instead of hurrying to finish.",
+    "argued_against": "doing chores only to get them over with",
+    "applies_to": "everyday chores",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Practice mindfulness all day long, in walking, eating, working, and talking, not only when sitting.",
+    "argued_against": "confining practice to formal meditation sessions",
+    "applies_to": "all people, including busy workers",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Follow and count your breath to calm the mind and return to awareness.",
+    "argued_against": "none",
+    "applies_to": "all people, at any time",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Set aside one day a week as a day of mindfulness, doing everything slowly and aware.",
+    "argued_against": "none",
+    "applies_to": "busy people and social workers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Do ordinary tasks such as bathing, making tea, and cleaning slowly and deliberately.",
+    "argued_against": "rushing",
+    "applies_to": "everyday life",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Keep a slight half-smile to relax your face and mind.",
+    "argued_against": "none",
+    "applies_to": "on waking, in free moments, when irritated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Sit in meditation with a straight back and relaxed body, in a stable position.",
+    "argued_against": "none",
+    "applies_to": "those practicing sitting meditation",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Eat food such as a tangerine slowly, aware of each piece.",
+    "argued_against": "eating absentmindedly while thinking of other things",
+    "applies_to": "mealtimes",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Observe feelings and thoughts as they arise, without judging or chasing them away.",
+    "argued_against": "fighting against or suppressing one's feelings",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Treat difficult feelings like irritation as part of yourself, greeting them with gentle awareness.",
+    "argued_against": "seeing the mind as a battlefield of good and evil",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Live fully in the present; the most important time is now and the most important person is the one with you.",
+    "argued_against": "living for the future",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Spend time with children or others wholeheartedly rather than dividing time into yours and theirs.",
+    "argued_against": "seeing time spent on others as lost time",
+    "applies_to": "parents and caregivers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Meditate on the interdependence of all things and the unity of self and others.",
+    "argued_against": "seeing oneself as separate from others and the world",
+    "applies_to": "meditators",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Contemplate impermanence, including your own body decaying, to loosen attachment.",
+    "argued_against": "clinging to the self",
+    "applies_to": "meditators",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Meditate with compassion on someone who has hurt you, seeing their suffering.",
+    "argued_against": "hatred and resentment",
+    "applies_to": "people who have been harmed",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Use mindfulness to keep compassion and clarity while serving others and working for peace.",
+    "argued_against": "service done in a state of burnout and agitation",
+    "applies_to": "social workers and activists",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Lie down and deliberately relax every part of the body.",
+    "argued_against": "none",
+    "applies_to": "when tired or tense",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e43": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Pursue the thing you love for its own sake, not just to survive and get food.",
+    "argued_against": "the flock that flies only to get food",
+    "applies_to": "anyone who feels drawn to something more",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Practice relentlessly and keep trying after repeated failures.",
+    "argued_against": "giving up and accepting ordinary ability",
+    "applies_to": "learners",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Believe your limits are not fixed; you can go far beyond what others say is possible.",
+    "argued_against": "beliefs that one's nature sets firm limits",
+    "applies_to": "all who seek to grow",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Look for a higher purpose in life: learning, freedom, and perfection.",
+    "argued_against": "a life of routine, fear, and anger",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Follow your calling even when society shames or banishes you for it.",
+    "argued_against": "elders who demand conformity and expel the different",
+    "applies_to": "nonconformists",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Question custom and tradition rather than accepting them as the way life must be.",
+    "argued_against": "blind tradition",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Seek out wiser teachers and learn from them humbly.",
+    "argued_against": "none",
+    "applies_to": "learners",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Return and teach others what you have learned, especially those who are eager to learn.",
+    "argued_against": "keeping knowledge to oneself",
+    "applies_to": "those who have mastered something",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Forgive and love those who rejected you, seeing the good in them.",
+    "argued_against": "bitterness and revenge",
+    "applies_to": "those cast out",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "See yourself as an idea of freedom and perfection, not as a body of bone and feather.",
+    "argued_against": "identifying with the physical body",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Overcome the belief in limits of space and time; to arrive you must know you are already there.",
+    "argued_against": "thinking bounded by space and time",
+    "applies_to": "advanced learners",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Keep learning even after progress; heaven is a state of being perfect, not a place or time.",
+    "argued_against": "the idea of heaven as a final resting place",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Do not worship a teacher as divine; find the truth for yourself.",
+    "argued_against": "followers who turn teachers into gods",
+    "applies_to": "students",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Do not let fear, boredom, and anger shorten and narrow your life.",
+    "argued_against": "a life ruled by fear and routine",
+    "applies_to": "all",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Practice kindness and love by helping others see the good in themselves.",
+    "argued_against": "none",
+    "applies_to": "teachers",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e44": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Recognize that your thoughts attract matching circumstances; like attracts like.",
+    "argued_against": "the view that life happens to us by chance",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Accept that you create your life through your thoughts and feelings, and take responsibility for it.",
+    "argued_against": "blaming outside circumstances",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Ask the universe clearly for exactly what you want.",
+    "argued_against": "vague wishes",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Believe you have already received what you asked for, and act as if you have it.",
+    "argued_against": "doubt",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Feel now the emotions you would feel on getting what you want, so you can receive it.",
+    "argued_against": "none",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Focus on what you want, not on what you do not want or lack.",
+    "argued_against": "dwelling on problems and lack",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Pay attention to your feelings; good feelings show that your thoughts are attracting good things.",
+    "argued_against": "ignoring emotions",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Practice gratitude daily, for example by listing things you are thankful for.",
+    "argued_against": "none",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Visualize what you want vividly, as if you already have it.",
+    "argued_against": "none",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Make a board of pictures of what you want and look at it often.",
+    "argued_against": "none",
+    "applies_to": "everyone",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Do not worry about how things will come; leave the means to the universe.",
+    "argued_against": "trying to plan every step",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Take action when you feel inspired to do so.",
+    "argued_against": "forced action from struggle",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Lift a bad mood by turning to uplifting things like a favorite song or happy memory.",
+    "argued_against": "staying in negative feelings",
+    "applies_to": "when feeling bad",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Think of prosperity and abundance instead of debt and bills.",
+    "argued_against": "focusing on debt",
+    "applies_to": "people wanting money",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Support what you are for, such as peace, rather than fighting against what you oppose.",
+    "argued_against": "anti-war and anti-disease campaigns",
+    "applies_to": "people concerned with world problems",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Avoid dwelling on bad news and the world's problems.",
+    "argued_against": "constant attention to bad news",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Love and treat yourself well first, so others will treat you the same way.",
+    "argued_against": "self-sacrifice that leaves one depleted",
+    "applies_to": "people in relationships",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Focus on what you appreciate in others rather than their faults.",
+    "argued_against": "complaining about others",
+    "applies_to": "relationships",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Think thoughts of perfect health and laugh often instead of focusing on illness.",
+    "argued_against": "dwelling on illness",
+    "applies_to": "people who are ill",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Think of yourself at your ideal weight and avoid focusing on being overweight.",
+    "argued_against": "dieting thoughts focused on fat",
+    "applies_to": "people wanting to lose weight",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Avoid thinking of aging and decline; think youthful thoughts.",
+    "argued_against": "belief in inevitable aging",
+    "applies_to": "everyone",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Give generously to signal abundance rather than lack.",
+    "argued_against": "giving out of sacrifice or scarcity",
+    "applies_to": "people wanting money",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e45": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Recognize the ego, your identification with thoughts and forms, and stop identifying with it.",
+    "argued_against": "the egoic mind that seeks identity in forms",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Become aware of your thoughts as the observing presence behind them.",
+    "argued_against": "being lost in compulsive thinking",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Live in the present moment rather than seeking fulfillment in the future.",
+    "argued_against": "the belief that happiness will come later when goals are reached",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Accept what is in this moment instead of resisting it.",
+    "argued_against": "mental resistance and opposition to reality",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Do not seek identity through possessions; notice the ego's attachment to things.",
+    "argued_against": "consumerism",
+    "applies_to": "all people, especially in consumer societies",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Let go of the need to be right, complaining, resentment, and grievances.",
+    "argued_against": "egoic habits of complaining and making others wrong",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Notice your pain-body when it flares up, and do not feed it with thinking or drama.",
+    "argued_against": "reactive emotional patterns",
+    "applies_to": "all people, especially in relationships",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Do not react to others' egoic behavior; nonreaction dissolves ego.",
+    "argued_against": "retaliating against others' egos",
+    "applies_to": "all relationships",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Do not play roles; meet people as you are without wanting their recognition.",
+    "argued_against": "role-playing for attention and approval",
+    "applies_to": "work, family, and social life",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Give children attention and presence, not just parental role-playing.",
+    "argued_against": "identifying with the role of parent",
+    "applies_to": "parents",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Avoid getting identity from problems, illness, or victimhood.",
+    "argued_against": "making one's suffering a self-identity",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Avoid drawing identity from groups, nations, ideologies, or religions that create enemies.",
+    "argued_against": "collective egos",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Make awakening your primary inner purpose; outer goals are secondary.",
+    "argued_against": "seeking meaning only in outer achievements",
+    "applies_to": "all people",
+    "centrality": "core"
+   },
+   {
+    "id": "m14",
+    "advice": "Do every action with acceptance, enjoyment, or enthusiasm.",
+    "argued_against": "acting from stress or resentment",
+    "applies_to": "work and daily activities",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Notice inner space: stillness, the gaps between thoughts, and silence.",
+    "argued_against": "being consumed by object consciousness",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Observe nature, the sky, or a flower to sense stillness and presence.",
+    "argued_against": "none",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Feel the inner energy of your body to anchor yourself in presence.",
+    "argued_against": "living entirely in the head",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Give what you feel you lack, such as praise or kindness, to experience abundance.",
+    "argued_against": "a scarcity mindset",
+    "applies_to": "all people",
+    "centrality": "passing"
+   },
+   {
+    "id": "m19",
+    "advice": "Avoid seeking more and more to feel complete; ego is never satisfied.",
+    "argued_against": "the ego's endless wanting",
+    "applies_to": "all people",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e46": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Identify the habit loop: the cue, the routine, and the reward behind a behavior.",
+    "argued_against": "the idea that habits are just failures of character",
+    "applies_to": "individuals and organizations",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "To change a habit, keep the same cue and reward but substitute a new routine.",
+    "argued_against": "trying to remove habits through willpower alone",
+    "applies_to": "people changing bad habits",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Experiment with different rewards to find which craving actually drives your routine.",
+    "argued_against": "none",
+    "applies_to": "people changing habits",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Identify the cue by noting location, time, emotional state, other people, and the preceding action.",
+    "argued_against": "none",
+    "applies_to": "people changing habits",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Write a plan stating when the cue occurs, you will do the new routine to get the reward.",
+    "argued_against": "none",
+    "applies_to": "people changing habits",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Build cravings by linking a new habit to anticipation of a reward.",
+    "argued_against": "none",
+    "applies_to": "people forming new habits; marketers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Believe change is possible; belief often grows within a group or community.",
+    "argued_against": "trying to change alone without support",
+    "applies_to": "people overcoming addictions and bad habits",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Focus on keystone habits like exercise or family dinners, which spark wider changes.",
+    "argued_against": "trying to change everything at once",
+    "applies_to": "individuals and organizations",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Seek small wins that build momentum toward larger change.",
+    "argued_against": "none",
+    "applies_to": "individuals and organizations",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Treat willpower as a habit; plan ahead how you will handle painful moments.",
+    "argued_against": "relying on spontaneous self-control",
+    "applies_to": "students, workers, patients",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Give people a sense of control and choice to strengthen their willpower.",
+    "argued_against": "rigid, controlling management",
+    "applies_to": "managers and organizations",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Leaders should use crises as opportunities to reshape organizational habits.",
+    "argued_against": "letting dysfunctional routines persist",
+    "applies_to": "organizational leaders",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Recognize that once you know a habit exists you are responsible for changing it.",
+    "argued_against": "excusing habits as beyond one's control",
+    "applies_to": "everyone",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Use friendships, weak ties, and new shared habits to spread social movements.",
+    "argued_against": "none",
+    "applies_to": "social activists",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e47": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Get everything out of your head and into a trusted external system.",
+    "argued_against": "keeping commitments in your mind",
+    "applies_to": "busy professionals and anyone with many commitments",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Capture every open loop by first gathering all unfinished items into an inbox.",
+    "argued_against": "none",
+    "applies_to": "when starting the system",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m3",
+    "advice": "Clarify each item: decide what it is and whether action is needed.",
+    "argued_against": "leaving items vague",
+    "applies_to": "processing inputs",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Process inbox items one at a time from the top, never putting any back.",
+    "argued_against": "picking and choosing easy items",
+    "applies_to": "processing inputs",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Decide the very next physical action for every commitment.",
+    "argued_against": "vague to-do items",
+    "applies_to": "all tasks",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "If an action takes less than two minutes, do it immediately.",
+    "argued_against": "none",
+    "applies_to": "processing inputs",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Delegate actions others should do and track them on a waiting-for list.",
+    "argued_against": "none",
+    "applies_to": "managers and collaborators",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Keep a projects list of every outcome needing more than one action.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Organize next actions into lists by context, such as calls, computer, or errands.",
+    "argued_against": "a single undifferentiated to-do list",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Use the calendar only for time-specific and day-specific actions.",
+    "argued_against": "daily to-do lists on the calendar",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Keep a someday/maybe list for ideas you might do later.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Use a tickler file to remind you of items on future dates.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Keep a simple, alphabetical general reference filing system.",
+    "argued_against": "complex filing systems",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Do a weekly review to update all lists and get current.",
+    "argued_against": "letting the system become stale",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m15",
+    "advice": "Choose what to do by context, time available, energy available, and priority.",
+    "argued_against": "none",
+    "applies_to": "moment-to-moment decisions",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Review work at different horizons from current actions up to life purpose.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Plan projects naturally: purpose, vision, brainstorm, organize, then next actions.",
+    "argued_against": "reactive planning",
+    "applies_to": "projects",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Aim for a mind like water, responding appropriately to whatever arises.",
+    "argued_against": "stress from overreaction",
+    "applies_to": "all",
+    "centrality": "core"
+   }
+  ]
+ },
+ "e48": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Question the cultural ideal that favors outgoing, talkative people over quieter ones.",
+    "argued_against": "the cultural ideal of the extrovert",
+    "applies_to": "society, especially in schools and workplaces",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "If you are introverted, honor your need for solitude and quiet instead of forcing constant socializing.",
+    "argued_against": "pressure to be outgoing",
+    "applies_to": "introverts",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Act out of character when needed for work or people you care about, then recover.",
+    "argued_against": "none",
+    "applies_to": "introverts pursuing core personal projects",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Create restorative niches where you can recharge after acting out of character.",
+    "argued_against": "none",
+    "applies_to": "introverts",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Value solitude for creativity and deep, deliberate practice.",
+    "argued_against": "constant collaboration",
+    "applies_to": "creative people and learners",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Be skeptical of group brainstorming and open-plan offices; allow people to work alone.",
+    "argued_against": "groupthink and open offices",
+    "applies_to": "organizations and schools",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Do not equate talkativeness or confidence with competence or good ideas.",
+    "argued_against": "favoring charismatic speakers",
+    "applies_to": "groups, meetings, and leaders",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Value introverted leaders who listen and let proactive teams take initiative.",
+    "argued_against": "the belief that leaders must be extroverts",
+    "applies_to": "organizations",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Use the caution of reflective people to check reward-seeking and risk-taking.",
+    "argued_against": "reckless reward-seeking",
+    "applies_to": "financial and business decisions",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Find your sweet spot of stimulation for work and leisure.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Choose work and leisure that match your temperament.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Use quiet strengths such as persistence, careful thought, and listening.",
+    "argued_against": "none",
+    "applies_to": "introverts",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Value sensitivity and empathy as strengths, not weaknesses.",
+    "argued_against": "seeing sensitivity as weakness",
+    "applies_to": "highly sensitive people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Parents should accept introverted children and gently expose them to new situations.",
+    "argued_against": "labeling quiet children as shy or problematic",
+    "applies_to": "parents",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Teachers should not require constant group work and should support quiet students.",
+    "argued_against": "classrooms built around group work",
+    "applies_to": "teachers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Introvert-extrovert couples should understand and compromise on their different needs.",
+    "argued_against": "none",
+    "applies_to": "couples",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Prepare thoroughly for public speaking; it can be learned.",
+    "argued_against": "none",
+    "applies_to": "introverts",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e49": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Master your mind; guard it like a garden and allow only positive thoughts in.",
+    "argued_against": "letting negative thoughts run unchecked",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Replace each negative thought with a positive one when it arises.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m3",
+    "advice": "Practice concentration by focusing on a rose daily.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "passing"
+   },
+   {
+    "id": "m4",
+    "advice": "Discover your life's purpose and set clear goals in writing.",
+    "argued_against": "aimless living",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Pursue goals with a clear mental image, deadline, and practice for twenty-one days.",
+    "argued_against": "none",
+    "applies_to": "goal-setters",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Improve yourself constantly and do what you fear.",
+    "argued_against": "complacency",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Practice daily rituals: solitude, exercise, healthy eating, reading, reflection, rising early, music, and simplicity.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Rise early and avoid oversleeping.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Eat fresh plant foods.",
+    "argued_against": "eating meat",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Read for at least thirty minutes daily.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Reflect on your day and keep a journal.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Repeat positive affirmations daily.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Strengthen your willpower through discipline, such as keeping silent for periods.",
+    "argued_against": "lack of self-discipline",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Treat time as your most precious asset; say no to trivial things.",
+    "argued_against": "wasting time",
+    "applies_to": "busy professionals",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Serve others selflessly; life's quality comes from contribution.",
+    "argued_against": "self-centered success",
+    "applies_to": "all",
+    "centrality": "core"
+   },
+   {
+    "id": "m16",
+    "advice": "Practice acts of kindness daily.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Live in the present and enjoy the journey, including time with your children.",
+    "argued_against": "postponing happiness",
+    "applies_to": "busy professionals and parents",
+    "centrality": "core"
+   },
+   {
+    "id": "m18",
+    "advice": "Avoid overwork and materialism that destroy health and happiness.",
+    "argued_against": "the workaholic lawyer chasing wealth",
+    "applies_to": "busy professionals",
+    "centrality": "core"
+   },
+   {
+    "id": "m19",
+    "advice": "Live simply.",
+    "argued_against": "materialism",
+    "applies_to": "all",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Live as if each day were your last, thinking of your deathbed.",
+    "argued_against": "none",
+    "applies_to": "all",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e50": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Discover your partner's primary love language.",
+    "argued_against": "assuming one's own love language is universal",
+    "applies_to": "married couples",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Speak your partner's love language regularly to keep their love tank full.",
+    "argued_against": "none",
+    "applies_to": "married couples",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Do not assume your partner values what you value.",
+    "argued_against": "expressing love only in one's own language",
+    "applies_to": "couples",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Give sincere compliments and encouragement; make requests rather than demands.",
+    "argued_against": "criticism and nagging",
+    "applies_to": "partners whose language is words of affirmation",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Give undivided attention through shared activities and conversations where you truly listen.",
+    "argued_against": "distracted togetherness",
+    "applies_to": "partners whose language is quality time",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Give thoughtful gifts as visible symbols of love.",
+    "argued_against": "none",
+    "applies_to": "partners whose language is receiving gifts",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Do tasks your partner wants freely, not under coercion.",
+    "argued_against": "service done under compulsion",
+    "applies_to": "partners whose language is acts of service",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Express love through loving touch; never use physical abuse.",
+    "argued_against": "physical abuse",
+    "applies_to": "partners whose language is physical touch",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Find your own love language by noting what you request, complain about, and give.",
+    "argued_against": "none",
+    "applies_to": "individuals",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Recognize that the euphoria of falling in love fades within about two years.",
+    "argued_against": "the myth that infatuation lasts forever",
+    "applies_to": "couples",
+    "centrality": "core"
+   },
+   {
+    "id": "m11",
+    "advice": "Choose to love even when feelings fade; real love is an act of will.",
+    "argued_against": "love as mere feeling",
+    "applies_to": "couples",
+    "centrality": "core"
+   },
+   {
+    "id": "m12",
+    "advice": "Love a difficult partner consistently in their love language to improve the marriage.",
+    "argued_against": "giving up",
+    "applies_to": "troubled marriages",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Learn to speak a love language that does not come naturally to you.",
+    "argued_against": "none",
+    "applies_to": "couples",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Meet your partner's needs for self-worth and security through love.",
+    "argued_against": "none",
+    "applies_to": "couples",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Do not use love to manipulate.",
+    "argued_against": "manipulation",
+    "applies_to": "couples",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Apply love languages to children.",
+    "argued_against": "none",
+    "applies_to": "parents",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e51": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Make your bed every morning so you start the day with one task done, which leads to more tasks done.",
+    "argued_against": "the idea that small, routine tasks are too trivial to matter",
+    "applies_to": "anyone who wants to change their life or the world; every morning",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Do the little things right, because if you can't do small things well you will never do big things well.",
+    "argued_against": "neglecting small details as beneath one's attention",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m3",
+    "advice": "After a miserable day, take comfort that you will come home to a bed you made yourself, a sign tomorrow will be better.",
+    "argued_against": "none",
+    "applies_to": "people having a bad day",
+    "centrality": "passing"
+   },
+   {
+    "id": "m4",
+    "advice": "Find people to help you paddle; you cannot change the world or get through hardship alone.",
+    "argued_against": "going it alone; self-sufficiency that refuses help",
+    "applies_to": "anyone facing a hard journey; teams",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Judge people by the size of their heart and their determination, not by their appearance, background, or size.",
+    "argued_against": "judging people by looks, race, origin, or physical stature",
+    "applies_to": "how we evaluate teammates and others",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Accept that life is not fair, stop complaining about unfair treatment, and keep moving forward.",
+    "argued_against": "whining, blaming bad luck, and self-pity",
+    "applies_to": "people who suffer unfair setbacks",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Don't be afraid of failure; let repeated failures make you stronger and more determined.",
+    "argued_against": "fearing failure or being crushed by it",
+    "applies_to": "people who fall short despite effort",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Dare greatly: take bold risks, even going headfirst, rather than playing it safe.",
+    "argued_against": "excessive caution and fear of taking chances",
+    "applies_to": "people with ambitious goals",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Stand up to bullies and do not back down; meet fear with courage.",
+    "argued_against": "cowering before intimidation; letting bullies win",
+    "applies_to": "anyone confronted by threats or intimidators",
+    "centrality": "core"
+   },
+   {
+    "id": "m10",
+    "advice": "Be at your very best in your darkest moments, staying calm and composed when things are worst.",
+    "argued_against": "panicking or giving in when conditions are bleak",
+    "applies_to": "moments of crisis and darkness",
+    "centrality": "core"
+   },
+   {
+    "id": "m11",
+    "advice": "Give people hope, even with a small act like singing when everyone is suffering.",
+    "argued_against": "despair and giving up hope",
+    "applies_to": "people in shared hardship; leaders",
+    "centrality": "core"
+   },
+   {
+    "id": "m12",
+    "advice": "Never, ever quit; quitting stays with you the rest of your life.",
+    "argued_against": "giving up when things get hard",
+    "applies_to": "anyone in difficult trials",
+    "centrality": "core"
+   },
+   {
+    "id": "m13",
+    "advice": "Treat everyone with respect and dignity, because one person can make a difference.",
+    "argued_against": "looking down on others",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Remember that one person can start to change the world by influencing just a few others who each influence more.",
+    "argued_against": "the belief that individuals cannot make a difference",
+    "applies_to": "graduates and young people setting out",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e52": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Stand before an 'accountability mirror' and write your insecurities, failings, and goals on sticky notes, being brutally honest.",
+    "argued_against": "self-deception and comforting lies about oneself",
+    "applies_to": "anyone wanting to change",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Callous your mind by deliberately doing hard, uncomfortable things every day until discomfort no longer controls you.",
+    "argued_against": "living in comfort and avoiding pain",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "When you feel finished, remember you've likely used only about forty percent of your capacity, and push on.",
+    "argued_against": "trusting the mind's first signal to quit",
+    "applies_to": "moments of exhaustion and pain",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Keep a mental 'cookie jar' of past victories and hardships overcome, and draw on them when you're suffering.",
+    "argued_against": "forgetting one's own resilience in moments of doubt",
+    "applies_to": "during intense struggle",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Stop playing the victim; take full responsibility for your life regardless of the abuse or disadvantages you faced.",
+    "argued_against": "blaming one's past, parents, or circumstances",
+    "applies_to": "people with hard upbringings or setbacks",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Use pain, trauma, and others' doubt as fuel to make yourself stronger.",
+    "argued_against": "letting past wounds define or limit you",
+    "applies_to": "people who have been mistreated or doubted",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Audit your week, find wasted hours, and schedule tight time blocks so you can pursue your goals.",
+    "argued_against": "claiming to have no time while wasting it",
+    "applies_to": "busy people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Outperform expectations so thoroughly that rivals or doubters lose their edge, gaining a psychological advantage.",
+    "argued_against": "letting others' negativity drag you down",
+    "applies_to": "competitive situations and hostile environments",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Question the inner voice urging you to stop, and control your own mental dialogue.",
+    "argued_against": "obeying negative self-talk",
+    "applies_to": "during challenges",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Treat failure as data: write an honest after-action report on what went right and wrong, then try again.",
+    "argued_against": "giving up after failing or avoiding honest review",
+    "applies_to": "after any failure",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Once you succeed, don't become complacent; keep seeking new challenges to stay uncommon among the uncommon.",
+    "argued_against": "settling into comfort after achievement",
+    "applies_to": "people who have already succeeded",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Visualize your goals, but also visualize the obstacles and how you'll handle them.",
+    "argued_against": "purely positive visualization that ignores difficulty",
+    "applies_to": "preparing for challenges",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Pursue goals for your own growth, not for external praise or validation.",
+    "argued_against": "seeking applause or approval from others",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Confront your insecurities directly, such as learning to read and study properly instead of cheating.",
+    "argued_against": "hiding weaknesses through shortcuts and cheating",
+    "applies_to": "people with gaps they've concealed",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Embrace being disliked or seen as extreme when you hold high standards.",
+    "argued_against": "a soft culture that praises mediocrity",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Take care of your body's recovery, such as committing to daily stretching, to keep performing long-term.",
+    "argued_against": "ignoring injuries and physical maintenance",
+    "applies_to": "athletes and people pushing physical limits",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Choose hard goals that scare you, even ones others call impossible.",
+    "argued_against": "accepting others' limits for you",
+    "applies_to": "not stated",
+    "centrality": "core"
+   }
+  ]
+ },
+ "e53": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Make concrete resolutions for each area of life and track them on a daily chart to hold yourself accountable.",
+    "argued_against": "vague wishes to be happier without specific action",
+    "applies_to": "anyone wanting to be happier, even without major problems",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Be yourself: accept your true tastes and interests rather than pursuing what you think you should like.",
+    "argued_against": "pretending to enjoy what others enjoy",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Act the way you want to feel; behaving cheerfully and energetically produces the feelings.",
+    "argued_against": "waiting for feelings to change before acting",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Go to sleep earlier and exercise regularly to boost energy.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m5",
+    "advice": "Clear clutter: toss, restore, and organize your possessions and spaces.",
+    "argued_against": "keeping things you don't use",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Tackle nagging tasks right away rather than letting them hang over you.",
+    "argued_against": "procrastination",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Stop nagging your spouse and don't expect praise or gold stars for what you do.",
+    "argued_against": "keeping score in marriage",
+    "applies_to": "married people",
+    "centrality": "passing"
+   },
+   {
+    "id": "m8",
+    "advice": "Fight fair with loved ones and don't dump your bad moods on them.",
+    "argued_against": "venting irritation on family",
+    "applies_to": "close relationships",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Give regular small proofs of love, like hugs and attention.",
+    "argued_against": "none",
+    "applies_to": "spouses and family",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Enjoy the fun of failure; trying new things and failing is part of growth.",
+    "argued_against": "avoiding risk out of fear of failing",
+    "applies_to": "work and creative ventures",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Ask for help when you need it.",
+    "argued_against": "the belief that asking shows weakness",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Acknowledge the reality of others' feelings, especially children's, instead of dismissing them.",
+    "argued_against": "denying or arguing away others' feelings",
+    "applies_to": "parents and children",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Create happy memories through family traditions, photos, and celebrations.",
+    "argued_against": "none",
+    "applies_to": "families",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Make time for fun and silliness, and find activities that are actually fun for you.",
+    "argued_against": "assuming what's fun for others must be fun for you",
+    "applies_to": "leisure time",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Remember friends' birthdays, show up, be generous, and avoid gossip.",
+    "argued_against": "gossiping and neglecting friends",
+    "applies_to": "friendships",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Spend out: use things and money for what matters rather than hoarding them.",
+    "argued_against": "saving things for an occasion that never comes",
+    "applies_to": "money and possessions",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Buy needed things promptly and allow yourself modest splurges that serve your happiness.",
+    "argued_against": "underbuying out of excessive frugality",
+    "applies_to": "spending decisions",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Keep a gratitude notebook and contemplate mortality to appreciate ordinary life.",
+    "argued_against": "taking life for granted",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m19",
+    "advice": "Pursue a passion, setting aside time for it and forgetting about results.",
+    "argued_against": "neglecting passions for productivity",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m20",
+    "advice": "Practice mindfulness by examining your unstated rules and stimulating your mind in new ways.",
+    "argued_against": "living on autopilot",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Laugh out loud, use good manners, and give positive reviews instead of criticism.",
+    "argued_against": "cynicism and negativity seen as sophisticated",
+    "applies_to": "daily attitude",
+    "centrality": "passing"
+   },
+   {
+    "id": "m22",
+    "advice": "Be happy yourself to make others happy, and make others happy to become happier.",
+    "argued_against": "the view that pursuing happiness is selfish",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m23",
+    "advice": "Think about feeling good, feeling bad, and feeling right, in an atmosphere of growth.",
+    "argued_against": "none",
+    "applies_to": "anyone pursuing happiness",
+    "centrality": "core"
+   },
+   {
+    "id": "m24",
+    "advice": "Let things go and lighten up rather than holding grudges or perfectionism.",
+    "argued_against": "rumination and taking things too seriously",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m25",
+    "advice": "Enjoy the present moment, since the days are long but the years are short.",
+    "argued_against": "postponing happiness to some future arrival",
+    "applies_to": "especially parents of young children",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e54": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Hold your own life and happiness as your highest moral purpose.",
+    "argued_against": "altruism, the view that self-sacrifice for others is the moral ideal",
+    "applies_to": "every person",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Use a person's life as a rational being as the standard of value for judging good and evil.",
+    "argued_against": "ethics based on whim, feeling, tradition, or divine command",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Treat reason as your only guide to knowledge and action, and rationality as the primary virtue.",
+    "argued_against": "mysticism and reliance on emotion or faith",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Hold three cardinal values: reason, purpose, and self-esteem, with corresponding virtues of rationality, productiveness, and pride.",
+    "argued_against": "humility and self-abnegation as virtues",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Make productive work the central purpose of your life.",
+    "argued_against": "parasitism and living off others' efforts",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Deal with others as a trader, exchanging value for value by free, mutual consent.",
+    "argued_against": "seeking the unearned, or giving without return as duty",
+    "applies_to": "all human relationships, including love and friendship",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Never sacrifice yourself to others nor sacrifice others to yourself.",
+    "argued_against": "both self-sacrifice and predatory exploitation",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Help strangers only in genuine emergencies and when it doesn't risk your own life; don't make emergencies the basis of ethics.",
+    "argued_against": "the view that ethics is mainly about rescuing others",
+    "applies_to": "emergency situations",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Recognize that love and friendship are selfish values, given to those who embody what you value.",
+    "argued_against": "love as selfless sacrifice",
+    "applies_to": "loved ones",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Understand that rational people's real interests do not conflict.",
+    "argued_against": "the belief that one person's gain must be another's loss",
+    "applies_to": "people acting rationally in a free society",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Never compromise on basic principles; compromise only on concrete details within a shared principle.",
+    "argued_against": "the belief that life requires compromise of values",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Always be prepared to pronounce moral judgment, and never fail to do so when appropriate.",
+    "argued_against": "moral grayness and refusal to judge",
+    "applies_to": "life in an irrational society",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Reject the claim that there are no blacks and whites, only grays, in morality.",
+    "argued_against": "moral relativism and the cult of moral grayness",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Do not be intimidated by attacks that question your moral character instead of your arguments.",
+    "argued_against": "the argument from intimidation",
+    "applies_to": "debates and disputes",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Pursue pleasure and joy from achievement and real values, not escape or pseudo-self-esteem.",
+    "argued_against": "seeking pleasure in irrational or destructive ways",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Uphold individual rights as rights to freedom of action, not claims on others' goods or labor.",
+    "argued_against": "so-called economic rights that require forcing others",
+    "applies_to": "politics and society",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Ban the initiation of physical force in human relations; use force only in retaliation against those who start it.",
+    "argued_against": "coercion and statism",
+    "applies_to": "individuals and governments",
+    "centrality": "core"
+   },
+   {
+    "id": "m18",
+    "advice": "Limit government to protecting rights through police, military, and courts.",
+    "argued_against": "expansive governments, collectivism, and mixed economies",
+    "applies_to": "political organization",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Reject racism as a crude form of collectivism; judge each person as an individual.",
+    "argued_against": "racism and judging people by group membership",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m20",
+    "advice": "Reject collectivized ethics that subordinate the individual to society, the group, or the state.",
+    "argued_against": "collectivism and tribalism",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m21",
+    "advice": "Understand that real selfishness requires rational long-term thinking, not acting on whims.",
+    "argued_against": "equating selfishness with brutish whim-worship",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m22",
+    "advice": "Achieve independence of mind rather than imitating others' rebellion or conformity.",
+    "argued_against": "counterfeit individualism that is just defiance or whim",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e55": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Learn to control your consciousness and attention, since the quality of life depends on how you order your inner experience.",
+    "argued_against": "relying on external circumstances to make you happy",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Seek activities with clear goals, immediate feedback, and challenges matched to your skills.",
+    "argued_against": "none",
+    "applies_to": "work, leisure, and relationships",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Raise the challenge as your skills grow, so you avoid both boredom and anxiety.",
+    "argued_against": "staying in tasks that are too easy or too hard",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Pursue enjoyment, which involves effort and growth, rather than mere pleasure.",
+    "argued_against": "passive pleasure-seeking and consumption",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Do activities for their own sake, becoming an autotelic person who finds rewards in the experience itself.",
+    "argued_against": "living only for external rewards like money or status",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m6",
+    "advice": "Avoid spending free time on passive entertainment like watching television; use leisure actively.",
+    "argued_against": "passive leisure and mass entertainment",
+    "applies_to": "free time",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Transform your job into a flow activity by setting goals, attending closely, and seeking ways to improve.",
+    "argued_against": "viewing work as inevitable drudgery",
+    "applies_to": "workers in any job, even routine ones",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Use your body for flow through sports, dance, walking, eating, sex, and music, refining skill and attention.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Cultivate the mind by memorizing, learning, and playing with ideas, history, science, or philosophy as an amateur.",
+    "argued_against": "leaving intellectual pursuits only to experts",
+    "applies_to": "ordinary people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Learn to enjoy solitude by having engaging activities rather than fleeing it.",
+    "argued_against": "filling every moment with distractions to avoid being alone",
+    "applies_to": "time alone",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Build family and friendships with shared goals, feedback, and challenges to make relationships complex and rewarding.",
+    "argued_against": "taking relationships for granted",
+    "applies_to": "families and friends",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Turn adversity into opportunity by focusing attention on the environment and finding new goals.",
+    "argued_against": "being defeated by misfortune",
+    "applies_to": "people facing hardship, illness, or disaster",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Unify your goals into a single life theme that gives meaning and direction to everything you do.",
+    "argued_against": "a fragmented life of disconnected pursuits",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m14",
+    "advice": "Grow in complexity by both developing your uniqueness and integrating with others and larger purposes.",
+    "argued_against": "self-centeredness or total conformity",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Avoid shortcuts like drugs that give the illusion of control over consciousness.",
+    "argued_against": "chemical or artificial escapes",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Resist society's and genes' default programming; set your own goals rather than following imposed rewards.",
+    "argued_against": "cultural conditioning and blind instinct",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Immerse yourself fully in the activity, concentrating deeply so that self-consciousness falls away.",
+    "argued_against": "distraction and self-preoccupation",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m18",
+    "advice": "Reduce psychic entropy by preventing worry and disorder from dominating your thoughts.",
+    "argued_against": "letting the mind drift into anxiety",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Make even routine tasks into games by setting time or quality challenges for yourself.",
+    "argued_against": "accepting boredom in routine tasks",
+    "applies_to": "repetitive work",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e56": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Value eulogy virtues like kindness, honesty, and faithfulness over résumé virtues like career success.",
+    "argued_against": "a culture that prioritizes achievement and status",
+    "applies_to": "modern achievement-oriented people",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Cultivate your inner, moral self alongside your outward, ambitious self.",
+    "argued_against": "neglecting inner life for external achievement",
+    "applies_to": "everyone",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Practice humility, recognizing your weaknesses and limits.",
+    "argued_against": "the culture of self-promotion and self-esteem",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Confront your own flaws and sins honestly, treating that struggle as life's central moral drama.",
+    "argued_against": "the belief that people are naturally good and should trust their inner self",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Recognize pride as the central vice that blinds you to your flaws.",
+    "argued_against": "self-glorification",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Build character gradually through small daily acts of self-restraint, discipline, and service.",
+    "argued_against": "the idea that character is innate or sudden",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m7",
+    "advice": "Rely on others, community, tradition, and grace, since no one achieves self-mastery alone.",
+    "argued_against": "individualistic self-sufficiency",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Ask what life is calling you to do rather than what you want from life; find a vocation.",
+    "argued_against": "self-centered career planning and following passions alone",
+    "applies_to": "people choosing a life direction",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Practice moderation and balance competing goods rather than pursuing a single extreme.",
+    "argued_against": "zealotry and moral absolutism",
+    "applies_to": "leaders and individuals",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Let suffering deepen you and expose your limits rather than letting it make you bitter.",
+    "argued_against": "seeing suffering only as something to escape",
+    "applies_to": "people enduring pain or loss",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Let love decenter the self and humble you.",
+    "argued_against": "self-absorption",
+    "applies_to": "romantic and other deep relationships",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Practice self-restraint and dignity, controlling your passions rather than expressing every feeling.",
+    "argued_against": "emotional self-expression as the highest value",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Serve a cause larger than yourself, even at personal cost.",
+    "argued_against": "self-interest as life's purpose",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Hold epistemological modesty: accept how little you know and respect inherited wisdom.",
+    "argued_against": "overconfidence in one's own reasoning",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Lead by working with the grain of human nature, building institutions and incremental change.",
+    "argued_against": "utopian or radical reform schemes",
+    "applies_to": "leaders",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Avoid the short-term pleasures, such as lust, fear, vanity, and gluttony, that lead you astray.",
+    "argued_against": "instant gratification",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Aim for righteousness and goodness rather than happiness as life's goal.",
+    "argued_against": "making personal happiness the purpose of life",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Quiet the self to defeat weakness, rather than inflating it.",
+    "argued_against": "the 'big me' self-aggrandizing mentality",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Engage in honest self-examination and confession of faults.",
+    "argued_against": "self-flattery",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e57": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Allow yourself pleasure without guilt, savoring food, language, and the sweetness of doing nothing.",
+    "argued_against": "a guilt-ridden culture that can't enjoy pleasure without earning it",
+    "applies_to": "people burned out by striving",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Seek a balance between worldly enjoyment and spiritual devotion.",
+    "argued_against": "choosing only pleasure or only asceticism",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Pursue a direct, personal relationship with the divine through prayer and meditation.",
+    "argued_against": "rigid, inherited religious dogma",
+    "applies_to": "spiritual seekers",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Recognize that the divine dwells within you as you.",
+    "argued_against": "seeing the sacred as only external",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Learn to select your thoughts as carefully as you choose your clothes.",
+    "argued_against": "letting obsessive thoughts run unchecked",
+    "applies_to": "people tormented by their thinking",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Let go of a lost love and forgive yourself instead of obsessing over the past.",
+    "argued_against": "clinging to failed relationships",
+    "applies_to": "people after a breakup",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Persist in meditation even when it is difficult, sitting with discomfort.",
+    "argued_against": "quitting spiritual practice when it's hard",
+    "applies_to": "meditators",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Work actively for your happiness; it's the result of personal effort, not something that just happens.",
+    "argued_against": "passively waiting for happiness",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Ask clearly for what you want, such as writing a petition to the divine.",
+    "argued_against": "being vague about one's wishes",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Leave a life path, such as a marriage, that you deeply know is wrong for you, despite convention.",
+    "argued_against": "staying out of duty or social expectation",
+    "applies_to": "people in unhappy situations",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Spend time alone to discover who you are apart from a partner.",
+    "argued_against": "losing your identity in romantic relationships",
+    "applies_to": "people who jump from relationship to relationship",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Smile even with your inner organs, staying joyfully balanced in meditation.",
+    "argued_against": "overly grim spiritual seriousness",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Stay open to love again after healing.",
+    "argued_against": "permanently shutting down emotionally",
+    "applies_to": "people recovering from heartbreak",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Use your resources to help others in need when you can.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Take care of your own well-being, recognizing that you deserve kindness from yourself.",
+    "argued_against": "harsh self-criticism",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e58": {
+  "knowledge_basis": "secondary",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Move into the unknown despite your fear; courage is acting with fear, not without it.",
+    "argued_against": "the idea that brave people feel no fear",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Live dangerously by choosing insecurity and growth over comfortable security.",
+    "argued_against": "clinging to safety and routine",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Follow your heart and intuition rather than the calculations of the head.",
+    "argued_against": "purely cautious, intellectual living",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Be your authentic self rather than imitating others or conforming to the crowd.",
+    "argued_against": "conformity and imitation",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Don't live by borrowed beliefs; discover truth through your own experience.",
+    "argued_against": "priests, politicians, and inherited dogma",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Find the courage to love and be vulnerable in intimacy.",
+    "argued_against": "fear of intimacy and emotional self-protection",
+    "applies_to": "relationships",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Learn to be alone and enjoy aloneness rather than feeling lonely.",
+    "argued_against": "dependence on others to escape oneself",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Drop the past and accumulated knowledge to meet each moment with innocence.",
+    "argued_against": "living from memory and fixed ideas",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Accept death as part of life, and let fear of it make you live more fully.",
+    "argued_against": "denying death",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Practice meditation and awareness to dissolve the ego, the ultimate act of courage.",
+    "argued_against": "ego-centered living",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Don't fear making mistakes; they are part of learning and living.",
+    "argued_against": "perfectionism and fear of error",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Trust life and existence, letting go of the need to control everything.",
+    "argued_against": "the urge to control outcomes",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Be spontaneous and creative, responding freshly to situations.",
+    "argued_against": "rigid planning and habitual responses",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Watch your fears with awareness instead of repressing or fighting them.",
+    "argued_against": "suppressing fear",
+    "applies_to": "fearful people",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e59": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Practice mindfulness: pay attention on purpose, in the present moment, without judging.",
+    "argued_against": "living on autopilot",
+    "applies_to": "everyone, in all of daily life",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Sit and follow your breath, gently returning attention whenever the mind wanders.",
+    "argued_against": "none",
+    "applies_to": "formal meditation",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "Recognize you can't escape your problems by moving or changing circumstances; you bring yourself everywhere.",
+    "argued_against": "the belief that a new place will fix your life",
+    "applies_to": "people seeking escape",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Practice non-doing: let things be, without trying to get anywhere or make something happen.",
+    "argued_against": "constant striving and goal-orientation",
+    "applies_to": "meditation and daily life",
+    "centrality": "core"
+   },
+   {
+    "id": "m5",
+    "advice": "Cultivate patience, letting things unfold in their own time.",
+    "argued_against": "impatience",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Let go of clinging to experiences, thoughts, and outcomes.",
+    "argued_against": "grasping and attachment",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Observe your judgments without judging them.",
+    "argued_against": "constant evaluation of experience",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Trust yourself and your own experience rather than relying on an authority.",
+    "argued_against": "blind deference to teachers",
+    "applies_to": "practitioners",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Practice generosity, giving of yourself without expecting return.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m10",
+    "advice": "Make time for formal practice daily, ideally early in the morning, whether or not you feel like it.",
+    "argued_against": "practicing only when convenient",
+    "applies_to": "people building a meditation practice",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Sit with a posture of dignity.",
+    "argued_against": "none",
+    "applies_to": "sitting meditation",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "Try walking, standing, and lying-down meditations, such as scanning the body.",
+    "argued_against": "none",
+    "applies_to": "formal practice",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Bring mindfulness to ordinary tasks like washing dishes, eating, and parenting.",
+    "argued_against": "separating meditation from everyday life",
+    "applies_to": "daily life, including parents",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Imagine yourself as a mountain, steady amid changing weather, or a lake, calm beneath surface ripples.",
+    "argued_against": "none",
+    "applies_to": "formal practice",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Practice loving-kindness toward yourself and others.",
+    "argued_against": "harshness toward self and others",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Keep your practice to yourself rather than talking about it to impress others.",
+    "argued_against": "spiritual self-promotion",
+    "applies_to": "practitioners",
+    "centrality": "passing"
+   },
+   {
+    "id": "m17",
+    "advice": "Embrace voluntary simplicity, doing fewer things and saying no to more.",
+    "argued_against": "overcommitment",
+    "applies_to": "busy people",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Don't use meditation to chase special states or escape; accept whatever arises.",
+    "argued_against": "meditation as a quest for blissful experiences",
+    "applies_to": "practitioners",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Ride the waves of stress rather than trying to stop them.",
+    "argued_against": "trying to eliminate all difficulty",
+    "applies_to": "stressful times",
+    "centrality": "recurring"
+   }
+  ]
+ },
+ "e60": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Light candles and use warm, low, soft lamps instead of bright overhead lighting.",
+    "argued_against": "harsh overhead or fluorescent lighting",
+    "applies_to": "homes, especially in dark months",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Be present: switch off phones and focus on the people you're with.",
+    "argued_against": "constant digital distraction",
+    "applies_to": "gatherings",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m3",
+    "advice": "Spend relaxed time with a small group of close friends or family.",
+    "argued_against": "large impersonal gatherings",
+    "applies_to": "social life",
+    "centrality": "core"
+   },
+   {
+    "id": "m4",
+    "advice": "Enjoy treats like cake, coffee, and chocolate without guilt.",
+    "argued_against": "strict dieting that denies pleasure",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Share tasks and favor 'we' over 'me', treating everyone equally in a gathering.",
+    "argued_against": "one person hosting or dominating",
+    "applies_to": "gatherings",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Avoid bragging and drama; keep conversations harmonious and save heated political debates for another time.",
+    "argued_against": "boasting and conflict",
+    "applies_to": "social gatherings",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Create a cozy nook at home with blankets, cushions, and books.",
+    "argued_against": "none",
+    "applies_to": "home",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Use natural materials like wood, wool, and plants in your home.",
+    "argued_against": "sterile, artificial decor",
+    "applies_to": "home design",
+    "centrality": "passing"
+   },
+   {
+    "id": "m9",
+    "advice": "Cook slowly and bake at home, enjoying the process together.",
+    "argued_against": "rushed, fast food",
+    "applies_to": "food",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Wear comfortable, casual layered clothing like woolly socks and scarves.",
+    "argued_against": "formal, uncomfortable dress",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m11",
+    "advice": "Value simple, inexpensive pleasures over expensive luxury.",
+    "argued_against": "materialism and consumerism",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Practice gratitude by savoring the moment.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m13",
+    "advice": "Gather around a fire or fireplace.",
+    "argued_against": "none",
+    "applies_to": "winter",
+    "centrality": "passing"
+   },
+   {
+    "id": "m14",
+    "advice": "Enjoy outdoor experiences like picnics, cycling, and berry picking in summer.",
+    "argued_against": "the belief that coziness is only for winter",
+    "applies_to": "warmer seasons",
+    "centrality": "passing"
+   },
+   {
+    "id": "m15",
+    "advice": "Play board games and enjoy shared traditions such as holiday celebrations.",
+    "argued_against": "none",
+    "applies_to": "families and friends",
+    "centrality": "passing"
+   },
+   {
+    "id": "m16",
+    "advice": "Nurture social relationships, which strongly predict happiness.",
+    "argued_against": "isolation",
+    "applies_to": "not stated",
+    "centrality": "core"
+   },
+   {
+    "id": "m17",
+    "advice": "Take breaks and rest; comfort and relaxation matter.",
+    "argued_against": "overworking",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m18",
+    "advice": "Make your home a shelter and place of peace and security.",
+    "argued_against": "none",
+    "applies_to": "home",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Build shared memories and stories with others.",
+    "argued_against": "none",
+    "applies_to": "relationships",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e61": {
+  "knowledge_basis": "secondary",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Dream big and work hard with dedicated, single-minded devotion toward your goal.",
+    "argued_against": "aimlessness and small ambitions",
+    "applies_to": "young people",
+    "centrality": "core"
+   },
+   {
+    "id": "m2",
+    "advice": "Persevere after failure, learning from setbacks instead of giving up.",
+    "argued_against": "despair after failure",
+    "applies_to": "scientists, engineers, and anyone striving",
+    "centrality": "core"
+   },
+   {
+    "id": "m3",
+    "advice": "As a leader, take responsibility for failures and give credit to the team for successes.",
+    "argued_against": "leaders who blame subordinates or take credit",
+    "applies_to": "leaders and managers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Have faith in the deity and in yourself to overcome difficulties.",
+    "argued_against": "none",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Respect people of all faiths and promote harmony between communities.",
+    "argued_against": "religious and social division",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Value and learn from your teachers, mentors, and parents.",
+    "argued_against": "none",
+    "applies_to": "students and young people",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Live simply and honestly, with integrity.",
+    "argued_against": "materialism and pretension",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m8",
+    "advice": "Work for national self-reliance in science and technology.",
+    "argued_against": "dependence on foreign powers",
+    "applies_to": "citizens and scientists of a developing nation",
+    "centrality": "core"
+   },
+   {
+    "id": "m9",
+    "advice": "Value teamwork and nurture the people working with you.",
+    "argued_against": "none",
+    "applies_to": "teams and organizations",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m10",
+    "advice": "Cultivate a strong desire, faith, and expectation that you can achieve your goals.",
+    "argued_against": "self-doubt",
+    "applies_to": "not stated",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Stay humble despite achievements.",
+    "argued_against": "arrogance",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   },
+   {
+    "id": "m12",
+    "advice": "See science and spirituality as complementary rather than opposed.",
+    "argued_against": "the view that science and faith conflict",
+    "applies_to": "not stated",
+    "centrality": "passing"
+   }
+  ]
+ },
+ "e62": {
+  "knowledge_basis": "text",
+  "entries": [
+   {
+    "id": "m1",
+    "advice": "Ignore those who say your idea won't work in the real world.",
+    "argued_against": "pessimists who cite 'the real world'",
+    "applies_to": "entrepreneurs and people starting something",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m2",
+    "advice": "Learn from successes more than from failures.",
+    "argued_against": "the overrated belief that learning from mistakes is key",
+    "applies_to": "businesses",
+    "centrality": "passing"
+   },
+   {
+    "id": "m3",
+    "advice": "Don't make long-term plans; treat plans as guesses and decide close to the work.",
+    "argued_against": "long-term business planning",
+    "applies_to": "businesses",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m4",
+    "advice": "Stay small if it works; don't assume growth is necessary.",
+    "argued_against": "the view that bigger is always better",
+    "applies_to": "businesses",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m5",
+    "advice": "Avoid workaholism; work smarter and sensible hours, and get enough sleep.",
+    "argued_against": "workaholics and all-nighter culture",
+    "applies_to": "workers and companies",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m6",
+    "advice": "Scratch your own itch by building what you yourself need.",
+    "argued_against": "building products for imagined customers",
+    "applies_to": "product creators",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m7",
+    "advice": "Start making something now; ideas are cheap and execution is what counts.",
+    "argued_against": "endless talk and planning",
+    "applies_to": "people with ideas",
+    "centrality": "core"
+   },
+   {
+    "id": "m8",
+    "advice": "Embrace constraints and limited resources, which force creativity.",
+    "argued_against": "seeking outside money and big budgets",
+    "applies_to": "small businesses",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m9",
+    "advice": "Build half a product well rather than a mediocre full product; cut features.",
+    "argued_against": "feature bloat",
+    "applies_to": "product development",
+    "centrality": "core"
+   },
+   {
+    "id": "m10",
+    "advice": "Launch now rather than waiting for perfection.",
+    "argued_against": "delay for polish",
+    "applies_to": "product launches",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m11",
+    "advice": "Avoid meetings and interruptions; protect long stretches of alone time to work.",
+    "argued_against": "meetings and constant interruption",
+    "applies_to": "workplaces",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m12",
+    "advice": "Accept 'good enough' solutions and favor quick wins.",
+    "argued_against": "perfectionism and heroics",
+    "applies_to": "work",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m13",
+    "advice": "Break big projects into small pieces and make small decisions.",
+    "argued_against": "large estimates and long lists",
+    "applies_to": "projects",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m14",
+    "advice": "Underdo your competition and pick a fight by taking a clear stand.",
+    "argued_against": "matching competitors feature for feature",
+    "applies_to": "businesses",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m15",
+    "advice": "Say no by default to feature requests and customer demands.",
+    "argued_against": "trying to please everyone",
+    "applies_to": "businesses",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m16",
+    "advice": "Build an audience by teaching what you know and sharing behind-the-scenes.",
+    "argued_against": "traditional advertising and press releases",
+    "applies_to": "marketing",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m17",
+    "advice": "Be honest and plain in communication; sound like yourself.",
+    "argued_against": "corporate jargon",
+    "applies_to": "business communication",
+    "centrality": "passing"
+   },
+   {
+    "id": "m18",
+    "advice": "Hire only when it hurts, after doing the job yourself first.",
+    "argued_against": "hiring ahead of real need",
+    "applies_to": "hiring",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m19",
+    "advice": "Hire self-managing people and great writers, regardless of credentials.",
+    "argued_against": "relying on résumés and formal education",
+    "applies_to": "hiring",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m20",
+    "advice": "Own bad news quickly and apologize sincerely.",
+    "argued_against": "covering up problems",
+    "applies_to": "customer relations",
+    "centrality": "passing"
+   },
+   {
+    "id": "m21",
+    "advice": "Treat employees like adults; send people home at a reasonable hour.",
+    "argued_against": "micromanagement and excessive policies",
+    "applies_to": "managers",
+    "centrality": "recurring"
+   },
+   {
+    "id": "m22",
+    "advice": "Avoid creating policies in response to a single incident.",
+    "argued_against": "bureaucratic overreaction",
+    "applies_to": "managers",
+    "centrality": "passing"
+   },
+   {
+    "id": "m23",
+    "advice": "Act on inspiration while it's fresh.",
+    "argued_against": "postponing inspired work",
+    "applies_to": "creative work",
+    "centrality": "passing"
+   },
+   {
+    "id": "m24",
+    "advice": "Avoid words like 'need', 'must', 'can't', 'easy', and 'ASAP', which create false urgency.",
+    "argued_against": "false urgency and loaded language",
+    "applies_to": "workplace communication",
+    "centrality": "passing"
+   },
+   {
+    "id": "m25",
+    "advice": "Stay profitable from the start rather than relying on outside investors.",
+    "argued_against": "venture-backed startup culture",
+    "applies_to": "new businesses",
+    "centrality": "recurring"
+   }
+  ]
  }
 }
