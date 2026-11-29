@@ -16,6 +16,14 @@ sys.path.insert(0, str(ROOT))
 from lgdb import axes as ax  # noqa: E402
 from lgdb import stance_full as sf  # noqa: E402
 from lgdb.pipeline import load_jsonl  # noqa: E402
+from lgdb.years import year  # noqa: E402
+
+
+def era(y):
+    """Display eras for the filters (the tests keep the 3 sampling periods)."""
+    if y is None:
+        return "?"
+    return "ancient" if y < 500 else "medieval" if y < 1500 else "early" if y < 1900 else "c20" if y < 2000 else "c21"
 
 W = ROOT / "work_axes"
 
@@ -38,7 +46,8 @@ def data() -> dict:
         pos = {k: [round(c["v"], 2), None if c["spread"] is None else c["spread"], int(c["weak"])] for k, c in b["pos"].items()}
         books.append({"id": b["book"], "ru": disp[b["book"]]["ru"], "t": m["title"], "a": m["author"],
                       "y": str(m.get("year", "")).split(",")[0], "p": m["period"], "r": m["region"],
-                      "tier": disp[b["book"]]["tier"], "extra": int(b["group"] == "extra"), "pos": pos})
+                      "tier": disp[b["book"]]["tier"], "extra": int(b["group"] == "extra"), "pos": pos,
+                      "era": era(year(m.get("year", "")))})
     # default view: the 3 kept axes on which the most well-known books can be drawn (placed on 2 of 3)
     import itertools
     kept = [a["k"] for a in axes if a["keep"]]

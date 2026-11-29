@@ -96,13 +96,15 @@ select{font:inherit;font-size:.82rem;color:var(--fg);background:var(--bg);border
 <div class="ui" id="about" hidden>
  <p><b>Шкалы.</b> Сначала книги ответили на 22 житейских вопроса. Вопросы, на которые книги отвечают согласованно, сведены в 3 шкалы: «действовать или принять», «отрешиться или жить в миру», «традиция или своё суждение».</p>
  <p><b>Позиция</b> книги на шкале это среднее её ответов на вопросы этой шкалы. 2 модели отвечали вслепую, не зная названия книги. Нажмите на книгу, чтобы увидеть, какие ответы её туда поставили.</p>
- <p><b>Большие точки</b> это самые известные книги. Ромбы добавлены для узнаваемости и в статистику не входят. Полупрозрачные книги оценены только по 1 шкале из 3.</p>
+ <p><b>Большие точки</b> это известные книги; малоизвестные скрыты, их можно включить кнопкой внизу. Часть известных книг добавлена отдельно для узнаваемости и в статистику не входит (отмечено в карточке). Полупрозрачные книги оценены только по 1 шкале из 3.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const D=__DATA__;
 const REG={"South Asia":["Южная Азия","--south"],"East Asia":["Восточная Азия","--east"],"Western (Europe and the Americas)":["Запад","--west"]};
 const PER={"before 1500":["до 1500","circ"],"1500 to 1945":["1500 по 1945","sq"],"after 1945":["после 1945","tri"]};
+const ERA={ancient:["Древность, до 500 г."],medieval:["500 по 1500"],early:["1500 по 1900"],c20:["XX век"],c21:["XXI век"]};
+const ERA_RU={ancient:"древность",medieval:"500 по 1500 год",early:"1500 по 1900 год",c20:"XX век",c21:"XXI век"};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const AXC=["#ffd27a","#7fd6e0","#d7a6ff"];
 const A=Object.fromEntries(D.axes.map(a=>[a.k,a]));
@@ -122,13 +124,13 @@ DIRS.forEach((d,i)=>{const a=d.clone().multiplyScalar(LIM*S+1.2),g=new THREE.Buf
  const cone=new THREE.Mesh(new THREE.ConeGeometry(.35,1,16),new THREE.MeshBasicMaterial({color:AXC[i]}));cone.position.copy(a);cone.lookAt(a.clone().multiplyScalar(2));cone.rotateX(Math.PI/2);scene.add(cone)});
 scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2*LIM*S,2*LIM*S,2*LIM*S)),new THREE.LineBasicMaterial({color:0x2c3d55,transparent:true,opacity:.5})));
 const GEO={circ:new THREE.SphereGeometry(1,24,16),sq:new THREE.BoxGeometry(1.6,1.6,1.6),tri:new THREE.TetrahedronGeometry(1.35),oct:new THREE.OctahedronGeometry(1.35)};
-const SIZE={1:.4,2:.27,3:.19};
+const SIZE={1:.4,2:.32,3:.19};
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h}
 const jit=(id,i)=>(((hash(id+i)%1000)+1000)%1000/1000-.5)*.28;
 const pts=[];
 for(const b of D.books){const col=new THREE.Color(css(REG[b.r][1]));
  const mat=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:b.tier===1?.5:.3,roughness:.4,metalness:.1,transparent:true});
- const m=new THREE.Mesh(GEO[b.extra?"oct":PER[b.p][1]],mat);const s=SIZE[b.tier];m.scale.setScalar(s);m.userData.b=b;scene.add(m);
+ const m=new THREE.Mesh(GEO.circ,mat);const s=SIZE[b.tier];m.scale.setScalar(s);m.userData.b=b;scene.add(m);
  const cloud=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.1,depthWrite:false}));scene.add(cloud);
  const halo=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:0,depthWrite:false}));scene.add(halo);
  const drop=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.2}));scene.add(drop);
@@ -147,11 +149,11 @@ const pick=document.getElementById("pick");
  const s=document.createElement("select");s.id="ax"+i;order.forEach(a=>{const o=document.createElement("option");o.value=a.k;o.textContent=a.q+(a.keep?"":" (слабая)");s.appendChild(o)});s.value=axes[i];
  s.onchange=()=>{const v=s.value,j=axes.indexOf(v);if(j>=0&&j!==i){axes[j]=axes[i];document.getElementById("ax"+j).value=axes[j]}axes[i]=v;pts.forEach(target);poles();if(sel)card()};
  l.appendChild(s);pick.appendChild(l)});
-function chips(id,obj,key){const box=document.getElementById(id);for(const k in obj){const c=document.createElement("button");c.type="button";c.className="chip";
- c.innerHTML=obj[k][2]||(key==="region"?`<i class="dot" style="background:var(${obj[k][1]})"></i>${obj[k][0]}`:`<i class="${obj[k][1]}"></i>${obj[k][0]}`);
+function chips(id,obj,key,offk=[]){const box=document.getElementById(id);for(const k in obj){const c=document.createElement("button");c.type="button";c.className="chip";if(offk.includes(k)){off.add(key+":"+k);c.classList.add("off")}
+ c.innerHTML=obj[k][2]||(key==="region"?`<i class="dot" style="background:var(${obj[k][1]})"></i>${obj[k][0]}`:obj[k][0]);
  c.setAttribute("aria-pressed","true");c.onclick=()=>{const t=key+":"+k;off.has(t)?off.delete(t):off.add(t);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!off.has(t)))};box.appendChild(c)}}
-chips("fame",{1:["","","<i class='dot' style='background:var(--fg);width:12px;height:12px'></i>Самые известные"],2:["","","<i class='dot' style='background:var(--muted);width:9px;height:9px'></i>Известные"],3:["","","<i class='dot' style='background:var(--muted);width:6px;height:6px'></i>Для специалистов"],x:["","","<i class='oct'></i>Добавленные"]},"tier");
-chips("regions",REG,"region");chips("periods",PER,"period");
+chips("fame",{y:["","","<i class='dot' style='background:var(--fg);width:11px;height:11px'></i>Известные"],n:["","","<i class='dot' style='background:var(--muted);width:6px;height:6px'></i>Малоизвестные"]},"fam",["n"]);
+chips("regions",REG,"region");chips("periods",ERA,"era");
 {const c=document.createElement("button");c.type="button";c.className="chip off";c.id="more";c.setAttribute("aria-pressed","false");
  c.innerHTML="<i class='dot' style='background:var(--muted);opacity:.5'></i>Книги с 1 ответом из 3";
  c.onclick=()=>{minAx=minAx===2?1:2;c.classList.toggle("off",minAx===2);c.setAttribute("aria-pressed",String(minAx===1));pts.forEach(target)};
@@ -160,7 +162,7 @@ chips("regions",REG,"region");chips("periods",PER,"period");
  c.innerHTML="<i class='dot' style='background:var(--accent);opacity:.4'></i>Разброс оценок";
  c.onclick=()=>{clouds=!clouds;c.classList.toggle("off",!clouds);c.setAttribute("aria-pressed",String(clouds))};
  document.getElementById("fame").appendChild(c)}
-const visible=b=>!off.has("region:"+b.r)&&!off.has("period:"+b.p)&&!off.has("tier:"+b.tier)&&!(b.extra&&off.has("tier:x"));
+const visible=b=>!off.has("region:"+b.r)&&!off.has("era:"+b.era)&&!off.has("fam:"+(b.tier<=2?"y":"n"));
 const dl2=document.getElementById("titles");D.books.slice().sort((a,b)=>a.ru.localeCompare(b.ru)).forEach(b=>{const o=document.createElement("option");o.value=b.ru;dl2.appendChild(o)});
 document.getElementById("q").addEventListener("change",e=>{const v=e.target.value.trim().toLowerCase();const b=D.books.find(x=>x.ru.toLowerCase()===v)||D.books.find(x=>x.ru.toLowerCase().includes(v)||x.t.toLowerCase().includes(v));if(b){sel=b.id;card()}});
 let th=.75,ph=1.12,dist=62,auto=true,tth=th,tph=ph,tdist=dist;
@@ -191,7 +193,7 @@ function range(c){if(!c||c[1]===null)return "";const lo=c[0]-c[1]/2,hi=c[0]+c[1]
 function card(){const el=document.getElementById("card");if(!sel){el.hidden=true;return}
  const b=D.books.find(x=>x.id===sel);
  el.innerHTML=`<button id="close" type="button" aria-label="Закрыть">×</button>
- <div><h2>${esc(b.ru)}${b.extra?'<span class="badge">добавлена</span>':''}</h2><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${RU_R[b.r]}, ${PER[b.p][0]}.</div></div>
+ <div><h2>${esc(b.ru)}${b.extra?'<span class="badge">добавлена</span>':''}</h2><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${RU_R[b.r]}, ${ERA_RU[b.era]||""}.</div></div>
  <div class="bars">${axes.map((k,i)=>{const a=A[k],c=b.pos[k];return `<div class="bar"><div class="ends"><span>${esc(a.y)}</span><span>${esc(a.x)}</span></div>
   <div class="track">${c?`<s style="${range(c)};background:${AXC[i]}"></s><b style="left:${pct(c[0])}%;background:${AXC[i]};box-shadow:0 0 10px ${AXC[i]}"></b>`:''}</div>${c?'':'<div class="note">книга этот вопрос не затрагивает</div>'}</div>`}).join("")}</div>
  <div class="note">Почему книга здесь: её ответы на вопросы, из которых сложена каждая шкала. Жёлтая полоса на шкале это разброс между 2 моделями.</div>
@@ -215,8 +217,8 @@ function frame(t){
   p.drop.material.opacity=vis?.2:.02;p.sh.position.set(p.pos.x,FLOOR+.02,p.pos.z);p.sh.material.opacity=vis?.3:.04;
   p.lb.classList.toggle("sel",isSel);p.vis=vis}
  // labels: selected and hovered first, then the best-known books nearest the camera; a label is shown only where it overlaps none already placed
- const cand=pts.filter(p=>p.vis&&(p.b.id===sel||p.b.id===hov||p.b.tier===1||p.b.extra)).map(p=>{v.copy(p.pos).project(cam);
-  return {p,x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight,z:v.z,pr:p.b.id===sel?0:p.b.id===hov?1:p.b.tier===1?2:3}}).filter(c=>c.z<1)
+ const cand=pts.filter(p=>p.vis&&(p.b.id===sel||p.b.id===hov||p.b.tier<=2)).map(p=>{v.copy(p.pos).project(cam);
+  return {p,x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight,z:v.z,pr:p.b.id===sel?0:p.b.id===hov?1:p.b.tier+1}}).filter(c=>c.z<1)
   .sort((a,b)=>a.pr-b.pr||a.z-b.z);
  const boxes=[],on=new Set();const MAXL=innerWidth<700?5:11;
  for(const c of cand){if(on.size>=MAXL&&c.pr>1)break;const w=c.p.lw||(c.p.lw=c.p.lb.textContent.length*6.2+10),bx=[c.x+8,c.y-9,c.x+8+w,c.y+9];

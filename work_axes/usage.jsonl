@@ -52,3 +52,6 @@
 {"label": "xrecall2_02", "agent": "a6c09e0d727a93d31", "model": "claude-opus-5-5", "context_tokens": 62264, "output_tokens": 24905, "total": 87169, "note": ""}
 {"label": "xrecall2_01", "agent": "a1a6de57cc37a4182", "model": "claude-opus-5-5", "context_tokens": 62909, "output_tokens": 27766, "total": 90675, "note": ""}
 {"label": "xrecall2_00", "agent": "a6cf6ada53ec1b613", "model": "claude-opus-5-5", "context_tokens": 62938, "output_tokens": 31318, "total": 94256, "note": ""}
+{"label": "ncode_r1_00", "agent": "a96fe6ec35826682a", "model": "claude-sonnet-5-5", "context_tokens": 113675, "output_tokens": 15032, "total": 128707, "note": ""}
+{"label": "ncode_r1_01", "agent": "a46b6162146d84c83", "model": "claude-sonnet-5-5", "context_tokens": 114252, "output_tokens": 15791, "total": 130043, "note": ""}
+{"label": "ncode_r1_02", "agent": "add4315d3f11cb2d9", "model": "claude-sonnet-5-5", "context_tokens": 109486, "output_tokens": 14300, "total": 123786, "note": ""}

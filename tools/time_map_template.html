@@ -63,7 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @media (max-width:700px){h1{font-size:1.2rem}.year{font-size:1.6rem}#card{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-height:55vh}select{max-width:160px}}
 </style>
 <header class="wrap">
- <div><h1>Книги во времени</h1><div class="hint">Одни и те же книги с 2 ракурсов. Сверху вы летите сквозь века; снизу та же история на плоской ленте. Нажмите на любую книгу, чтобы открыть карточку.</div></div>
+ <div><h1>Книги во времени</h1><div class="hint">Одни и те же книги с 2 ракурсов. Сверху вы летите сквозь века; снизу та же история на плоской ленте. Показаны известные книги, линии среднего считаются по всем. Нажмите на любую книгу, чтобы открыть карточку.</div></div>
  <div class="chips" id="legend" aria-label="Линии и книги по регионам"></div>
 </header>
 <section id="fly" aria-label="Полёт сквозь время">
@@ -89,11 +89,12 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const A=Object.fromEntries(D.axes.map(a=>[a.k,a]));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // time scale: each period gets the same length, so the crowded recent decades are not squeezed
-const SEG=[[-600,1500],[1500,1945],[1945,2025]];
+const SEG=[[-600,1500],[1500,1900],[1900,2025]];
 function tu(y){y=Math.max(-600,Math.min(2025,y));for(let i=0;i<3;i++){const[a,b]=SEG[i];if(y<=b||i===2)return i+(y-a)/(b-a)}}
 function yr(u){u=Math.max(0,Math.min(3,u));const i=Math.min(2,Math.floor(u)),[a,b]=SEG[i];return a+(u-i)*(b-a)}
 const fmtY=y=>{y=Math.round(y);return y<0?`${-y} до н. э.`:`${y}`};
-const ERA=u=>u<1?"до 1500 года":u<2?"с 1500 по 1945 год":"после 1945 года";
+const ERA=u=>{const y=yr(u);return y<500?"древность":y<1500?"средние века":y<1900?"1500 по 1900 год":y<2000?"XX век":"XXI век"};
+const ERA_RU={ancient:"древность",medieval:"500 по 1500 год",early:"1500 по 1900 год",c20:"XX век",c21:"XXI век"};
 D.books.forEach(b=>b.u=tu(b.ty));
 const hj=(id,k)=>{let h=k;for(const c of id)h=(h*31+c.charCodeAt(0))%9973;return (h%100)/100-.5};
 const keys=D.axes.map(a=>a.k);
@@ -101,7 +102,8 @@ let ax2=[keys[0],keys[1]],axF=keys[0],off=new Set(),sel=null;
 function trend(k,keep){const pts=D.books.filter(b=>keep(b)&&b.pos[k]);const out=[];
  for(let u=0;u<=3.0001;u+=.04){let w=0,s=0;for(const b of pts){const g=Math.exp(-(((b.u-u)/.22)**2)/2);w+=g;s+=g*b.pos[k][0]}out.push(w>=1.5?[u,s/w]:null)}return out}
 const GROUPS=[["all","Все книги","--all",b=>true],...Object.entries(REG).map(([r,v])=>[r,v[0],v[1],b=>b.r===r])];
-const visB=b=>!off.has(b.r);
+let showRare=false;
+const visB=b=>!off.has(b.r)&&(showRare||b.tier<=2);
 /* pickers */
 function mkSel(id,val,on){const s=document.createElement("select");s.id=id;D.axes.forEach(a=>{const o=document.createElement("option");o.value=a.k;o.textContent=a.q;s.appendChild(o)});s.value=val;s.onchange=()=>on(s.value);return s}
 function pickers(){const pf=document.getElementById("pickFly");pf.innerHTML="";
@@ -113,6 +115,8 @@ function pickers(){const pf=document.getElementById("pickFly");pf.innerHTML="";
 const leg=document.getElementById("legend");
 for(const [k,name,col] of GROUPS){const c=document.createElement("button");c.type="button";c.className="chip";c.setAttribute("aria-pressed","true");
  c.innerHTML=`<i style="background:var(${col})"></i>${name}`;c.onclick=()=>{off.has(k)?off.delete(k):off.add(k);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!off.has(k)));buildFly();drawFlat()};leg.appendChild(c)}
+{const c=document.createElement("button");c.type="button";c.className="chip off";c.setAttribute("aria-pressed","false");c.innerHTML="<i style='background:var(--muted);width:6px;height:6px;border-radius:50%'></i>Малоизвестные";
+ c.onclick=()=>{showRare=!showRare;c.classList.toggle("off",!showRare);c.setAttribute("aria-pressed",String(showRare));buildFly();drawFlat()};leg.appendChild(c)}
 /* tooltip and card */
 const tip=document.getElementById("tip");
 function showTip(b,x,y){tip.hidden=false;tip.innerHTML=`<b>${esc(b.ru)}</b><br>${esc(b.a)}, ${esc(b.y)}`;tip.style.left=x+"px";tip.style.top=y+"px"}
@@ -121,7 +125,7 @@ function pick(b){sel=b?b.id:null;tip.hidden=true;card();drawFlat()}
 function card(){const el=document.getElementById("card");if(!sel){el.hidden=true;return}
  const b=D.books.find(x=>x.id===sel);
  el.innerHTML=`<button id="close" type="button" aria-label="Закрыть">×</button>
- <div><h3>${esc(b.ru)}</h3><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${REG[b.r][0]}, ${PER[b.p]}.${b.extra?" Добавлена для узнаваемости.":""}</div></div>
+ <div><h3>${esc(b.ru)}</h3><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${REG[b.r][0]}, ${ERA_RU[b.era]||""}.${b.extra?" Добавлена для узнаваемости.":""}</div></div>
  ${D.axes.map((a,i)=>{const c=b.pos[a.k];return `<div class="bar"><div class="ends"><span>${esc(a.y)}</span><span>${esc(a.x)}</span></div><div class="track">${c?`<b style="left:${pct(c[0])}%;background:${AXC[i]};box-shadow:0 0 8px ${AXC[i]}"></b>`:""}</div>${c?"":`<div class="meta">по этой шкале оценок нет</div>`}</div>`}).join("")}
  <div class="why"><div class="meta">Почему книга здесь: её ответы на вопросы, из которых сложены шкалы.</div>${[1,2,3].map(f=>{const w=(b.why||[]).filter(x=>x[0]===f);return w.length?`<div class="h" style="color:${AXC[f-1]}">${esc(A["F"+f].q)}</div>`+w.map(x=>`<div>${esc(x[1])} <b>${esc(x[2])}</b></div>`).join(""):""}).join("")}</div>`;
  el.hidden=false;document.getElementById("close").onclick=()=>pick(null)}
@@ -144,10 +148,10 @@ function buildFly(){
  world.clear();pts=[];marks.forEach(m=>scene.remove(m));marks=[];
  const rail=new THREE.LineBasicMaterial({color:0x2c3d55,transparent:true,opacity:.5});
  for(const [x,y] of [[-H,-H],[H,-H],[-H,H],[H,H]])world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y,0),new THREE.Vector3(x,y,-3*ZL)]),rail));
- for(const y of [-500,0,500,1000,1500,1700,1800,1900,1945,1970,2000,2020])world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0x223247,transparent:true,opacity:.55})).translateZ(-tu(y)*ZL));
+ for(const y of [-500,0,500,1000,1500,1700,1800,1900,1950,2000,2020])world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0x223247,transparent:true,opacity:.55})).translateZ(-tu(y)*ZL));
  const [kx,ky]=ax2;
  for(const b of D.books){const cx=b.pos[kx],cy=b.pos[ky];if(!cx&&!cy)continue;
-  const col=new THREE.Color(css(REG[b.r][1]));const r={1:.15,2:.1,3:.07}[b.tier];
+  const col=new THREE.Color(css(REG[b.r][1]));const r={1:.15,2:.12,3:.07}[b.tier];
   const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,transparent:true}));
   const j=hj(b.id,7)*.35;m.position.set((cx?cx[0]:0)*S+j,(cy?cy[0]:0)*S-j,-b.u*ZL);m.userData.b=b;m.userData.full=!!(cx&&cy);world.add(m);pts.push(m)}
  for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;const tx=trend(kx,keep),ty=trend(ky,keep),seg=[],c=new THREE.Color(css(col));
@@ -212,18 +216,18 @@ const svg=document.getElementById("svg"),NS="http://www.w3.org/2000/svg";
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function drawFlat(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W||!Hh)return;svg.setAttribute("viewBox",`0 0 ${W} ${Hh}`);svg.innerHTML="";
  const k=axF,L=34,Rm=12,T=22,B=30,X=u=>L+u/3*(W-L-Rm),Y=v=>T+(2.4-v)/4.8*(Hh-T-B);
- ["до 1500","с 1500 по 1945","после 1945"].forEach((s,i)=>{svg.appendChild(el("rect",{x:X(i),y:T,width:X(i+1)-X(i),height:Hh-T-B,fill:i%2?"rgba(150,175,205,.05)":"rgba(0,0,0,0)"}));svg.appendChild(el("text",{x:(X(i)+X(i+1))/2,y:T-6,"text-anchor":"middle"},s))});
+ ["до 1500","1500 по 1900","XX и XXI века"].forEach((s,i)=>{svg.appendChild(el("rect",{x:X(i),y:T,width:X(i+1)-X(i),height:Hh-T-B,fill:i%2?"rgba(150,175,205,.05)":"rgba(0,0,0,0)"}));svg.appendChild(el("text",{x:(X(i)+X(i+1))/2,y:T-6,"text-anchor":"middle"},s))});
  for(const v of [-2,-1,0,1,2])svg.appendChild(el("line",{x1:L,x2:W-Rm,y1:Y(v),y2:Y(v),stroke:"rgba(150,175,205,"+(v?.12:.3)+")"}));
- for(const y of (W<560?[0,1000,1700,1900,2000]:[-500,0,500,1000,1600,1700,1800,1900,1970,2000])){const x=X(tu(y));svg.appendChild(el("line",{x1:x,x2:x,y1:Hh-B,y2:Hh-B+4,stroke:"rgba(150,175,205,.5)"}));svg.appendChild(el("text",{x,y:Hh-B+15,"text-anchor":"middle"},y<0?`${-y} до н. э.`:y))}
+ for(const y of (W<560?[0,1000,1700,1900,2000]:[-500,0,500,1000,1600,1700,1800,1900,1950,2000])){const x=X(tu(y));svg.appendChild(el("line",{x1:x,x2:x,y1:Hh-B,y2:Hh-B+4,stroke:"rgba(150,175,205,.5)"}));svg.appendChild(el("text",{x,y:Hh-B+15,"text-anchor":"middle"},y<0?`${-y} до н. э.`:y))}
  svg.appendChild(el("text",{x:L+4,y:T+14,class:"pole"},"↑ "+A[k].x));svg.appendChild(el("text",{x:L+4,y:Hh-B-6,class:"pole"},"↓ "+A[k].y));
  for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;let d="",pen=false;for(const p of trend(k,keep)){if(!p){pen=false;continue}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);pen=true}
   if(d)svg.appendChild(el("path",{d,fill:"none",stroke:`var(${col})`,"stroke-width":g==="all"?3:2,"stroke-opacity":g==="all"?.9:.7,"stroke-linejoin":"round"}))}
  const placed=D.books.filter(b=>b.pos[k]&&visB(b)),boxes=[];
  placed.sort((a,b)=>b.tier-a.tier);
  for(const b of placed){const x=X(b.u),y=Y(b.pos[k][0]+hj(b.id,3)*.3);
-  const c=el("circle",{cx:x,cy:y,r:{1:4.6,2:3.4,3:2.5}[b.tier],fill:`var(${REG[b.r][1]})`,"fill-opacity":b.tier===3?.55:.9,stroke:"var(--bg)","stroke-width":1,class:b.id===sel?"sel":""});
+  const c=el("circle",{cx:x,cy:y,r:{1:4.6,2:3.8,3:2.5}[b.tier],fill:`var(${REG[b.r][1]})`,"fill-opacity":b.tier===3?.55:.9,stroke:"var(--bg)","stroke-width":1,class:b.id===sel?"sel":""});
   c.addEventListener("pointerenter",e=>showTip(b,e.clientX,e.clientY));c.addEventListener("pointerleave",()=>tip.hidden=true);c.addEventListener("click",()=>pick(b));svg.appendChild(c);b._xy=[x,y]}
- const lab=placed.filter(b=>b.tier===1||b.id===sel).sort((a,b)=>(b.id===sel)-(a.id===sel));
+ const lab=placed.filter(b=>b.tier<=2||b.id===sel).sort((a,b)=>a.tier-b.tier).sort((a,b)=>(b.id===sel)-(a.id===sel));
  for(const b of lab){const [x,y]=b._xy,w=b.ru.length*5.9+6,bx=[x+6,y-7,x+6+w,y+6];
   if(b.id!==sel&&(bx[2]>W||boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])))continue;boxes.push(bx);
   const t=el("text",{x:x+7,y:y+4,class:"blbl",fill:b.id===sel?"var(--accent)":""},b.ru);t.addEventListener("click",()=>pick(b));svg.appendChild(t)}}
