@@ -3,69 +3,88 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 [hidden]{display:none!important}
-/* Layout: two views of the same books against time. Flight: full-screen 3D tunnel along time with a year dial at the bottom. Timeline: a flat chart, time left to right. Single dark look by choice. */
-:root{color-scheme:dark;--bg:#0d1420;--bg2:#162236;--glass:rgba(16,25,40,.82);--fg:#e6edf5;--muted:#8fa0b5;--line:rgba(150,175,205,.22);
---south:#ff9152;--east:#55d68e;--west:#6f9dff;--all:#f3f6fa;--accent:#ffd27a;
+/* Layout: one scrolling page. Top: 3D flight along time (tall panel, year dial at its bottom). Below: flat timeline, time left to right. A book card slides in on the right for either view. Single dark look by choice. */
+:root{color-scheme:dark;--bg:#0d1420;--bg2:#162236;--glass:rgba(16,25,40,.84);--fg:#e6edf5;--muted:#8fa0b5;--line:rgba(150,175,205,.22);
+--south:#ff9152;--east:#55d68e;--west:#6f9dff;--all:#f3f6fa;--accent:#ffd27a;--c1:#ffd27a;--c2:#7fd6e0;
 --disp:"Spectral",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif}
-html,body{height:100%}
-body{background:radial-gradient(ellipse at 50% 40%,var(--bg2),var(--bg) 70%);color:var(--fg);font:14px/1.45 var(--body);overflow:hidden}
-.ui{position:fixed;z-index:5}
-.top{top:calc(env(safe-area-inset-top,0px) + 12px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none}
-.top>*{pointer-events:auto}
-h1{font:600 1.45rem/1.1 var(--disp);margin:0;text-shadow:0 2px 12px var(--bg)}
-.hint{color:var(--muted);font-size:.8rem;margin-top:3px;max-width:52ch}
-.tabs{display:flex;gap:4px;margin-top:8px}
-.tab{font:500 .8rem var(--body);color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
-.tab[aria-selected="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-.pick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:6px 8px;backdrop-filter:blur(6px);max-width:100%}
-.pick label{display:flex;gap:5px;align-items:center;font-size:.76rem;color:var(--muted)}
-select{font:inherit;font-size:.8rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 4px;max-width:210px}
-.legend{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 32px)}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--body);margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:14px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font:600 1.5rem/1.1 var(--disp);margin:0}
+h2{font:600 1.15rem/1.2 var(--disp);margin:0}
+.hint{color:var(--muted);font-size:.82rem;margin-top:4px;max-width:70ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:500 .76rem var(--body);color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:4px 10px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .chip.off{opacity:.35}
 .chip i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pick label{display:flex;gap:5px;align-items:center;font-size:.76rem;color:var(--muted)}
+.pick b{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font-size:.68rem;color:var(--bg)}
+select{font:inherit;font-size:.8rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 5px;max-width:230px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#tip{position:fixed;z-index:8;pointer-events:none;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.78rem;transform:translate(12px,12px)}
-/* flight */
-#fly{position:fixed;inset:0}
-#stage{position:absolute;inset:0;touch-action:none;cursor:grab}
+/* flight panel */
+#fly{position:relative;height:min(82vh,820px);min-height:520px;background:radial-gradient(ellipse at 50% 45%,var(--bg2),var(--bg) 72%);border-block:1px solid var(--line);overflow:hidden}
+#stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lbl{position:absolute;transform:translate(8px,-50%);font-size:.7rem;color:var(--fg);white-space:nowrap;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}
-.edge{position:absolute;font:600 .72rem/1.2 var(--body);color:var(--muted);max-width:150px;text-align:center;pointer-events:none}
-.edge b{display:block;color:var(--fg);font-weight:600}
-.dial{bottom:calc(env(safe-area-inset-bottom,0px) + 52px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));display:grid;gap:4px;justify-items:center}
+.edge{position:absolute;font:600 .72rem/1.2 var(--body);color:var(--fg);max-width:150px;text-align:center;text-shadow:0 0 6px var(--bg)}
+.fly-top{position:absolute;top:10px;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;pointer-events:none}
+.fly-top>*{pointer-events:auto;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.dial{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:grid;gap:4px;justify-items:center}
 .year{font:600 2.1rem/1 var(--disp);text-shadow:0 2px 16px var(--bg);font-variant-numeric:tabular-nums}
 .dialrow{display:flex;gap:8px;align-items:center;width:100%}
 #t{flex:1;accent-color:var(--accent)}
 #play{font:600 .8rem var(--body);background:var(--accent);color:var(--bg);border:0;border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .era{font-size:.72rem;color:var(--muted)}
 /* timeline */
-#flat{position:fixed;inset:0;padding-top:calc(env(safe-area-inset-top,0px) + 118px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 54px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
-#svg{width:100%;height:100%;display:block}
+#flatsec{padding-block:18px 28px;display:grid;gap:10px}
+.flathead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+#svg{width:100%;height:min(64vh,620px);min-height:380px;display:block}
 #svg text{fill:var(--muted);font:11px var(--body)}
 #svg .pole{fill:var(--fg);font:600 12px var(--body)}
-#svg .blbl{fill:var(--fg);font:10.5px var(--body);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+#svg .blbl{fill:var(--fg);font:10.5px var(--body);paint-order:stroke;stroke:var(--bg);stroke-width:3px;cursor:pointer}
 #svg circle{cursor:pointer}
-@media (max-width:700px){.dial{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}h1{font-size:1.15rem}.hint{display:none}select{max-width:150px}#flat{padding-top:calc(env(safe-area-inset-top,0px) + 150px)}.year{font-size:1.6rem}}
+#svg circle.sel{stroke:var(--accent);stroke-width:2.5}
+/* card */
+#card{position:fixed;z-index:9;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 16px);width:330px;max-height:calc(100vh - 32px);overflow:auto;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#card h3{font:600 1.1rem/1.2 var(--disp);margin:0;padding-right:24px;text-wrap:balance}
+#card .meta{color:var(--muted);font-size:.8rem}
+#close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.bar{display:grid;gap:3px}
+.bar .ends{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);gap:8px}
+.bar .ends span:last-child{text-align:right}
+.track{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(150,175,205,.12),rgba(150,175,205,.32))}
+.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line)}
+.track b{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%)}
+.why{display:grid;gap:3px;font-size:.76rem;color:var(--muted)}
+.why .h{font-weight:600;margin-top:4px}
+.why b{color:var(--fg);font-weight:500}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.78rem;transform:translate(12px,12px)}
+@media (max-width:700px){h1{font-size:1.2rem}.year{font-size:1.6rem}#card{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-height:55vh}select{max-width:160px}}
 </style>
-<div class="ui top">
- <div><h1>Книги во времени</h1><div class="hint" id="hint"></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" id="tab-fly" aria-selected="true" type="button">Полёт сквозь время</button><button class="tab" role="tab" id="tab-flat" aria-selected="false" type="button">Лента времени</button></div></div>
- <div class="pick" id="pick"></div>
-</div>
-<div id="fly">
- <div id="stage" aria-label="Полёт сквозь время: колесо или ползунок двигают по годам, перетаскивание поворачивает взгляд"></div>
+<header class="wrap">
+ <div><h1>Книги во времени</h1><div class="hint">Одни и те же книги с 2 ракурсов. Сверху вы летите сквозь века; снизу та же история на плоской ленте. Нажмите на любую книгу, чтобы открыть карточку.</div></div>
+ <div class="chips" id="legend" aria-label="Линии и книги по регионам"></div>
+</header>
+<section id="fly" aria-label="Полёт сквозь время">
+ <div id="stage" aria-label="Колесо или ползунок двигают по годам, перетаскивание поворачивает взгляд"></div>
  <div id="labels"></div>
- <div class="ui dial"><div class="year" id="yr"></div><div class="era" id="era"></div>
+ <div class="fly-top"><div class="pick" id="pickFly"></div></div>
+ <div class="dial"><div class="year" id="yr"></div><div class="era" id="era"></div>
   <div class="dialrow"><button id="play" type="button">▶ Лететь</button><input id="t" type="range" min="0" max="3" step="0.001" value="0" aria-label="Год"></div></div>
-</div>
-<div id="flat" hidden><svg id="svg" role="img" aria-label="Книги по времени и позиции на выбранном вопросе"></svg></div>
-<div class="ui legend" id="legend"></div>
+</section>
+<section id="flatsec" class="wrap" aria-label="Лента времени">
+ <div class="flathead"><div><h2>Лента времени</h2><div class="hint">Время слева направо, позиция на шкале снизу вверх. Линии это среднее книг вокруг каждого момента.</div></div><div class="pick" id="pickFlat"></div></div>
+ <svg id="svg" role="img" aria-label="Книги по времени и позиции на выбранной шкале"></svg>
+</section>
+<aside id="card" hidden aria-live="polite"></aside>
 <div id="tip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const D=__DATA__;
 const REG={"South Asia":["Южная Азия","--south"],"East Asia":["Восточная Азия","--east"],"Western (Europe and the Americas)":["Запад","--west"]};
+const PER={"before 1500":"до 1500","1500 to 1945":"1500 по 1945","after 1945":"после 1945"};
+const AXC=["#ffd27a","#7fd6e0","#d7a6ff"];
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const A=Object.fromEntries(D.axes.map(a=>[a.k,a]));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -77,143 +96,140 @@ const fmtY=y=>{y=Math.round(y);return y<0?`${-y} до н. э.`:`${y}`};
 const ERA=u=>u<1?"до 1500 года":u<2?"с 1500 по 1945 год":"после 1945 года";
 D.books.forEach(b=>b.u=tu(b.ty));
 const hj=(id,k)=>{let h=k;for(const c of id)h=(h*31+c.charCodeAt(0))%9973;return (h%100)/100-.5};
-let ax2=["K01","K02"].filter(k=>A[k]),off=new Set(),mode="fly";
-if(ax2.length<2)ax2=D.axes.slice(0,2).map(a=>a.k);
-// smoothed trend of one question over time for one group of books
+const keys=D.axes.map(a=>a.k);
+let ax2=[keys[0],keys[1]],axF=keys[0],off=new Set(),sel=null;
 function trend(k,keep){const pts=D.books.filter(b=>keep(b)&&b.pos[k]);const out=[];
  for(let u=0;u<=3.0001;u+=.04){let w=0,s=0;for(const b of pts){const g=Math.exp(-(((b.u-u)/.22)**2)/2);w+=g;s+=g*b.pos[k][0]}out.push(w>=1.5?[u,s/w]:null)}return out}
 const GROUPS=[["all","Все книги","--all",b=>true],...Object.entries(REG).map(([r,v])=>[r,v[0],v[1],b=>b.r===r])];
-// pickers
-const pick=document.getElementById("pick");
-function selects(){pick.innerHTML="";const n=mode==="fly"?2:1;
- for(let i=0;i<n;i++){const l=document.createElement("label");l.htmlFor="ax"+i;l.textContent=mode==="fly"?(i?"Вверх и вниз":"Влево и вправо"):"Вопрос";
-  const s=document.createElement("select");s.id="ax"+i;D.axes.forEach(a=>{const o=document.createElement("option");o.value=a.k;o.textContent=a.q;s.appendChild(o)});s.value=ax2[i];
-  s.onchange=()=>{const j=ax2.indexOf(s.value);if(j>=0&&j!==i)ax2[j]=ax2[i];ax2[i]=s.value;selects();rebuild()};l.appendChild(s);pick.appendChild(l)}}
-// legend: trend lines per group, toggle
+const visB=b=>!off.has(b.r);
+/* pickers */
+function mkSel(id,val,on){const s=document.createElement("select");s.id=id;D.axes.forEach(a=>{const o=document.createElement("option");o.value=a.k;o.textContent=a.q;s.appendChild(o)});s.value=val;s.onchange=()=>on(s.value);return s}
+function pickers(){const pf=document.getElementById("pickFly");pf.innerHTML="";
+ [["Влево и вправо",0],["Вверх и вниз",1]].forEach(([t,i])=>{const l=document.createElement("label");l.htmlFor="fx"+i;l.innerHTML=`<b style="background:${AXC[i]}">${i+1}</b>${t}`;
+  l.appendChild(mkSel("fx"+i,ax2[i],v=>{const j=ax2.indexOf(v);if(j>=0&&j!==i)ax2[j]=ax2[i];ax2[i]=v;pickers();buildFly();if(sel)card()}));pf.appendChild(l)});
+ const pl=document.getElementById("pickFlat");pl.innerHTML="";const l=document.createElement("label");l.htmlFor="fl";l.textContent="Шкала";
+ l.appendChild(mkSel("fl",axF,v=>{axF=v;drawFlat();if(sel)card()}));pl.appendChild(l)}
+/* legend */
 const leg=document.getElementById("legend");
 for(const [k,name,col] of GROUPS){const c=document.createElement("button");c.type="button";c.className="chip";c.setAttribute("aria-pressed","true");
- c.innerHTML=`<i style="background:var(${col})"></i>${name}`;c.onclick=()=>{off.has(k)?off.delete(k):off.add(k);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!off.has(k)));rebuild()};leg.appendChild(c)}
-const visB=b=>!off.has(b.r);
+ c.innerHTML=`<i style="background:var(${col})"></i>${name}`;c.onclick=()=>{off.has(k)?off.delete(k):off.add(k);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!off.has(k)));buildFly();drawFlat()};leg.appendChild(c)}
+/* tooltip and card */
 const tip=document.getElementById("tip");
 function showTip(b,x,y){tip.hidden=false;tip.innerHTML=`<b>${esc(b.ru)}</b><br>${esc(b.a)}, ${esc(b.y)}`;tip.style.left=x+"px";tip.style.top=y+"px"}
+const pct=v=>(Math.max(-2,Math.min(2,v))+2)/4*100;
+function pick(b){sel=b?b.id:null;tip.hidden=true;card();drawFlat()}
+function card(){const el=document.getElementById("card");if(!sel){el.hidden=true;return}
+ const b=D.books.find(x=>x.id===sel);
+ el.innerHTML=`<button id="close" type="button" aria-label="Закрыть">×</button>
+ <div><h3>${esc(b.ru)}</h3><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${REG[b.r][0]}, ${PER[b.p]}.${b.extra?" Добавлена для узнаваемости.":""}</div></div>
+ ${D.axes.map((a,i)=>{const c=b.pos[a.k];return `<div class="bar"><div class="ends"><span>${esc(a.y)}</span><span>${esc(a.x)}</span></div><div class="track">${c?`<b style="left:${pct(c[0])}%;background:${AXC[i]};box-shadow:0 0 8px ${AXC[i]}"></b>`:""}</div>${c?"":`<div class="meta">по этой шкале оценок нет</div>`}</div>`}).join("")}
+ <div class="why"><div class="meta">Почему книга здесь: её ответы на вопросы, из которых сложены шкалы.</div>${[1,2,3].map(f=>{const w=(b.why||[]).filter(x=>x[0]===f);return w.length?`<div class="h" style="color:${AXC[f-1]}">${esc(A["F"+f].q)}</div>`+w.map(x=>`<div>${esc(x[1])} <b>${esc(x[2])}</b></div>`).join(""):""}).join("")}</div>`;
+ el.hidden=false;document.getElementById("close").onclick=()=>pick(null)}
 
 /* ---------- 3D flight ---------- */
-const stage=document.getElementById("stage"),labels=document.getElementById("labels");
+const fly=document.getElementById("fly"),stage=document.getElementById("stage"),labels=document.getElementById("labels");
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d1420,18,75);
 const cam=new THREE.PerspectiveCamera(55,1,.1,200);
 scene.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(5,10,8);scene.add(dl);
 const S=3.2,ZL=36,H=2.2*S;
 const world=new THREE.Group();scene.add(world);
-// slice frame that travels with the camera
 const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0xffd27a,transparent:true,opacity:.55}));scene.add(frame);
 const cross=new THREE.Group();scene.add(cross);
-for(const [a,b] of [[[-H,0],[H,0]],[[0,-H],[0,H]]]){cross.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],a[1],0),new THREE.Vector3(b[0],b[1],0)]),new THREE.LineBasicMaterial({color:0x5a6f8c,transparent:true,opacity:.6})))}
-let marks=[],pts=[],u0=0,tu0=0,yaw=0,pitch=0,tyaw=0,tpitch=0,playing=false,hov=null;
+for(const [a,b] of [[[-H,0],[H,0]],[[0,-H],[0,H]]])cross.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],a[1],0),new THREE.Vector3(b[0],b[1],0)]),new THREE.LineBasicMaterial({color:0x5a6f8c,transparent:true,opacity:.6})));
+const halo=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.35,depthWrite:false}));scene.add(halo);
+let marks=[],pts=[],u0=0,tu0=0,yaw=0,pitch=0,tyaw=0,tpitch=0,playing=false;
 const lblEls=new Map();
-function rebuild(){
- if(mode==="flat"){drawFlat();return}
- world.clear();pts=[];marks.forEach(m=>scene.remove(m));marks=[];labels.querySelectorAll(".lbl").forEach(e=>e.remove());lblEls.clear();
- // time rails every century-ish
+function buildFly(){
+ world.clear();pts=[];marks.forEach(m=>scene.remove(m));marks=[];
  const rail=new THREE.LineBasicMaterial({color:0x2c3d55,transparent:true,opacity:.5});
  for(const [x,y] of [[-H,-H],[H,-H],[-H,H],[H,H]])world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y,0),new THREE.Vector3(x,y,-3*ZL)]),rail));
- for(const y of [-500,0,500,1000,1500,1700,1800,1900,1945,1970,2000,2020]){const z=-tu(y)*ZL;
-  world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0x223247,transparent:true,opacity:.55})).translateZ(z))}
+ for(const y of [-500,0,500,1000,1500,1700,1800,1900,1945,1970,2000,2020])world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0x223247,transparent:true,opacity:.55})).translateZ(-tu(y)*ZL));
  const [kx,ky]=ax2;
  for(const b of D.books){const cx=b.pos[kx],cy=b.pos[ky];if(!cx&&!cy)continue;
   const col=new THREE.Color(css(REG[b.r][1]));const r={1:.15,2:.1,3:.07}[b.tier];
-  const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,transparent:true,opacity:cx&&cy?1:.4}));
-  const jit=hj(b.id,7)*.35;
-  m.position.set((cx?cx[0]:0)*S+jit,(cy?cy[0]:0)*S-jit,-b.u*ZL);m.userData.b=b;world.add(m);pts.push(m)}
- // trajectories
- for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;const tx=trend(kx,keep),ty=trend(ky,keep);const seg=[];
-  const flush=()=>{if(seg.length>1){const geo=new THREE.BufferGeometry().setFromPoints(seg.slice());world.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:new THREE.Color(css(col)),transparent:true,opacity:g==="all"?.95:.8})))}seg.length=0};
-  tx.forEach((p,i)=>{const q=ty[i];if(p&&q)seg.push(new THREE.Vector3(p[1]*S,q[1]*S,-p[0]*ZL));else flush();
-  const mk=new THREE.Mesh(new THREE.SphereGeometry(g==="all"?.2:.15,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(css(col)),transparent:true}));mk.userData={tx,ty};scene.add(mk);marks.push(mk)});flush();
-  const mk=new THREE.Mesh(new THREE.SphereGeometry(g==="all"?.2:.15,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(css(col)),transparent:true}));mk.userData={tx,ty};scene.add(mk);marks.push(mk)}
+  const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,transparent:true}));
+  const j=hj(b.id,7)*.35;m.position.set((cx?cx[0]:0)*S+j,(cy?cy[0]:0)*S-j,-b.u*ZL);m.userData.b=b;m.userData.full=!!(cx&&cy);world.add(m);pts.push(m)}
+ for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;const tx=trend(kx,keep),ty=trend(ky,keep),seg=[],c=new THREE.Color(css(col));
+  const flush=()=>{if(seg.length>1)world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(seg.slice()),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:g==="all"?.95:.8})));seg.length=0};
+  tx.forEach((p,i)=>{const q=ty[i];if(p&&q)seg.push(new THREE.Vector3(p[1]*S,q[1]*S,-p[0]*ZL));else flush()});flush();
+  const mk=new THREE.Mesh(new THREE.SphereGeometry(g==="all"?.2:.15,16,12),new THREE.MeshBasicMaterial({color:c}));mk.userData={tx,ty};scene.add(mk);marks.push(mk)}
  edges()}
 const edgeEls=[0,1,2,3].map(()=>{const e=document.createElement("div");e.className="edge";labels.appendChild(e);return e});
-function edges(){const [kx,ky]=ax2;const t=[[A[kx].y,"left"],[A[kx].x,"right"],[A[ky].x,"top"],[A[ky].y,"bottom"]];
- t.forEach(([s,pos],i)=>{const e=edgeEls[i];e.innerHTML=`<b>${pos==="left"?"← ":pos==="right"?"":pos==="top"?"↑ ":"↓ "}${esc(s)}${pos==="right"?" →":""}</b>`;e.dataset.pos=pos})}
-function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.fov=w<700?70:55;cam.updateProjectionMatrix()}
-addEventListener("resize",()=>{size();if(mode==="flat")drawFlat()});size();
+function edges(){const [kx,ky]=ax2;[[A[kx].y,"left"],[A[kx].x,"right"],[A[ky].x,"top"],[A[ky].y,"bottom"]].forEach(([s,pos],i)=>{const e=edgeEls[i];
+ e.textContent=(pos==="left"?"← ":pos==="top"?"↑ ":pos==="bottom"?"↓ ":"")+s+(pos==="right"?" →":"");e.dataset.pos=pos;e.style.color=AXC[pos==="left"||pos==="right"?0:1]})}
+let FW=1,FH=1;
+function size(){FW=fly.clientWidth;FH=fly.clientHeight;R.setSize(FW,FH);cam.aspect=FW/FH;cam.fov=FW<700?70:55;cam.updateProjectionMatrix()}
 const slider=document.getElementById("t");
 slider.oninput=()=>{tu0=+slider.value;playing=false;playBtn()};
-stage.addEventListener("wheel",e=>{e.preventDefault();tu0=Math.max(0,Math.min(3,tu0+e.deltaY*.0012));playing=false;playBtn()},{passive:false});
+// the wheel flies through time; at the first or last year it lets the page scroll on
+stage.addEventListener("wheel",e=>{if((e.deltaY>0&&tu0>=3)||(e.deltaY<0&&tu0<=0))return;e.preventDefault();tu0=Math.max(0,Math.min(3,tu0+e.deltaY*.0012));playing=false;playBtn()},{passive:false});
 const ptr=new Map();let moved=0;
-stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});moved=0});
+stage.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0});
 stage.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}
  const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
- if(e.pointerType!=="mouse"&&Math.abs(dy)>Math.abs(dx)*1.5){tu0=Math.max(0,Math.min(3,tu0+dy*.004))}else{tyaw=Math.max(-.9,Math.min(.9,tyaw-dx*.004));tpitch=Math.max(-.6,Math.min(.6,tpitch-dy*.004))}
- p.x=e.clientX;p.y=e.clientY});
-const up=e=>{ptr.delete(e.pointerId);if(e.pointerType!=="mouse")tip.hidden=true;if(moved<6&&e.type==="pointerup"){const b=hit(e);if(b){showTip(b,e.clientX,e.clientY);hov=b.id}}};
+ tyaw=Math.max(-.9,Math.min(.9,tyaw-dx*.004));if(e.pointerType==="mouse")tpitch=Math.max(-.6,Math.min(.6,tpitch-dy*.004));p.x=e.clientX;p.y=e.clientY});
+const up=e=>{ptr.delete(e.pointerId);if(moved<6&&e.type==="pointerup")pick(hit(e))};
 stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
-function hit(e){mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(pts.filter(m=>visB(m.userData.b)));return h.length?h[0].object.userData.b:null}
-function hover(e){const b=hit(e);hov=b?b.id:null;if(b)showTip(b,e.clientX,e.clientY);else tip.hidden=true}
+function hit(e){const r=stage.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+ const h=ray.intersectObjects(pts.filter(m=>m.material.opacity>.1));return h.length?h[0].object.userData.b:null}
+function hover(e){const b=hit(e);stage.style.cursor=b?"pointer":"";if(b)showTip(b,e.clientX,e.clientY);else tip.hidden=true}
+stage.addEventListener("pointerleave",()=>tip.hidden=true);
 const play=document.getElementById("play");
 function playBtn(){play.textContent=playing?"❚❚ Пауза":"▶ Лететь"}
 play.onclick=()=>{if(tu0>=2.99)tu0=0;playing=!playing;playBtn()};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,v=new THREE.Vector3();
 function lbl(b){let e=lblEls.get(b.id);if(!e){e=document.createElement("div");e.className="lbl";e.textContent=b.ru;labels.appendChild(e);lblEls.set(b.id,e)}return e}
+let flyVisible=true;new IntersectionObserver(es=>flyVisible=es[0].isIntersecting).observe(fly);
 function frameFly(){
- if(playing&&!reduce){tu0=Math.min(3,tu0+.0025);if(tu0>=3)playing=false,playBtn()}
+ if(playing&&!reduce){tu0=Math.min(3,tu0+.0025);if(tu0>=3){playing=false;playBtn()}}
  u0+=(tu0-u0)*.12;yaw+=(tyaw-yaw)*.1;pitch+=(tpitch-pitch)*.1;
  const z0=-u0*ZL;slider.value=u0;document.getElementById("yr").textContent=fmtY(yr(u0));document.getElementById("era").textContent=ERA(u0);
  frame.position.z=z0;cross.position.z=z0;
- for(const mk of marks){const i=Math.round(u0/.04),p=mk.userData.tx[i],q=mk.userData.ty[i];mk.visible=!!(p&&q);if(p&&q)mk.position.set(p[1]*S,q[1]*S,z0)}
- const back=innerWidth<700?24:17;cam.position.set(Math.sin(yaw)*back,Math.sin(pitch)*back,z0+Math.cos(yaw)*Math.cos(pitch)*back);cam.lookAt(0,0,z0-6);
- // books: bright near the slice, faint far ahead, gone behind
- const near=[];
+ const i=Math.round(u0/.04);for(const mk of marks){const p=mk.userData.tx[i],q=mk.userData.ty[i];mk.visible=!!(p&&q);if(p&&q)mk.position.set(p[1]*S,q[1]*S,z0)}
+ const back=FW<700?24:17;cam.position.set(Math.sin(yaw)*back,Math.sin(pitch)*back,z0+Math.cos(yaw)*Math.cos(pitch)*back);cam.lookAt(0,0,z0-6);
+ const near=[];halo.visible=false;
  for(const m of pts){const b=m.userData.b,dz=b.u-u0,vis=visB(b);
-  const base=(b.pos[ax2[0]]&&b.pos[ax2[1]])?1:.4;
-  m.material.opacity=!vis||dz<-.03?0:base*(Math.abs(dz)<.08?1:Math.max(.15,1-dz*.9));
+  m.material.opacity=!vis||dz<-.03?0:(m.userData.full?1:.4)*(Math.abs(dz)<.08?1:Math.max(.15,1-dz*.9));
   m.scale.setScalar(Math.abs(dz)<.08?1.3:1);
-  if(vis&&Math.abs(dz)<.09&&b.tier<=2)near.push(m)}
- // labels for books in the slice, best known first, no overlaps
+  if(b.id===sel&&m.material.opacity>.1){halo.visible=true;halo.position.copy(m.position);halo.scale.setScalar(.45)}
+  if(vis&&Math.abs(dz)<.09&&(b.tier<=2||b.id===sel))near.push(m)}
  const boxes=[],on=new Set();
- near.sort((a,b)=>a.userData.b.tier-b.userData.b.tier);
- for(const m of near.slice(0,30)){v.copy(m.position).project(cam);if(v.z>1)continue;const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;
+ near.sort((a,b)=>(b.userData.b.id===sel)-(a.userData.b.id===sel)||a.userData.b.tier-b.userData.b.tier);
+ for(const m of near.slice(0,30)){v.copy(m.position).project(cam);if(v.z>1)continue;const x=(v.x+1)/2*FW,y=(1-v.y)/2*FH;
   const b=m.userData.b,w=b.ru.length*6.3+10,bx=[x+6,y-8,x+6+w,y+8];
-  if(boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])||on.size>=(innerWidth<700?5:9))continue;
-  boxes.push(bx);on.add(b.id);const e=lbl(b);e.style.left=x+"px";e.style.top=y+"px"}
+  if(b.id!==sel&&(boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])||on.size>=(FW<700?5:10)))continue;
+  boxes.push(bx);on.add(b.id);const e=lbl(b);e.style.left=x+"px";e.style.top=y+"px";e.style.color=b.id===sel?"var(--accent)":""}
  lblEls.forEach((e,id)=>e.style.opacity=on.has(id)?1:0);
- // edge labels at the slice frame
  const corners={left:[-H,0],right:[H,0],top:[0,H],bottom:[0,-H]};
- edgeEls.forEach(e=>{const c=corners[e.dataset.pos];v.set(c[0],c[1],z0).project(cam);let x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;
-  x=Math.max(80,Math.min(innerWidth-80,x));y=Math.max(150,Math.min(innerHeight-(innerWidth<700?230:210),y));e.style.left=(x-75)+"px";e.style.top=(y-10)+"px"});
+ edgeEls.forEach(e=>{const c=corners[e.dataset.pos];v.set(c[0],c[1],z0).project(cam);let x=(v.x+1)/2*FW,y=(1-v.y)/2*FH;
+  x=Math.max(80,Math.min(FW-80,x));y=Math.max(70,Math.min(FH-(FW<700?150:130),y));e.style.left=(x-75)+"px";e.style.top=(y-10)+"px"});
  R.render(scene,cam)}
 
 /* ---------- flat timeline ---------- */
 const svg=document.getElementById("svg"),NS="http://www.w3.org/2000/svg";
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function drawFlat(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W||!Hh)return;svg.setAttribute("viewBox",`0 0 ${W} ${Hh}`);svg.innerHTML="";
- const k=ax2[0],L=34,Rm=12,T=22,B=30,X=u=>L+u/3*(W-L-Rm),Y=v=>T+(2.4-v)/4.8*(Hh-T-B);
+ const k=axF,L=34,Rm=12,T=22,B=30,X=u=>L+u/3*(W-L-Rm),Y=v=>T+(2.4-v)/4.8*(Hh-T-B);
  ["до 1500","с 1500 по 1945","после 1945"].forEach((s,i)=>{svg.appendChild(el("rect",{x:X(i),y:T,width:X(i+1)-X(i),height:Hh-T-B,fill:i%2?"rgba(150,175,205,.05)":"rgba(0,0,0,0)"}));svg.appendChild(el("text",{x:(X(i)+X(i+1))/2,y:T-6,"text-anchor":"middle"},s))});
- for(const v of [-2,-1,0,1,2]){svg.appendChild(el("line",{x1:L,x2:W-Rm,y1:Y(v),y2:Y(v),stroke:"rgba(150,175,205,"+(v?.12:.3)+")"}))}
+ for(const v of [-2,-1,0,1,2])svg.appendChild(el("line",{x1:L,x2:W-Rm,y1:Y(v),y2:Y(v),stroke:"rgba(150,175,205,"+(v?.12:.3)+")"}));
  for(const y of (W<560?[0,1000,1700,1900,2000]:[-500,0,500,1000,1600,1700,1800,1900,1970,2000])){const x=X(tu(y));svg.appendChild(el("line",{x1:x,x2:x,y1:Hh-B,y2:Hh-B+4,stroke:"rgba(150,175,205,.5)"}));svg.appendChild(el("text",{x,y:Hh-B+15,"text-anchor":"middle"},y<0?`${-y} до н. э.`:y))}
  svg.appendChild(el("text",{x:L+4,y:T+14,class:"pole"},"↑ "+A[k].x));svg.appendChild(el("text",{x:L+4,y:Hh-B-6,class:"pole"},"↓ "+A[k].y));
- // trend lines
  for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;let d="",pen=false;for(const p of trend(k,keep)){if(!p){pen=false;continue}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);pen=true}
-  if(d)svg.appendChild(el("path",{d,fill:"none",stroke:`var(${col})`,"stroke-width":g==="all"?3:2,"stroke-opacity":g==="all"?.9:.75,"stroke-linejoin":"round"}))}
- // books
+  if(d)svg.appendChild(el("path",{d,fill:"none",stroke:`var(${col})`,"stroke-width":g==="all"?3:2,"stroke-opacity":g==="all"?.9:.7,"stroke-linejoin":"round"}))}
  const placed=D.books.filter(b=>b.pos[k]&&visB(b)),boxes=[];
  placed.sort((a,b)=>b.tier-a.tier);
- for(const b of placed){const jit=hj(b.id,3)*.3;const x=X(b.u),y=Y(b.pos[k][0]+jit);
-  const c=el("circle",{cx:x,cy:y,r:{1:5,2:3.6,3:2.6}[b.tier],fill:`var(${REG[b.r][1]})`,"fill-opacity":b.tier===3?.55:.9,stroke:"var(--bg)","stroke-width":1});
-  c.addEventListener("pointerenter",e=>showTip(b,e.clientX,e.clientY));c.addEventListener("pointerleave",()=>tip.hidden=true);c.addEventListener("click",e=>showTip(b,e.clientX,e.clientY));svg.appendChild(c);b._xy=[x,y]}
- for(const b of placed.filter(b=>b.tier===1).reverse()){const [x,y]=b._xy,w=b.ru.length*5.9+6,bx=[x+6,y-7,x+6+w,y+6];
-  if(bx[2]>W||boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1]))continue;boxes.push(bx);svg.appendChild(el("text",{x:x+7,y:y+4,class:"blbl"},b.ru))}}
+ for(const b of placed){const x=X(b.u),y=Y(b.pos[k][0]+hj(b.id,3)*.3);
+  const c=el("circle",{cx:x,cy:y,r:{1:4.6,2:3.4,3:2.5}[b.tier],fill:`var(${REG[b.r][1]})`,"fill-opacity":b.tier===3?.55:.9,stroke:"var(--bg)","stroke-width":1,class:b.id===sel?"sel":""});
+  c.addEventListener("pointerenter",e=>showTip(b,e.clientX,e.clientY));c.addEventListener("pointerleave",()=>tip.hidden=true);c.addEventListener("click",()=>pick(b));svg.appendChild(c);b._xy=[x,y]}
+ const lab=placed.filter(b=>b.tier===1||b.id===sel).sort((a,b)=>(b.id===sel)-(a.id===sel));
+ for(const b of lab){const [x,y]=b._xy,w=b.ru.length*5.9+6,bx=[x+6,y-7,x+6+w,y+6];
+  if(b.id!==sel&&(bx[2]>W||boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])))continue;boxes.push(bx);
+  const t=el("text",{x:x+7,y:y+4,class:"blbl",fill:b.id===sel?"var(--accent)":""},b.ru);t.addEventListener("click",()=>pick(b));svg.appendChild(t)}}
 
-/* ---------- modes ---------- */
-const HINT={fly:"Колесо, ползунок или кнопка «Лететь» двигают вас по годам. Рамка это текущий год: книги этого времени ярче и подписаны. Линии показывают, куда в среднем сдвигаются книги по ходу времени. Перетаскивание поворачивает взгляд.",
- flat:"Время идёт слева направо, позиция на вопросе снизу вверх. Линии это среднее книг вокруг каждого момента. Наведите на точку, чтобы увидеть книгу."};
-function setMode(m){mode=m;document.getElementById("fly").hidden=m!=="fly";document.getElementById("flat").hidden=m!=="flat";
- document.getElementById("tab-fly").setAttribute("aria-selected",String(m==="fly"));document.getElementById("tab-flat").setAttribute("aria-selected",String(m==="flat"));
- document.getElementById("hint").textContent=HINT[m];tip.hidden=true;selects();rebuild();try{history.replaceState(null,"","#"+(m==="fly"?"flight":"timeline"))}catch(e){}}
-document.getElementById("tab-fly").onclick=()=>setMode("fly");document.getElementById("tab-flat").onclick=()=>setMode("flat");
-function loop(){if(mode==="fly")frameFly();requestAnimationFrame(loop)}
-setMode(location.hash==="#timeline"?"flat":"fly");
-addEventListener("hashchange",()=>setMode(location.hash==="#timeline"?"flat":"fly"));
-requestAnimationFrame(loop);
+/* ---------- start ---------- */
+addEventListener("resize",()=>{size();drawFlat()});
+pickers();size();buildFly();drawFlat();
+(function loop(){if(flyVisible)frameFly();requestAnimationFrame(loop)})();
 </script>
