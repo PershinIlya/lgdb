@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 [hidden]{display:none!important}
-/* Layout: one scrolling page. Top: 3D flight along time (tall panel, year dial at its bottom). Below: flat timeline, time left to right. A book card slides in on the right for either view. Single dark look by choice. */
+/* Layout: one scrolling page. Top: a tall scroll track; its sticky 3D panel flies through time as the page scrolls (year dial at its bottom). Below: flat timeline, time left to right. A book card slides in on the right for either view. Single dark look by choice. */
 :root{color-scheme:dark;--bg:#0d1420;--bg2:#162236;--glass:rgba(16,25,40,.84);--fg:#e6edf5;--muted:#8fa0b5;--line:rgba(150,175,205,.22);
 --south:#ff9152;--east:#55d68e;--west:#6f9dff;--all:#f3f6fa;--accent:#ffd27a;--c1:#ffd27a;--c2:#7fd6e0;
 --disp:"Spectral",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif}
@@ -23,7 +23,8 @@ h2{font:600 1.15rem/1.2 var(--disp);margin:0}
 select{font:inherit;font-size:.8rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 5px;max-width:230px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* flight panel */
-#fly{position:relative;height:min(82vh,820px);min-height:520px;background:radial-gradient(ellipse at 50% 45%,var(--bg2),var(--bg) 72%);border-block:1px solid var(--line);overflow:hidden}
+#flywrap{position:relative;height:520vh}
+#fly{position:sticky;top:0;height:100vh;background:radial-gradient(ellipse at 50% 45%,var(--bg2),var(--bg) 72%);border-block:1px solid var(--line);overflow:hidden}
 #stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lbl{position:absolute;transform:translate(8px,-50%);font-size:.7rem;color:var(--fg);white-space:nowrap;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}
@@ -62,19 +63,31 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #tip{position:fixed;z-index:10;pointer-events:none;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.78rem;transform:translate(12px,12px)}
 @media (max-width:700px){h1{font-size:1.2rem}.year{font-size:1.6rem}#card{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-height:55vh}select{max-width:160px}}
 </style>
+<style>
+.mode{display:flex;gap:4px;align-items:center;font-size:.76rem;color:var(--muted)}
+.mode button{font:500 .76rem var(--body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer}
+.mode button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.tlbl{position:absolute;transform:translate(10px,-50%);font:600 .74rem var(--body);white-space:nowrap;text-shadow:0 0 8px var(--bg),0 0 3px var(--bg);pointer-events:none}
+.scrollhint{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;font-size:.72rem;color:var(--muted);text-align:right;max-width:180px}
+#svg .tname{font:600 11.5px var(--body);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+@media (max-width:700px){.scrollhint{display:none}#legend .chip{display:none}}
+</style>
 <header class="wrap">
- <div><h1>Книги во времени</h1><div class="hint">Одни и те же книги с 2 ракурсов. Сверху вы летите сквозь века; снизу та же история на плоской ленте. Показаны известные книги, линии среднего считаются по всем. Нажмите на любую книгу, чтобы открыть карточку.</div></div>
- <div class="chips" id="legend" aria-label="Линии и книги по регионам"></div>
+ <div><h1>Книги во времени</h1><div class="hint">Прокручивайте страницу вниз: вы полетите сквозь века, от древности к нашим дням. Ниже та же история на плоской ленте. Нажмите на любую книгу, чтобы открыть карточку.</div></div>
 </header>
-<section id="fly" aria-label="Полёт сквозь время">
- <div id="stage" aria-label="Колесо или ползунок двигают по годам, перетаскивание поворачивает взгляд"></div>
- <div id="labels"></div>
- <div class="fly-top"><div class="pick" id="pickFly"></div></div>
- <div class="dial"><div class="year" id="yr"></div><div class="era" id="era"></div>
-  <div class="dialrow"><button id="play" type="button">▶ Лететь</button><input id="t" type="range" min="0" max="3" step="0.001" value="0" aria-label="Год"></div></div>
+<section id="flywrap" aria-label="Полёт сквозь время">
+ <div id="fly">
+  <div id="stage" aria-label="Прокрутка страницы двигает по годам, перетаскивание поворачивает взгляд"></div>
+  <div id="labels"></div>
+  <div class="fly-top"><div class="pick" id="pickFly"></div><div class="chips" id="legend"></div></div>
+  <div class="dial"><div class="year" id="yr"></div><div class="era" id="era"></div>
+   <div class="dialrow"><button id="play" type="button">▶ Лететь</button><input id="t" type="range" min="0" max="3" step="0.001" value="0" aria-label="Год"></div></div>
+  <div class="scrollhint">Прокрутка страницы двигает время. Перетаскивание поворачивает взгляд.</div>
+ </div>
 </section>
 <section id="flatsec" class="wrap" aria-label="Лента времени">
- <div class="flathead"><div><h2>Лента времени</h2><div class="hint">Время слева направо, позиция на шкале снизу вверх. Линии это среднее книг вокруг каждого момента.</div></div><div class="pick" id="pickFlat"></div></div>
+ <div class="flathead"><div><h2>Лента времени</h2><div class="hint" id="flathint"></div></div><div class="pick" id="pickFlat"></div></div>
+ <div class="chips" id="legend2"></div>
  <svg id="svg" role="img" aria-label="Книги по времени и позиции на выбранной шкале"></svg>
 </section>
 <aside id="card" hidden aria-live="polite"></aside>
@@ -83,91 +96,119 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <script>
 const D=__DATA__;
 const REG={"South Asia":["Южная Азия","--south"],"East Asia":["Восточная Азия","--east"],"Western (Europe and the Americas)":["Запад","--west"]};
-const PER={"before 1500":"до 1500","1500 to 1945":"1500 по 1945","after 1945":"после 1945"};
 const AXC=["#ffd27a","#7fd6e0","#d7a6ff"];
+const TRC={stoic:"#f2c14e",buddhist:"#ff8f6b",christian:"#8fb8ff",confucian:"#5fe0a0",daoist:"#c7e86a",vedanta:"#ff6fb5",success:"#4fd6ff",philosophy:"#c9a2ff"};
+const ERA_RU={ancient:"древность",medieval:"500 по 1500 год",early:"1500 по 1900 год",c20:"XX век",c21:"XXI век"};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const A=Object.fromEntries(D.axes.map(a=>[a.k,a]));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-// time scale: each period gets the same length, so the crowded recent decades are not squeezed
 const SEG=[[-600,1500],[1500,1900],[1900,2025]];
 function tu(y){y=Math.max(-600,Math.min(2025,y));for(let i=0;i<3;i++){const[a,b]=SEG[i];if(y<=b||i===2)return i+(y-a)/(b-a)}}
 function yr(u){u=Math.max(0,Math.min(3,u));const i=Math.min(2,Math.floor(u)),[a,b]=SEG[i];return a+(u-i)*(b-a)}
 const fmtY=y=>{y=Math.round(y);return y<0?`${-y} до н. э.`:`${y}`};
 const ERA=u=>{const y=yr(u);return y<500?"древность":y<1500?"средние века":y<1900?"1500 по 1900 год":y<2000?"XX век":"XXI век"};
-const ERA_RU={ancient:"древность",medieval:"500 по 1500 год",early:"1500 по 1900 год",c20:"XX век",c21:"XXI век"};
 D.books.forEach(b=>b.u=tu(b.ty));
+const BY=Object.fromEntries(D.books.map(b=>[b.id,b]));
+const TR=Object.fromEntries((D.traditions||[]).map(t=>[t.k,t]));
+D.books.forEach(b=>b.tr=null);(D.traditions||[]).forEach(t=>t.ids.forEach(i=>{if(BY[i])BY[i].tr=t.k}));
 const hj=(id,k)=>{let h=k;for(const c of id)h=(h*31+c.charCodeAt(0))%9973;return (h%100)/100-.5};
 const keys=D.axes.map(a=>a.k);
-let ax2=[keys[0],keys[1]],axF=keys[0],off=new Set(),sel=null;
+let ax2=[keys[0],keys[1]],axF=keys[1],off=new Set(),sel=null,showRare=false,mode="trad";
 function trend(k,keep){const pts=D.books.filter(b=>keep(b)&&b.pos[k]);const out=[];
  for(let u=0;u<=3.0001;u+=.04){let w=0,s=0;for(const b of pts){const g=Math.exp(-(((b.u-u)/.22)**2)/2);w+=g;s+=g*b.pos[k][0]}out.push(w>=1.5?[u,s/w]:null)}return out}
+function trTrend(t,k){const bs=t.ids.map(i=>BY[i]).filter(b=>b&&b.pos[k]&&visB(b));if(bs.length<2)return [];
+ const lo=Math.min(...bs.map(b=>b.u)),hi=Math.max(...bs.map(b=>b.u)),out=[];
+ for(let u=lo;u<=hi+1e-6;u+=.01){let w=0,s=0;for(const b of bs){const g=Math.exp(-(((b.u-u)/.1)**2)/2);w+=g;s+=g*b.pos[k][0]}out.push(w>=.35?[u,s/w]:null)}return out}
+function segsOf(a){const out=[[]];for(const p of a){if(!p){if(out[out.length-1].length)out.push([]);continue}out[out.length-1].push(p)}return out.filter(x=>x.length>1)}
 const GROUPS=[["all","Все книги","--all",b=>true],...Object.entries(REG).map(([r,v])=>[r,v[0],v[1],b=>b.r===r])];
-let showRare=false;
-const visB=b=>!off.has(b.r)&&(showRare||b.tier<=2);
+const visB=b=>(showRare||b.tier<=2||b.id===sel)&&(mode==="trad"?!(b.tr&&off.has("t:"+b.tr)):!off.has("r:"+b.r));
+const colB=b=>mode==="trad"?(b.tr?TRC[b.tr]:"#6c7a8c"):css(REG[b.r][1]);
 /* pickers */
 function mkSel(id,val,on){const s=document.createElement("select");s.id=id;D.axes.forEach(a=>{const o=document.createElement("option");o.value=a.k;o.textContent=a.q;s.appendChild(o)});s.value=val;s.onchange=()=>on(s.value);return s}
 function pickers(){const pf=document.getElementById("pickFly");pf.innerHTML="";
  [["Влево и вправо",0],["Вверх и вниз",1]].forEach(([t,i])=>{const l=document.createElement("label");l.htmlFor="fx"+i;l.innerHTML=`<b style="background:${AXC[i]}">${i+1}</b>${t}`;
   l.appendChild(mkSel("fx"+i,ax2[i],v=>{const j=ax2.indexOf(v);if(j>=0&&j!==i)ax2[j]=ax2[i];ax2[i]=v;pickers();buildFly();if(sel)card()}));pf.appendChild(l)});
  const pl=document.getElementById("pickFlat");pl.innerHTML="";const l=document.createElement("label");l.htmlFor="fl";l.textContent="Шкала";
- l.appendChild(mkSel("fl",axF,v=>{axF=v;drawFlat();if(sel)card()}));pl.appendChild(l)}
-/* legend */
-const leg=document.getElementById("legend");
-for(const [k,name,col] of GROUPS){const c=document.createElement("button");c.type="button";c.className="chip";c.setAttribute("aria-pressed","true");
- c.innerHTML=`<i style="background:var(${col})"></i>${name}`;c.onclick=()=>{off.has(k)?off.delete(k):off.add(k);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!off.has(k)));buildFly();drawFlat()};leg.appendChild(c)}
-{const c=document.createElement("button");c.type="button";c.className="chip off";c.setAttribute("aria-pressed","false");c.innerHTML="<i style='background:var(--muted);width:6px;height:6px;border-radius:50%'></i>Малоизвестные";
- c.onclick=()=>{showRare=!showRare;c.classList.toggle("off",!showRare);c.setAttribute("aria-pressed",String(showRare));buildFly();drawFlat()};leg.appendChild(c)}
+ l.appendChild(mkSel("fl",axF,v=>{axF=v;drawFlat()}));pl.appendChild(l)}
+/* legends: line mode, groups, rare books; the two legends mirror each other */
+function legends(){for(const id of ["legend","legend2"]){const box=document.getElementById(id);box.innerHTML="";
+ const m=document.createElement("div");m.className="mode";m.innerHTML="Линии:";
+ for(const [k,t] of [["trad","традиции"],["reg","регионы"]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(mode===k));b.onclick=()=>{mode=k;off.clear();legends();buildFly();drawFlat();if(sel)card()};m.appendChild(b)}
+ box.appendChild(m);
+ const items=mode==="trad"?(D.traditions||[]).map(t=>["t:"+t.k,t.ru,TRC[t.k]]):GROUPS.map(([k,n,c])=>["r:"+k,n,css(c)]);
+ for(const [k,n,c] of items){const ch=document.createElement("button");ch.type="button";ch.className="chip"+(off.has(k)?" off":"");ch.setAttribute("aria-pressed",String(!off.has(k)));
+  ch.innerHTML=`<i style="background:${c}"></i>${esc(n)}`;ch.onclick=()=>{off.has(k)?off.delete(k):off.add(k);legends();buildFly();drawFlat()};box.appendChild(ch)}
+ const r=document.createElement("button");r.type="button";r.className="chip"+(showRare?"":" off");r.setAttribute("aria-pressed",String(showRare));
+ r.innerHTML="<i style='background:var(--muted);width:6px;height:6px;border-radius:50%'></i>Малоизвестные";r.onclick=()=>{showRare=!showRare;legends();buildFly();drawFlat()};box.appendChild(r)}
+ document.getElementById("flathint").textContent=mode==="trad"?"Время слева направо, позиция на шкале снизу вверх. Каждая линия это сглаженный путь одной традиции: среднее её книг вокруг каждого момента. Пунктир означает долгий перерыв между книгами.":"Время слева направо, позиция на шкале снизу вверх. Линии это среднее книг региона вокруг каждого момента."}
 /* tooltip and card */
 const tip=document.getElementById("tip");
-function showTip(b,x,y){tip.hidden=false;tip.innerHTML=`<b>${esc(b.ru)}</b><br>${esc(b.a)}, ${esc(b.y)}`;tip.style.left=x+"px";tip.style.top=y+"px"}
+function showTip(b,x,y){tip.hidden=false;tip.innerHTML=`<b>${esc(b.ru)}</b><br>${esc(b.a)}, ${esc(b.y)}${b.tr?"<br>"+esc(TR[b.tr].ru):""}`;tip.style.left=x+"px";tip.style.top=y+"px"}
 const pct=v=>(Math.max(-2,Math.min(2,v))+2)/4*100;
 function pick(b){sel=b?b.id:null;tip.hidden=true;card();drawFlat()}
 function card(){const el=document.getElementById("card");if(!sel){el.hidden=true;return}
- const b=D.books.find(x=>x.id===sel);
+ const b=BY[sel];
  el.innerHTML=`<button id="close" type="button" aria-label="Закрыть">×</button>
- <div><h3>${esc(b.ru)}</h3><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${REG[b.r][0]}, ${ERA_RU[b.era]||""}.${b.extra?" Добавлена для узнаваемости.":""}</div></div>
+ <div><h3>${esc(b.ru)}</h3><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${REG[b.r][0]}, ${ERA_RU[b.era]||""}.${b.tr?" Традиция: "+esc(TR[b.tr].ru).toLowerCase()+".":""}${b.extra?" Добавлена для узнаваемости, в статистику не входит.":""}</div></div>
  ${D.axes.map((a,i)=>{const c=b.pos[a.k];return `<div class="bar"><div class="ends"><span>${esc(a.y)}</span><span>${esc(a.x)}</span></div><div class="track">${c?`<b style="left:${pct(c[0])}%;background:${AXC[i]};box-shadow:0 0 8px ${AXC[i]}"></b>`:""}</div>${c?"":`<div class="meta">по этой шкале оценок нет</div>`}</div>`}).join("")}
  <div class="why"><div class="meta">Почему книга здесь: её ответы на вопросы, из которых сложены шкалы.</div>${[1,2,3].map(f=>{const w=(b.why||[]).filter(x=>x[0]===f);return w.length?`<div class="h" style="color:${AXC[f-1]}">${esc(A["F"+f].q)}</div>`+w.map(x=>`<div>${esc(x[1])} <b>${esc(x[2])}</b></div>`).join(""):""}).join("")}</div>`;
  el.hidden=false;document.getElementById("close").onclick=()=>pick(null)}
 
-/* ---------- 3D flight ---------- */
-const fly=document.getElementById("fly"),stage=document.getElementById("stage"),labels=document.getElementById("labels");
+/* ---------- 3D flight, driven by the page scroll ---------- */
+const wrap=document.getElementById("flywrap"),fly=document.getElementById("fly"),stage=document.getElementById("stage"),labels=document.getElementById("labels");
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d1420,18,75);
 const cam=new THREE.PerspectiveCamera(55,1,.1,200);
 scene.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(5,10,8);scene.add(dl);
 const S=3.2,ZL=36,H=2.2*S;
 const world=new THREE.Group();scene.add(world);
-const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0xffd27a,transparent:true,opacity:.55}));scene.add(frame);
+const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0xffd27a,transparent:true,opacity:.5}));scene.add(frame);
 const cross=new THREE.Group();scene.add(cross);
 for(const [a,b] of [[[-H,0],[H,0]],[[0,-H],[0,H]]])cross.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],a[1],0),new THREE.Vector3(b[0],b[1],0)]),new THREE.LineBasicMaterial({color:0x5a6f8c,transparent:true,opacity:.6})));
 const halo=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.35,depthWrite:false}));scene.add(halo);
 let marks=[],pts=[],u0=0,tu0=0,yaw=0,pitch=0,tyaw=0,tpitch=0,playing=false;
-const lblEls=new Map();
+const lblEls=new Map(),tlbls=new Map();
+const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);R.localClippingEnabled=true;
+function tube(points,color,r,op,add){const curve=new THREE.CatmullRomCurve3(points,false,"centripetal");
+ return new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(24,points.length*6),r,8,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:op,depthWrite:false,clippingPlanes:[clip],blending:add?THREE.AdditiveBlending:THREE.NormalBlending}))}
 function buildFly(){
- world.clear();pts=[];marks.forEach(m=>scene.remove(m));marks=[];
+ world.clear();pts=[];marks.forEach(m=>scene.remove(m.mesh));marks=[];tlbls.forEach(e=>e.remove());tlbls.clear();
  const rail=new THREE.LineBasicMaterial({color:0x2c3d55,transparent:true,opacity:.5});
  for(const [x,y] of [[-H,-H],[H,-H],[-H,H],[H,H]])world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y,0),new THREE.Vector3(x,y,-3*ZL)]),rail));
  for(const y of [-500,0,500,1000,1500,1700,1800,1900,1950,2000,2020])world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*H,2*H)),new THREE.LineBasicMaterial({color:0x223247,transparent:true,opacity:.55})).translateZ(-tu(y)*ZL));
- const [kx,ky]=ax2;
+ const [kx,ky]=ax2,P=b=>new THREE.Vector3(b.pos[kx][0]*S+hj(b.id,7)*.35,b.pos[ky][0]*S-hj(b.id,7)*.35,-b.u*ZL);
  for(const b of D.books){const cx=b.pos[kx],cy=b.pos[ky];if(!cx&&!cy)continue;
-  const col=new THREE.Color(css(REG[b.r][1]));const r={1:.15,2:.12,3:.07}[b.tier];
+  const col=new THREE.Color(colB(b));const r={1:.15,2:.12,3:.07}[b.tier]*(mode==="trad"&&!b.tr?.7:1);
   const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,transparent:true}));
   const j=hj(b.id,7)*.35;m.position.set((cx?cx[0]:0)*S+j,(cy?cy[0]:0)*S-j,-b.u*ZL);m.userData.b=b;m.userData.full=!!(cx&&cy);world.add(m);pts.push(m)}
- for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;const tx=trend(kx,keep),ty=trend(ky,keep),seg=[],c=new THREE.Color(css(col));
-  const flush=()=>{if(seg.length>1)world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(seg.slice()),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:g==="all"?.95:.8})));seg.length=0};
-  tx.forEach((p,i)=>{const q=ty[i];if(p&&q)seg.push(new THREE.Vector3(p[1]*S,q[1]*S,-p[0]*ZL));else flush()});flush();
-  const mk=new THREE.Mesh(new THREE.SphereGeometry(g==="all"?.2:.15,16,12),new THREE.MeshBasicMaterial({color:c}));mk.userData={tx,ty};scene.add(mk);marks.push(mk)}
+ if(mode==="trad"){
+  for(const t of D.traditions||[]){if(off.has("t:"+t.k))continue;const tx=trTrend(t,kx),ty=trTrend(t,ky);
+   const c=new THREE.Color(TRC[t.k]),samp=[];
+   for(const sg of segsOf(tx.map((p,i)=>p&&ty[i]?[p[0],p[1],ty[i][1]]:null))){const p=sg.filter((_,i)=>i%3===0||i===sg.length-1).map(q=>new THREE.Vector3(q[1]*S,q[2]*S,-q[0]*ZL));
+    world.add(tube(p,c,.05,.95,false));world.add(tube(p,c,.2,.13,true));samp.push(...p)}
+   if(!samp.length)continue;
+   const mk=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),new THREE.MeshBasicMaterial({color:c}));scene.add(mk);
+   const e=document.createElement("div");e.className="tlbl";e.style.color=TRC[t.k];e.textContent=t.ru;labels.appendChild(e);tlbls.set(t.k,e);
+   marks.push({mesh:mk,samp,lbl:e})}
+ }else{
+  for(const [g,,col,keep] of GROUPS){if(off.has("r:"+g))continue;const tx=trend(kx,keep),ty=trend(ky,keep),seg=[],c=new THREE.Color(css(col)),segs=[];
+   tx.forEach((p,i)=>{const q=ty[i];if(p&&q)seg.push(new THREE.Vector3(p[1]*S,q[1]*S,-p[0]*ZL));else if(seg.length){segs.push(seg.splice(0))}});if(seg.length)segs.push(seg.splice(0));
+   const all=[];for(const s of segs)if(s.length>1){world.add(tube(s,c,.04,.9,false));world.add(tube(s,c,.14,.14,true));all.push(...s)}
+   const mk=new THREE.Mesh(new THREE.SphereGeometry(g==="all"?.2:.15,16,12),new THREE.MeshBasicMaterial({color:c}));scene.add(mk);marks.push({mesh:mk,samp:all,lbl:null})}
+ }
  edges()}
 const edgeEls=[0,1,2,3].map(()=>{const e=document.createElement("div");e.className="edge";labels.appendChild(e);return e});
 function edges(){const [kx,ky]=ax2;[[A[kx].y,"left"],[A[kx].x,"right"],[A[ky].x,"top"],[A[ky].y,"bottom"]].forEach(([s,pos],i)=>{const e=edgeEls[i];
  e.textContent=(pos==="left"?"← ":pos==="top"?"↑ ":pos==="bottom"?"↓ ":"")+s+(pos==="right"?" →":"");e.dataset.pos=pos;e.style.color=AXC[pos==="left"||pos==="right"?0:1]})}
 let FW=1,FH=1;
 function size(){FW=fly.clientWidth;FH=fly.clientHeight;R.setSize(FW,FH);cam.aspect=FW/FH;cam.fov=FW<700?70:55;cam.updateProjectionMatrix()}
+// page scroll -> time
+const track=()=>{const r=wrap.getBoundingClientRect();return {top:r.top+scrollY,len:Math.max(1,wrap.offsetHeight-innerHeight)}};
+function fromScroll(){const t=track();tu0=3*Math.max(0,Math.min(1,(scrollY-t.top)/t.len))}
+addEventListener("scroll",fromScroll,{passive:true});
 const slider=document.getElementById("t");
-slider.oninput=()=>{tu0=+slider.value;playing=false;playBtn()};
-// the wheel flies through time; at the first or last year it lets the page scroll on
-stage.addEventListener("wheel",e=>{if((e.deltaY>0&&tu0>=3)||(e.deltaY<0&&tu0<=0))return;e.preventDefault();tu0=Math.max(0,Math.min(3,tu0+e.deltaY*.0012));playing=false;playBtn()},{passive:false});
+function goTo(u,smooth){const t=track();scrollTo({top:t.top+u/3*t.len,behavior:smooth?"smooth":"auto"})}
+slider.oninput=()=>{playing=false;playBtn();goTo(+slider.value,false)};
 const ptr=new Map();let moved=0;
 stage.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0});
 stage.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}
@@ -182,58 +223,80 @@ function hover(e){const b=hit(e);stage.style.cursor=b?"pointer":"";if(b)showTip(
 stage.addEventListener("pointerleave",()=>tip.hidden=true);
 const play=document.getElementById("play");
 function playBtn(){play.textContent=playing?"❚❚ Пауза":"▶ Лететь"}
-play.onclick=()=>{if(tu0>=2.99)tu0=0;playing=!playing;playBtn()};
+play.onclick=()=>{if(tu0>=2.99)goTo(0,false);playing=!playing;playBtn()};
+addEventListener("wheel",()=>{if(playing){playing=false;playBtn()}},{passive:true});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,v=new THREE.Vector3();
 function lbl(b){let e=lblEls.get(b.id);if(!e){e=document.createElement("div");e.className="lbl";e.textContent=b.ru;labels.appendChild(e);lblEls.set(b.id,e)}return e}
 let flyVisible=true;new IntersectionObserver(es=>flyVisible=es[0].isIntersecting).observe(fly);
+const proj=p=>{v.copy(p).project(cam);return [(v.x+1)/2*FW,(1-v.y)/2*FH,v.z]};
 function frameFly(){
- if(playing&&!reduce){tu0=Math.min(3,tu0+.0025);if(tu0>=3){playing=false;playBtn()}}
- u0+=(tu0-u0)*.12;yaw+=(tyaw-yaw)*.1;pitch+=(tpitch-pitch)*.1;
- const z0=-u0*ZL;slider.value=u0;document.getElementById("yr").textContent=fmtY(yr(u0));document.getElementById("era").textContent=ERA(u0);
- frame.position.z=z0;cross.position.z=z0;
- const i=Math.round(u0/.04);for(const mk of marks){const p=mk.userData.tx[i],q=mk.userData.ty[i];mk.visible=!!(p&&q);if(p&&q)mk.position.set(p[1]*S,q[1]*S,z0)}
+ if(playing){if(reduce){goTo(Math.min(3,tu0+.3),false)}else{const t=track();scrollBy(0,t.len*.0011);if(tu0>=2.999){playing=false;playBtn()}}}
+ u0+=(tu0-u0)*.15;yaw+=(tyaw-yaw)*.1;pitch+=(tpitch-pitch)*.1;
+ const z0=-u0*ZL;if(document.activeElement!==slider)slider.value=u0;document.getElementById("yr").textContent=fmtY(yr(u0));document.getElementById("era").textContent=ERA(u0);
+ frame.position.z=z0;cross.position.z=z0;clip.constant=z0+.4;
+ for(const m of marks){let best=null,bd=1e9;for(const p of m.samp){const d=Math.abs(p.z-z0);if(d<bd){bd=d;best=p}}
+  const on=best&&bd<.6;m.mesh.visible=on;if(on)m.mesh.position.set(best.x,best.y,z0);
+  if(m.lbl){if(on){const [x,y,z]=proj(m.mesh.position);m.lbl.style.opacity=z<1?1:0;m.lbl.style.left=x+"px";m.lbl.style.top=y+"px"}else m.lbl.style.opacity=0}}
  const back=FW<700?24:17;cam.position.set(Math.sin(yaw)*back,Math.sin(pitch)*back,z0+Math.cos(yaw)*Math.cos(pitch)*back);cam.lookAt(0,0,z0-6);
  const near=[];halo.visible=false;
  for(const m of pts){const b=m.userData.b,dz=b.u-u0,vis=visB(b);
-  m.material.opacity=!vis||dz<-.03?0:(m.userData.full?1:.4)*(Math.abs(dz)<.08?1:Math.max(.15,1-dz*.9));
+  m.material.opacity=!vis||dz<-.03?0:(m.userData.full?1:.4)*(mode==="trad"&&!b.tr?.45:1)*(Math.abs(dz)<.08?1:Math.max(.15,1-dz*.9));
   m.scale.setScalar(Math.abs(dz)<.08?1.3:1);
   if(b.id===sel&&m.material.opacity>.1){halo.visible=true;halo.position.copy(m.position);halo.scale.setScalar(.45)}
   if(vis&&Math.abs(dz)<.09&&(b.tier<=2||b.id===sel))near.push(m)}
  const boxes=[],on=new Set();
+ tlbls.forEach(e=>{if(e.style.opacity==="1"){const x=parseFloat(e.style.left),y=parseFloat(e.style.top);boxes.push([x+8,y-9,x+8+e.textContent.length*7.5,y+9])}});
  near.sort((a,b)=>(b.userData.b.id===sel)-(a.userData.b.id===sel)||a.userData.b.tier-b.userData.b.tier);
- for(const m of near.slice(0,30)){v.copy(m.position).project(cam);if(v.z>1)continue;const x=(v.x+1)/2*FW,y=(1-v.y)/2*FH;
+ for(const m of near.slice(0,30)){const [x,y,z]=proj(m.position);if(z>1)continue;
   const b=m.userData.b,w=b.ru.length*6.3+10,bx=[x+6,y-8,x+6+w,y+8];
   if(b.id!==sel&&(boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])||on.size>=(FW<700?5:10)))continue;
   boxes.push(bx);on.add(b.id);const e=lbl(b);e.style.left=x+"px";e.style.top=y+"px";e.style.color=b.id===sel?"var(--accent)":""}
  lblEls.forEach((e,id)=>e.style.opacity=on.has(id)?1:0);
  const corners={left:[-H,0],right:[H,0],top:[0,H],bottom:[0,-H]};
- edgeEls.forEach(e=>{const c=corners[e.dataset.pos];v.set(c[0],c[1],z0).project(cam);let x=(v.x+1)/2*FW,y=(1-v.y)/2*FH;
-  x=Math.max(80,Math.min(FW-80,x));y=Math.max(70,Math.min(FH-(FW<700?150:130),y));e.style.left=(x-75)+"px";e.style.top=(y-10)+"px"});
+ edgeEls.forEach(e=>{const c=corners[e.dataset.pos];let [x,y]=proj(new THREE.Vector3(c[0],c[1],z0));
+  x=Math.max(80,Math.min(FW-80,x));y=Math.max(90,Math.min(FH-(FW<700?150:130),y));e.style.left=(x-75)+"px";e.style.top=(y-10)+"px"});
  R.render(scene,cam)}
 
 /* ---------- flat timeline ---------- */
 const svg=document.getElementById("svg"),NS="http://www.w3.org/2000/svg";
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function smooth(p){if(p.length<2)return "";let d=`M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+ for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+  d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d}
 function drawFlat(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W||!Hh)return;svg.setAttribute("viewBox",`0 0 ${W} ${Hh}`);svg.innerHTML="";
- const k=axF,L=34,Rm=12,T=22,B=30,X=u=>L+u/3*(W-L-Rm),Y=v=>T+(2.4-v)/4.8*(Hh-T-B);
+ const defs=el("defs",{});defs.innerHTML='<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>';svg.appendChild(defs);
+ const k=axF,L=34,Rm=W<560?60:150,T=22,B=30,X=u=>L+u/3*(W-L-Rm),Y=v=>T+(2.4-v)/4.8*(Hh-T-B);
  ["до 1500","1500 по 1900","XX и XXI века"].forEach((s,i)=>{svg.appendChild(el("rect",{x:X(i),y:T,width:X(i+1)-X(i),height:Hh-T-B,fill:i%2?"rgba(150,175,205,.05)":"rgba(0,0,0,0)"}));svg.appendChild(el("text",{x:(X(i)+X(i+1))/2,y:T-6,"text-anchor":"middle"},s))});
  for(const v of [-2,-1,0,1,2])svg.appendChild(el("line",{x1:L,x2:W-Rm,y1:Y(v),y2:Y(v),stroke:"rgba(150,175,205,"+(v?.12:.3)+")"}));
  for(const y of (W<560?[0,1000,1700,1900,2000]:[-500,0,500,1000,1600,1700,1800,1900,1950,2000])){const x=X(tu(y));svg.appendChild(el("line",{x1:x,x2:x,y1:Hh-B,y2:Hh-B+4,stroke:"rgba(150,175,205,.5)"}));svg.appendChild(el("text",{x,y:Hh-B+15,"text-anchor":"middle"},y<0?`${-y} до н. э.`:y))}
  svg.appendChild(el("text",{x:L+4,y:T+14,class:"pole"},"↑ "+A[k].x));svg.appendChild(el("text",{x:L+4,y:Hh-B-6,class:"pole"},"↓ "+A[k].y));
- for(const [g,,col,keep] of GROUPS){if(off.has(g))continue;let d="",pen=false;for(const p of trend(k,keep)){if(!p){pen=false;continue}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);pen=true}
-  if(d)svg.appendChild(el("path",{d,fill:"none",stroke:`var(${col})`,"stroke-width":g==="all"?3:2,"stroke-opacity":g==="all"?.9:.7,"stroke-linejoin":"round"}))}
+ const yb=b=>Y(b.pos[k][0]+hj(b.id,3)*.3);
+ if(mode==="trad"){
+  const ends=[];
+  for(const t of D.traditions||[]){if(off.has("t:"+t.k))continue;const sg=segsOf(trTrend(t,k)).map(a=>a.map(q=>[X(q[0]),Y(q[1])]));if(!sg.length)continue;
+   for(let i=0;i<sg.length-1;i++){const a=sg[i][sg[i].length-1],b=sg[i+1][0];svg.appendChild(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:TRC[t.k],"stroke-width":1.4,"stroke-dasharray":"2 5","stroke-opacity":.6}))}
+   for(const p of sg){const d=smooth(p.filter((_,i)=>i%2===0||i===p.length-1));
+    svg.appendChild(el("path",{d,fill:"none",stroke:TRC[t.k],"stroke-width":9,"stroke-opacity":.25,filter:"url(#glow)"}));
+    svg.appendChild(el("path",{d,fill:"none",stroke:TRC[t.k],"stroke-width":2.8,"stroke-opacity":.95,"stroke-linecap":"round"}))}
+   const lp=sg[sg.length-1];ends.push([lp[lp.length-1],t])}
+  ends.sort((a,b)=>a[0][1]-b[0][1]);let last=-99;
+  for(const [p,t] of ends){const y=Math.max(p[1],last+14);last=y;const lx=Math.min(p[0]+8,W-Rm+8);svg.appendChild(el("line",{x1:p[0],y1:p[1],x2:lx-2,y2:y,stroke:TRC[t.k],"stroke-opacity":.4}));svg.appendChild(el("text",{x:lx,y:y+4,class:"tname",fill:TRC[t.k]},W<560?t.ru.split(" ")[0]:t.ru))}
+ }else{
+  for(const [g,,col,keep] of GROUPS){if(off.has("r:"+g))continue;const segs=[[]];for(const p of trend(k,keep)){if(!p){if(segs[segs.length-1].length)segs.push([]);continue}segs[segs.length-1].push([X(p[0]),Y(p[1])])}
+   for(const s of segs)if(s.length>1){const d=smooth(s);svg.appendChild(el("path",{d,fill:"none",stroke:`var(${col})`,"stroke-width":7,"stroke-opacity":.22,filter:"url(#glow)"}));svg.appendChild(el("path",{d,fill:"none",stroke:`var(${col})`,"stroke-width":g==="all"?3:2.2,"stroke-opacity":.9}))}}
+ }
  const placed=D.books.filter(b=>b.pos[k]&&visB(b)),boxes=[];
  placed.sort((a,b)=>b.tier-a.tier);
- for(const b of placed){const x=X(b.u),y=Y(b.pos[k][0]+hj(b.id,3)*.3);
-  const c=el("circle",{cx:x,cy:y,r:{1:4.6,2:3.8,3:2.5}[b.tier],fill:`var(${REG[b.r][1]})`,"fill-opacity":b.tier===3?.55:.9,stroke:"var(--bg)","stroke-width":1,class:b.id===sel?"sel":""});
+ for(const b of placed){const x=X(b.u),y=yb(b);
+  const c=el("circle",{cx:x,cy:y,r:{1:4.6,2:3.8,3:2.5}[b.tier]*(mode==="trad"&&!b.tr?.8:1),fill:colB(b),"fill-opacity":mode==="trad"&&!b.tr?.5:.92,stroke:"var(--bg)","stroke-width":1,class:b.id===sel?"sel":""});
   c.addEventListener("pointerenter",e=>showTip(b,e.clientX,e.clientY));c.addEventListener("pointerleave",()=>tip.hidden=true);c.addEventListener("click",()=>pick(b));svg.appendChild(c);b._xy=[x,y]}
- const lab=placed.filter(b=>b.tier<=2||b.id===sel).sort((a,b)=>a.tier-b.tier).sort((a,b)=>(b.id===sel)-(a.id===sel));
+ const lab=placed.filter(b=>b.tier<=2||b.id===sel).sort((a,b)=>(b.id===sel)-(a.id===sel)||a.tier-b.tier);
  for(const b of lab){const [x,y]=b._xy,w=b.ru.length*5.9+6,bx=[x+6,y-7,x+6+w,y+6];
-  if(b.id!==sel&&(bx[2]>W||boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])))continue;boxes.push(bx);
+  if(b.id!==sel&&(bx[2]>W-Rm+4||boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])))continue;boxes.push(bx);
   const t=el("text",{x:x+7,y:y+4,class:"blbl",fill:b.id===sel?"var(--accent)":""},b.ru);t.addEventListener("click",()=>pick(b));svg.appendChild(t)}}
 
 /* ---------- start ---------- */
 addEventListener("resize",()=>{size();drawFlat()});
-pickers();size();buildFly();drawFlat();
+pickers();legends();size();buildFly();drawFlat();fromScroll();
 (function loop(){if(flyVisible)frameFly();requestAnimationFrame(loop)})();
 </script>
