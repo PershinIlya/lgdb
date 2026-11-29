@@ -31,10 +31,10 @@ select{font:inherit;font-size:.82rem;color:var(--fg);background:var(--bg);border
 .oct{width:10px!important;height:10px!important;background:var(--fg);transform:rotate(45deg) scale(.8)}
 .chip:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.lbl{position:absolute;transform:translate(10px,-50%);font-size:.74rem;color:var(--fg);white-space:nowrap;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg);transition:opacity .2s}
+.lbl{position:absolute;transform:translate(8px,-50%);font-size:.68rem;color:var(--fg);white-space:nowrap;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg);transition:opacity .2s}
 .lbl.sel{font-weight:600;color:var(--accent);font-size:.85rem}
-.pole{position:absolute;transform:translate(-50%,-50%);font:600 .8rem/1.2 var(--body);text-align:center;padding:5px 9px;border-radius:8px;background:var(--glass);border:1px solid var(--line);max-width:170px;white-space:normal}
-.pole small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase}
+.pole{position:absolute;transform:translate(-50%,-50%);font:600 .68rem/1.2 var(--body);text-align:center;padding:3px 7px;border-radius:6px;background:rgba(16,25,40,.6);border:1px solid var(--line);max-width:130px;white-space:normal;opacity:.85}
+.pole small{display:none}
 #card{right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 120px);width:340px;max-height:calc(100% - 150px - env(safe-area-inset-top,0px));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;grid-template-rows:auto auto auto minmax(0,1fr);backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
 #card h2{font:600 1.15rem/1.2 var(--disp);margin:0;padding-right:26px;text-wrap:balance}
 #card .meta{color:var(--muted);font-size:.8rem}
@@ -60,7 +60,7 @@ select{font:inherit;font-size:.82rem;color:var(--fg);background:var(--bg);border
 #about p{margin:0}
 .search{display:flex;gap:6px;align-items:center}
 #q{font:inherit;font-size:.85rem;color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:230px;max-width:60vw}
-.lbl.t1{font-size:.8rem;font-weight:500}
+.lbl.t1{font-size:.72rem;font-weight:500}
 .mini{display:grid;gap:4px;max-height:none}
 .mini .row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:.72rem;color:var(--muted)}
 .mini .row.on{color:var(--fg)}
@@ -108,7 +108,7 @@ const AXC=["#ffd27a","#7fd6e0","#d7a6ff"];
 const A=Object.fromEntries(D.axes.map(a=>[a.k,a]));
 const score=a=>a.placed*Math.min(a.sx,a.sy)/Math.max(a.sx,a.sy,1);
 const order=D.axes.slice().sort((a,b)=>(b.keep-a.keep)||(score(b)-score(a)));
-let axes=D.default.slice(),sel=null,off=new Set(),minAx=2;
+let axes=D.default.slice(),sel=null,off=new Set(),minAx=2,clouds=false;
 const stage=document.getElementById("stage"),labels=document.getElementById("labels");
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d1420,55,110);
@@ -122,7 +122,7 @@ DIRS.forEach((d,i)=>{const a=d.clone().multiplyScalar(LIM*S+1.2),g=new THREE.Buf
  const cone=new THREE.Mesh(new THREE.ConeGeometry(.35,1,16),new THREE.MeshBasicMaterial({color:AXC[i]}));cone.position.copy(a);cone.lookAt(a.clone().multiplyScalar(2));cone.rotateX(Math.PI/2);scene.add(cone)});
 scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2*LIM*S,2*LIM*S,2*LIM*S)),new THREE.LineBasicMaterial({color:0x2c3d55,transparent:true,opacity:.5})));
 const GEO={circ:new THREE.SphereGeometry(1,24,16),sq:new THREE.BoxGeometry(1.6,1.6,1.6),tri:new THREE.TetrahedronGeometry(1.35),oct:new THREE.OctahedronGeometry(1.35)};
-const SIZE={1:.62,2:.42,3:.3};
+const SIZE={1:.4,2:.27,3:.19};
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h}
 const jit=(id,i)=>(((hash(id+i)%1000)+1000)%1000/1000-.5)*.28;
 const pts=[];
@@ -155,6 +155,10 @@ chips("regions",REG,"region");chips("periods",PER,"period");
 {const c=document.createElement("button");c.type="button";c.className="chip off";c.id="more";c.setAttribute("aria-pressed","false");
  c.innerHTML="<i class='dot' style='background:var(--muted);opacity:.5'></i>Книги с 1 ответом из 3";
  c.onclick=()=>{minAx=minAx===2?1:2;c.classList.toggle("off",minAx===2);c.setAttribute("aria-pressed",String(minAx===1));pts.forEach(target)};
+ document.getElementById("fame").appendChild(c)}
+{const c=document.createElement("button");c.type="button";c.className="chip off";c.id="spread";c.setAttribute("aria-pressed","false");
+ c.innerHTML="<i class='dot' style='background:var(--accent);opacity:.4'></i>Разброс оценок";
+ c.onclick=()=>{clouds=!clouds;c.classList.toggle("off",!clouds);c.setAttribute("aria-pressed",String(clouds))};
  document.getElementById("fame").appendChild(c)}
 const visible=b=>!off.has("region:"+b.r)&&!off.has("period:"+b.p)&&!off.has("tier:"+b.tier)&&!(b.extra&&off.has("tier:x"));
 const dl2=document.getElementById("titles");D.books.slice().sort((a,b)=>a.ru.localeCompare(b.ru)).forEach(b=>{const o=document.createElement("option");o.value=b.ru;dl2.appendChild(o)});
@@ -190,8 +194,9 @@ function card(){const el=document.getElementById("card");if(!sel){el.hidden=true
  <div><h2>${esc(b.ru)}${b.extra?'<span class="badge">добавлена</span>':''}</h2><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${RU_R[b.r]}, ${PER[b.p][0]}.</div></div>
  <div class="bars">${axes.map((k,i)=>{const a=A[k],c=b.pos[k];return `<div class="bar"><div class="ends"><span>${esc(a.y)}</span><span>${esc(a.x)}</span></div>
   <div class="track">${c?`<s style="${range(c)};background:${AXC[i]}"></s><b style="left:${pct(c[0])}%;background:${AXC[i]};box-shadow:0 0 10px ${AXC[i]}"></b>`:''}</div>${c?'':'<div class="note">книга этот вопрос не затрагивает</div>'}</div>`}).join("")}</div>
- <div class="note">Все вопросы. Точка это позиция, жёлтая полоса это разброс между 2 моделями.</div>
- <div class="mini">${order.map(a=>{const c=b.pos[a.k];return `<div class="row${axes.includes(a.k)?" on":""}"><span>${esc(a.q)}</span><div class="mt">${c?`<s style="${range(c)}"></s><b style="left:${pct(c[0])}%"></b>`:''}</div></div>`}).join("")}</div>`;
+ <div class="note">Вопросы, на которые книга отвечает. Жёлтая полоса это разброс между 2 моделями.</div>
+ <div class="mini">${order.filter(a=>b.pos[a.k]).map(a=>{const c=b.pos[a.k];return `<div class="row${axes.includes(a.k)?" on":""}"><span>${esc(a.q)}</span><div class="mt"><s style="${range(c)}"></s><b style="left:${pct(c[0])}%"></b></div></div>`}).join("")}</div>
+ <details class="note"><summary>Книга не затрагивает ещё ${order.filter(a=>!b.pos[a.k]).length} вопросов</summary>${order.filter(a=>!b.pos[a.k]).map(a=>esc(a.q)).join("<br>")}</details>`;
  el.hidden=false;about.hidden=true;info.setAttribute("aria-expanded","false");document.getElementById("close").onclick=()=>{sel=null;card()}}
 const v=new THREE.Vector3(),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function place(el,p3,show){v.copy(p3).project(cam);if(v.z>1||!show){el.style.opacity=0;return}
@@ -204,7 +209,7 @@ function frame(t){
   const vis=p.show&&visible(p.b),isSel=p.b.id===sel;
   p.m.visible=p.cloud.visible=p.drop.visible=p.sh.visible=p.halo.visible=p.show;
   p.m.material.opacity+=((vis?(p.part?.4:1):.06)-p.m.material.opacity)*.15;
-  p.m.rotation.y+=.004;p.cloud.scale.setScalar(p.cr*S*.32);p.cloud.material.opacity=vis?.06:0;
+  p.m.rotation.y+=.004;p.cloud.scale.setScalar(p.cr*S*.32);p.cloud.material.opacity=vis&&clouds?.07:0;
   p.halo.scale.setScalar(p.s*(2.4+.25*Math.sin(t/300)));p.halo.material.opacity=isSel?.3:0;
   const a=p.drop.geometry.attributes.position;a.setXYZ(0,p.pos.x,p.pos.y,p.pos.z);a.setXYZ(1,p.pos.x,FLOOR,p.pos.z);a.needsUpdate=true;
   p.drop.material.opacity=vis?.2:.02;p.sh.position.set(p.pos.x,FLOOR+.02,p.pos.z);p.sh.material.opacity=vis?.3:.04;
@@ -213,8 +218,8 @@ function frame(t){
  const cand=pts.filter(p=>p.vis&&(p.b.id===sel||p.b.id===hov||p.b.tier===1||p.b.extra)).map(p=>{v.copy(p.pos).project(cam);
   return {p,x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight,z:v.z,pr:p.b.id===sel?0:p.b.id===hov?1:p.b.tier===1?2:3}}).filter(c=>c.z<1)
   .sort((a,b)=>a.pr-b.pr||a.z-b.z);
- const boxes=[],on=new Set();const MAXL=innerWidth<700?7:16;
- for(const c of cand){if(on.size>=MAXL&&c.pr>1)break;const w=c.p.lw||(c.p.lw=c.p.lb.textContent.length*7+12),bx=[c.x+8,c.y-9,c.x+8+w,c.y+9];
+ const boxes=[],on=new Set();const MAXL=innerWidth<700?5:11;
+ for(const c of cand){if(on.size>=MAXL&&c.pr>1)break;const w=c.p.lw||(c.p.lw=c.p.lb.textContent.length*6.2+10),bx=[c.x+8,c.y-9,c.x+8+w,c.y+9];
   if(c.pr>1&&boxes.some(b=>bx[0]<b[2]&&bx[2]>b[0]&&bx[1]<b[3]&&bx[3]>b[1]))continue;boxes.push(bx);on.add(c.p);c.p.lb.style.left=c.x+"px";c.p.lb.style.top=c.y+"px"}
  for(const p of pts)p.lb.style.opacity=on.has(p)?1:0;
  DIRS.forEach((d,i)=>{place(poleEls[2*i],d.clone().multiplyScalar(LIM*S+3.4),true);place(poleEls[2*i+1],d.clone().multiplyScalar(-(LIM*S+3.4)),true)});
