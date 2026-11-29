@@ -28,6 +28,9 @@ def main():
         b["ty"] = year(meta[b["id"]]["year"])
     d["books"] = [b for b in d["books"] if b["ty"] is not None]
 
+    have = {b["id"] for b in d["books"]}
+    tr = json.loads((ROOT / "work_axes" / "traditions.json").read_text())
+    d["traditions"] = [{"k": k, "ru": t["ru"], "ids": [i for i in t["ids"] if i in have]} for k, t in tr.items()]
     html = (ROOT / "tools" / "time_map_template.html").read_text().replace("__DATA__", json.dumps(d, ensure_ascii=False))
     (ROOT / "human" / "time_map.html").write_text(html)
     print({"books": len(d["books"]), "axes": len(d["axes"])})

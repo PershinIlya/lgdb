@@ -55,3 +55,7 @@
 {"label": "ncode_r1_00", "agent": "a96fe6ec35826682a", "model": "claude-sonnet-5-5", "context_tokens": 113675, "output_tokens": 15032, "total": 128707, "note": ""}
 {"label": "ncode_r1_01", "agent": "a46b6162146d84c83", "model": "claude-sonnet-5-5", "context_tokens": 114252, "output_tokens": 15791, "total": 130043, "note": ""}
 {"label": "ncode_r1_02", "agent": "add4315d3f11cb2d9", "model": "claude-sonnet-5-5", "context_tokens": 109486, "output_tokens": 14300, "total": 123786, "note": ""}
+{"label": "ncode_r2_00", "agent": "a65a23c05c07c02ea", "model": "claude-opus-5-5", "context_tokens": 114459, "output_tokens": 14256, "total": 128715, "note": ""}
+{"label": "ncode_r2_01", "agent": "af97bbfb8f2cef71c", "model": "claude-opus-5-5", "context_tokens": 114930, "output_tokens": 15326, "total": 130256, "note": ""}
+{"label": "ncode_r2_02", "agent": "ae444c531cee3f780", "model": "claude-opus-5-5", "context_tokens": 110072, "output_tokens": 13892, "total": 123964, "note": ""}
+{"label": "ncode_fix_00", "agent": "abc3f33fe81f50511", "model": "claude-sonnet-5-5", "context_tokens": 61303, "output_tokens": 1081, "total": 62384, "note": ""}
