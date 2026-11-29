@@ -1,145 +1,150 @@
-"""Meta-level axes as latent factors of the text x topic position matrix.
+"""Few broad factors from the kept dilemma axes (work_axes, amendment 3, exploratory).
 
-Rows are texts, columns are bipolar topics, values are the text's position
-(share of its claims in camp A, 0..1). Most cells are empty because a text
-touches few topics, so the factorization only fits observed cells.
+Axis-by-axis correlations are pairwise (books placed on both axes, n >= 12), factored by eigen-
+decomposition with varimax. Each axis goes to the factor where its loading is largest (|loading| >= 0.4).
+A book's factor score is the mean of its sign-aligned positions on that factor's axes (-2..+2).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import json
+from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
+
+K = 3
+MIN_N, MIN_LOAD = 12, 0.4
+SEED = 20261129
 
 
-def _standardize(x: np.ndarray):
-    mask = ~np.isnan(x)
-    mu = np.nanmean(x, axis=0)
-    sd = np.nanstd(x, axis=0)
-    sd[~np.isfinite(sd) | (sd == 0)] = 1.0
-    mu[~np.isfinite(mu)] = 0.0
-    z = (x - mu) / sd
-    return np.where(mask, z, 0.0), mask
+def _matrix(an, rater="v", group=("real",)):
+    keep = [a["kid"] for a in an["axes"] if a["keep"]]
+    rows = [r for r, b in an["books"].items() if b["source"] == "memory" and b["group"] in group]
+    M = np.full((len(rows), len(keep)), np.nan)
+    for i, r in enumerate(rows):
+        for j, k in enumerate(keep):
+            c = an["books"][r]["pos"].get(k)
+            if c is not None and c.get(rater) is not None:
+                M[i, j] = c[rater]
+    return rows, keep, M
 
 
-def fit_masked_mf(x: np.ndarray, k: int, lam: float = 1.0, iters: int = 200,
-                  tol: float = 1e-6, seed: int = 0):
-    """Alternating least squares on observed cells only. Returns (U, V)."""
-    z, mask = _standardize(x)
-    n, m = z.shape
-    if k == 0:
-        return np.zeros((n, 0)), np.zeros((m, 0))
+def corr(M):
+    n = M.shape[1]
+    C = np.zeros((n, n))
+    for a in range(n):
+        for b in range(n):
+            m = ~np.isnan(M[:, a]) & ~np.isnan(M[:, b])
+            if a == b:
+                C[a, b] = 1
+            elif m.sum() >= MIN_N and M[m, a].std() > 0 and M[m, b].std() > 0:
+                C[a, b] = np.corrcoef(M[m, a], M[m, b])[0, 1]
+    return C
+
+
+def varimax(L, it=200):
+    p, k = L.shape
+    R = np.eye(k)
+    for _ in range(it):
+        Lr = L @ R
+        u, _, vt = np.linalg.svd(L.T @ (Lr ** 3 - Lr @ np.diag((Lr ** 2).sum(0)) / p))
+        R = u @ vt
+    return L @ R
+
+
+def loadings(M, k=K):
+    w, V = np.linalg.eigh(corr(M))
+    o = np.argsort(w)[::-1]
+    return varimax(V[:, o[:k]] * np.sqrt(np.clip(w[o[:k]], 0, None))), w[o]
+
+
+def assign(L):
+    """axis index -> (factor, sign) for axes whose largest |loading| >= MIN_LOAD."""
+    out = {}
+    for i in range(L.shape[0]):
+        f = int(np.argmax(abs(L[i])))
+        if abs(L[i, f]) >= MIN_LOAD:
+            out[i] = (f, float(np.sign(L[i, f])))
+    return out
+
+
+def scores(M, asg, k=K):
+    S = np.full((M.shape[0], k), np.nan)
+    N = np.zeros((M.shape[0], k), int)
+    for f in range(k):
+        cols = [(i, s) for i, (ff, s) in asg.items() if ff == f]
+        for r in range(M.shape[0]):
+            vals = [M[r, i] * s for i, s in cols if not np.isnan(M[r, i])]
+            if vals:
+                S[r, f], N[r, f] = np.mean(vals), len(vals)
+    return S, N
+
+
+def _congruence(a, b):
+    return float(abs(a @ b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12))
+
+
+def _eta2(x, lab, n=1000, seed=SEED):
+    x, lab = np.asarray(x, float), np.asarray(lab)
+    def e(l):
+        tot = ((x - x.mean()) ** 2).sum()
+        return sum((l == g).sum() * (x[l == g].mean() - x.mean()) ** 2 for g in np.unique(l)) / tot if tot else 0.0
+    obs = e(lab)
     rng = np.random.default_rng(seed)
-    u = rng.normal(scale=0.1, size=(n, k))
-    v = rng.normal(scale=0.1, size=(m, k))
-    eye = lam * np.eye(k)
-    prev = np.inf
-    for _ in range(iters):
-        for i in range(n):
-            o = mask[i]
-            if o.any():
-                vo = v[o]
-                u[i] = np.linalg.solve(vo.T @ vo + eye, vo.T @ z[i, o])
-        for j in range(m):
-            o = mask[:, j]
-            if o.any():
-                uo = u[o]
-                v[j] = np.linalg.solve(uo.T @ uo + eye, uo.T @ z[o, j])
-        loss = np.sum((mask * (z - u @ v.T)) ** 2)
-        if abs(prev - loss) < tol * max(1.0, prev):
-            break
-        prev = loss
-    return u, v
+    null = [e(rng.permutation(lab)) for _ in range(n)]
+    return round(float(obs), 3), round(float((np.sum(np.array(null) >= obs) + 1) / (n + 1)), 4)
 
 
-def heldout_error(x: np.ndarray, k: int, frac: float = 0.1, repeats: int = 5,
-                  lam: float = 1.0, seed: int = 0):
-    """RMSE on randomly held-out observed cells, standardized scale."""
-    rng = np.random.default_rng(seed)
-    obs = np.argwhere(~np.isnan(x))
-    errs = []
-    for r in range(repeats):
-        take = rng.choice(len(obs), size=max(1, int(frac * len(obs))), replace=False)
-        test = obs[take]
-        train = x.copy()
-        train[test[:, 0], test[:, 1]] = np.nan
-        z_full, _ = _standardize(train)  # scale from training cells only
-        mu = np.nanmean(train, axis=0)
-        sd = np.nanstd(train, axis=0)
-        sd[~np.isfinite(sd) | (sd == 0)] = 1.0
-        mu[~np.isfinite(mu)] = 0.0
-        u, v = fit_masked_mf(train, k, lam=lam, seed=seed + r)
-        pred = (u @ v.T) if k else np.zeros_like(z_full)
-        truth = (x[test[:, 0], test[:, 1]] - mu[test[:, 1]]) / sd[test[:, 1]]
-        errs.append(np.sqrt(np.mean((pred[test[:, 0], test[:, 1]] - truth) ** 2)))
-    return float(np.mean(errs)), float(np.std(errs, ddof=1) / np.sqrt(len(errs))) if len(errs) > 1 else 0.0
-
-
-def choose_k(x: np.ndarray, k_max: int = 8, **kw):
-    """Smallest k whose held-out error is within 1 standard error of the minimum.
-    k = 0 (column means only) is a candidate, so 'no latent structure' can win."""
-    table = {k: heldout_error(x, k, **kw) for k in range(0, k_max + 1)}
-    best = min(table, key=lambda k: table[k][0])
-    limit = table[best][0] + table[best][1]
-    chosen = min(k for k in table if table[k][0] <= limit)
-    return chosen, table
-
-
-def varimax(phi: np.ndarray, gamma: float = 1.0, q: int = 100, tol: float = 1e-6):
-    p, k = phi.shape
-    if k < 2:
-        return phi, np.eye(k)
-    r = np.eye(k)
-    d = 0.0
-    for _ in range(q):
-        lam = phi @ r
-        u, s, vh = np.linalg.svd(
-            phi.T @ (lam ** 3 - (gamma / p) * lam @ np.diag(np.diag(lam.T @ lam))))
-        r = u @ vh
-        d_new = np.sum(s)
-        if d_new < d * (1 + tol):
-            break
-        d = d_new
-    return phi @ r, r
-
-
-def tucker(a: np.ndarray, b: np.ndarray) -> float:
-    den = np.sqrt(np.sum(a * a) * np.sum(b * b))
-    return float(np.sum(a * b) / den) if den else 0.0
-
-
-def loadings(x: np.ndarray, k: int, lam: float = 1.0, seed: int = 0) -> np.ndarray:
-    _, v = fit_masked_mf(x, k, lam=lam, seed=seed)
-    if k >= 2:
-        v, _ = varimax(v)
-    return v
-
-
-@dataclass
-class FactorResult:
-    k: int
-    cv_table: dict
-    loadings: np.ndarray          # topics x k
-    stability: np.ndarray         # share of bootstraps with |congruence| >= threshold
-    stable: np.ndarray            # bool per factor
-
-
-def analyze(x: np.ndarray, k_max: int = 8, n_boot: int = 1000, congruence_min: float = 0.85,
-            stable_share: float = 0.8, lam: float = 1.0, seed: int = 0) -> FactorResult:
-    k, table = choose_k(x, k_max=k_max, lam=lam, seed=seed)
-    if k == 0:
-        return FactorResult(0, table, np.zeros((x.shape[1], 0)), np.array([]), np.array([], dtype=bool))
-    ref = loadings(x, k, lam=lam, seed=seed)
-    rng = np.random.default_rng(seed)
-    hits = np.zeros(k)
-    n = x.shape[0]
-    for b in range(n_boot):
-        rows = rng.integers(0, n, size=n)
-        vb = loadings(x[rows], k, lam=lam, seed=seed + b + 1)
-        c = np.array([[abs(tucker(ref[:, i], vb[:, j])) for j in range(k)] for i in range(k)])
-        ri, ci = linear_sum_assignment(-c)
-        for i, j in zip(ri, ci):
-            if c[i, j] >= congruence_min:
-                hits[i] += 1
-    share = hits / n_boot
-    return FactorResult(k, table, ref, share, share >= stable_share)
+def analyze(work: Path, key: dict) -> dict:
+    an = json.loads((work / "analysis.json").read_text())
+    rows, keep, M = _matrix(an)
+    L, eig = loadings(M)
+    asg = assign(L)
+    # split-half stability: factor each half of the books, match factors by congruence
+    rng = np.random.default_rng(SEED)
+    cong = []
+    for _ in range(50):
+        idx = rng.permutation(len(rows))
+        La, _ = loadings(M[idx[: len(rows) // 2]])
+        Lb, _ = loadings(M[idx[len(rows) // 2:]])
+        cong.append([max(_congruence(L[:, f], Lx[:, g]) for g in range(K)) for Lx in (La, Lb) for f in range(K)])
+    cong = np.array(cong).reshape(50, 2, K).mean(1)
+    S, N = scores(M, asg)
+    _, _, M1 = _matrix(an, "r1")
+    _, _, M2 = _matrix(an, "r2")
+    S1, _ = scores(M1, asg)
+    S2, _ = scores(M2, asg)
+    C = corr(M)
+    facs = []
+    for f in range(K):
+        cols = [i for i, (ff, _) in asg.items() if ff == f]
+        sg = {i: s for i, (ff, s) in asg.items() if ff == f}
+        rs = [C[a, b] * sg[a] * sg[b] for a in cols for b in cols if a < b and C[a, b] != 0]
+        rbar = float(np.mean(rs)) if rs else 0.0
+        alpha = len(cols) * rbar / (1 + (len(cols) - 1) * rbar) if cols else 0.0
+        ok = ~np.isnan(S[:, f])
+        both = ~np.isnan(S1[:, f]) & ~np.isnan(S2[:, f])
+        lab = lambda fld: [key[rows[i]][fld] for i in np.flatnonzero(ok)]  # noqa: E731
+        facs.append({
+            "factor": f + 1, "axes": [(keep[i], round(float(L[i, f]), 2), int(sg[i])) for i in sorted(cols, key=lambda i: -abs(L[i, f]))],
+            "books_scored": int(ok.sum()), "books_scored_2plus": int((N[:, f] >= 2).sum()),
+            "sd": round(float(np.nanstd(S[:, f])), 3), "mean_inter_item_r": round(rbar, 3), "alpha": round(alpha, 3),
+            "split_half_congruence": round(float(cong[:, f].mean()), 3),
+            "rater_r": round(float(np.corrcoef(S1[both, f], S2[both, f])[0, 1]), 3),
+            "eta2_period": _eta2(S[ok, f], lab("period")), "eta2_region": _eta2(S[ok, f], lab("region")),
+            "mean_by_period": {p: round(float(np.mean([S[i, f] for i in np.flatnonzero(ok) if key[rows[i]]["period"] == p])), 2)
+                               for p in ("before 1500", "1500 to 1945", "after 1945")},
+            "mean_by_region": {g: round(float(np.mean([S[i, f] for i in np.flatnonzero(ok) if key[rows[i]]["region"] == g])), 2)
+                               for g in sorted({key[r]["region"] for r in rows})},
+        })
+    # scores for every memory row incl. extra titles
+    rows_all, _, Mall = _matrix(an, group=("real", "extra"))
+    Sall, Nall = scores(Mall, asg)
+    A1, A2 = scores(_matrix(an, "r1", ("real", "extra"))[2], asg)[0], scores(_matrix(an, "r2", ("real", "extra"))[2], asg)[0]
+    f = lambda x: None if np.isnan(x) else round(float(x), 2)  # noqa: E731
+    book_scores = {an["books"][r]["book"]: {"s": [f(x) for x in Sall[i]], "n": [int(x) for x in Nall[i]],
+                                            "d": [f(abs(A1[i, j] - A2[i, j])) for j in range(K)]} for i, r in enumerate(rows_all)}
+    res = {"axis_factor": {keep[i]: [f + 1, s] for i, (f, s) in asg.items()}, "eigenvalues": [round(float(x), 2) for x in eig[:8]], "factors": facs, "book_scores": book_scores,
+           "unassigned_axes": [k for i, k in enumerate(keep) if i not in asg]}
+    (work / "factors.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return {k: v for k, v in res.items() if k != "book_scores"}

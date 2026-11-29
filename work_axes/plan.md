@@ -41,3 +41,11 @@ Modern books touch few of the 12 axes (median 4). More axes are written with the
 the 40 tension groups not used by K01..K12 that the existing axes cover worst (mean number of placed axes
 of the group's books, lowest first). Period is not used in the selection. New axes are coded like the first
 ones (S225 onward, codes_more.jsonl) and analysed with the same keep rules. K01..K12 results are unchanged.
+
+## Amendment 3 (2026-11-29, exploratory, after seeing all axis results; researcher asked for a few broad scales)
+lgdb/factors.py: pairwise correlations between the 22 kept axes (books placed on both, n >= 12), eigen-
+decomposition, varimax with 3 factors; each axis goes to the factor with its largest |loading| (>= 0.4).
+Book score = mean of sign-aligned positions on that factor's axes. Checks: standardized alpha, split-half
+congruence (50 random halves), R1 vs R2 score correlation, eta2 by period and region with permutations.
+Output work_axes/factors.json. Exploratory: the number of factors (3) was chosen for readability; the 4th
+eigenvalue (2.2) is also above 1.

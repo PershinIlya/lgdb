@@ -48,14 +48,46 @@ def data() -> dict:
     default = max(itertools.combinations(kept, 3), key=lambda t: (shown(t, lambda b: b["p"] == "after 1945"),
                                                                     shown(t, lambda b: b["tier"] == 1),
                                                                     shown(t, lambda b: True)))
-    return {"axes": axes, "books": books, "default": list(default)}
+    raw = {b["id"]: {k: v[0] for k, v in b["pos"].items()} for b in books}
+    return {"axes": axes, "books": books, "default": list(default), "raw": raw}
+
+
+FACTORS = [  # x = the pole of positive scores (see work_axes/factors.json signs)
+    {"k": "F1", "q": "Действовать или принять?", "x": "Принять и созерцать", "y": "Действовать и меняться"},
+    {"k": "F2", "q": "Отрешиться или жить в миру?", "x": "Отрешённость и всепрощение", "y": "Жизнь в миру и твёрдость"},
+    {"k": "F3", "q": "Традиция или своё суждение?", "x": "Своё суждение", "y": "Традиция и авторитет"},
+]
+
+
+def factor_data() -> dict:
+    """Same books, placed on the 3 broad factors instead of the single questions."""
+    d = data()
+    fz = json.loads((W / "factors.json").read_text())
+    ru = json.loads((W / "axes_ru.json").read_text())
+    af = fz["axis_factor"]
+    axes = [dict(f, keep=True) for f in FACTORS]
+    for i, a in enumerate(axes):
+        sc = [v["s"][i] for v in fz["book_scores"].values() if v["s"][i] is not None]
+        a.update(placed=len(sc), sx=sum(x > 0 for x in sc), sy=sum(x < 0 for x in sc),
+                 alpha=fz["factors"][i]["alpha"], r=fz["factors"][i]["rater_r"])
+    books = []
+    for b in d["books"]:
+        v = fz["book_scores"].get(b["id"])
+        if not v:
+            continue
+        b["pos"], b["why"] = {f"F{i + 1}": [v["s"][i], v["d"][i], int(v["n"][i] < 2)] for i in range(3) if v["s"][i] is not None}, []
+        for k, c in sorted(d["raw"][b["id"]].items()):
+            if k in af and abs(c) >= 0.5:  # which answer of which question put the book there
+                b["why"].append([af[k][0], ru[k]["q"], ru[k]["x"] if c > 0 else ru[k]["y"]])
+        books.append(b)
+    return {"axes": axes, "books": books, "default": ["F1", "F2", "F3"]}
 
 
 PAGE = (ROOT / "tools" / "axes_map_template.html")
 
 
 def main():
-    d = data()
+    d = factor_data()
     html = PAGE.read_text().replace("__DATA__", json.dumps(d, ensure_ascii=False))
     (ROOT / "human" / "stance_map.html").write_text(html)
     print({"books": len(d["books"]), "axes": len(d["axes"]), "kept": sum(a["keep"] for a in d["axes"])})

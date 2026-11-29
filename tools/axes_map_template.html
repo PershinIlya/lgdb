@@ -82,7 +82,7 @@ select{font:inherit;font-size:.82rem;color:var(--fg);background:var(--bg);border
 <div id="stage" aria-label="Трёхмерная карта книг: вращайте мышью или пальцем"></div>
 <div id="labels"></div>
 <div class="ui top">
- <div><h1>Карта книг о жизни</h1><div class="hint">Каждая ось это житейский вопрос с 2 ответами. Тяните, чтобы вращать, нажмите на книгу.</div>
+ <div><h1>Карта книг о жизни</h1><div class="hint">3 главные шкалы, в каждую сведено несколько житейских вопросов. Тяните, чтобы вращать, нажмите на книгу.</div>
  <div class="search" style="margin-top:8px"><input id="q" list="titles" placeholder="Найти книгу" aria-label="Найти книгу"><datalist id="titles"></datalist><button id="info" type="button" aria-expanded="false">Что здесь видно</button></div></div>
  <div class="pick" id="pick"></div>
 </div>
@@ -94,9 +94,9 @@ select{font:inherit;font-size:.82rem;color:var(--fg);background:var(--bg);border
 <aside class="ui" id="card" hidden aria-live="polite"></aside>
 <div id="tip" hidden></div>
 <div class="ui" id="about" hidden>
- <p><b>Оси.</b> Каждая ось это вопрос, на который книги отвечают по-разному. Вопросы собраны из пар «книга советует X и спорит с Y», которые есть в самих книгах.</p>
- <p><b>Позиция.</b> 2 модели вслепую отметили, советует ли книга каждый из 2 ответов. Край оси значит: советует этот ответ и спорит с другим. Центр значит: советует оба или ни один.</p>
- <p><b>Облачко</b> вокруг точки показывает, насколько модели разошлись. Большие точки это самые известные книги. Ромбы добавлены для узнаваемости и в статистику не входят. Полупрозрачные книги ответили только на 1 из 3 показанных вопросов: по 2 другим они стоят в центре.</p>
+ <p><b>Шкалы.</b> Сначала книги ответили на 22 житейских вопроса. Вопросы, на которые книги отвечают согласованно, сведены в 3 шкалы: «действовать или принять», «отрешиться или жить в миру», «традиция или своё суждение».</p>
+ <p><b>Позиция</b> книги на шкале это среднее её ответов на вопросы этой шкалы. 2 модели отвечали вслепую, не зная названия книги. Нажмите на книгу, чтобы увидеть, какие ответы её туда поставили.</p>
+ <p><b>Большие точки</b> это самые известные книги. Ромбы добавлены для узнаваемости и в статистику не входят. Полупрозрачные книги оценены только по 1 шкале из 3.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -194,9 +194,9 @@ function card(){const el=document.getElementById("card");if(!sel){el.hidden=true
  <div><h2>${esc(b.ru)}${b.extra?'<span class="badge">добавлена</span>':''}</h2><div class="meta">${esc(b.t)}. ${esc(b.a)}, ${esc(b.y)}. ${RU_R[b.r]}, ${PER[b.p][0]}.</div></div>
  <div class="bars">${axes.map((k,i)=>{const a=A[k],c=b.pos[k];return `<div class="bar"><div class="ends"><span>${esc(a.y)}</span><span>${esc(a.x)}</span></div>
   <div class="track">${c?`<s style="${range(c)};background:${AXC[i]}"></s><b style="left:${pct(c[0])}%;background:${AXC[i]};box-shadow:0 0 10px ${AXC[i]}"></b>`:''}</div>${c?'':'<div class="note">книга этот вопрос не затрагивает</div>'}</div>`}).join("")}</div>
- <div class="note">Вопросы, на которые книга отвечает. Жёлтая полоса это разброс между 2 моделями.</div>
- <div class="mini">${order.filter(a=>b.pos[a.k]).map(a=>{const c=b.pos[a.k];return `<div class="row${axes.includes(a.k)?" on":""}"><span>${esc(a.q)}</span><div class="mt"><s style="${range(c)}"></s><b style="left:${pct(c[0])}%"></b></div></div>`}).join("")}</div>
- <details class="note"><summary>Книга не затрагивает ещё ${order.filter(a=>!b.pos[a.k]).length} вопросов</summary>${order.filter(a=>!b.pos[a.k]).map(a=>esc(a.q)).join("<br>")}</details>`;
+ <div class="note">Почему книга здесь: её ответы на вопросы, из которых сложена каждая шкала. Жёлтая полоса на шкале это разброс между 2 моделями.</div>
+ <div class="mini">${[1,2,3].map(f=>{const w=(b.why||[]).filter(x=>x[0]===f);return w.length?`<div class="row on" style="grid-template-columns:1fr"><span style="color:${AXC[f-1]};font-weight:600">${esc(A["F"+f].q)}</span></div>`+w.map(x=>`<div class="row" style="grid-template-columns:1fr"><span>${esc(x[1])} <b style="color:var(--fg);font-weight:500">${esc(x[2])}</b></span></div>`).join(""):""}).join("")}</div>`;
+
  el.hidden=false;about.hidden=true;info.setAttribute("aria-expanded","false");document.getElementById("close").onclick=()=>{sel=null;card()}}
 const v=new THREE.Vector3(),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function place(el,p3,show){v.copy(p3).project(cam);if(v.z>1||!show){el.style.opacity=0;return}

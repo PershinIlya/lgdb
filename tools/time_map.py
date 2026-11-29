@@ -21,13 +21,13 @@ from lgdb.years import year  # noqa: E402
 
 
 def main():
-    d = axes_map.data()
+    d = axes_map.factor_data()
     meta = {b["id"]: b for b in sf.books()}
     meta.update({b["id"]: b for b in ax.extra_books(ROOT / "work_axes")})
     for b in d["books"]:
         b["ty"] = year(meta[b["id"]]["year"])
     d["books"] = [b for b in d["books"] if b["ty"] is not None]
-    d["axes"] = [a for a in d["axes"] if a["keep"]]
+
     html = (ROOT / "tools" / "time_map_template.html").read_text().replace("__DATA__", json.dumps(d, ensure_ascii=False))
     (ROOT / "human" / "time_map.html").write_text(html)
     print({"books": len(d["books"]), "axes": len(d["axes"])})

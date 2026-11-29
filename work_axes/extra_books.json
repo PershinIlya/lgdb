@@ -1,26 +1,598 @@
 [
-{"id":"e01","title":"The Subtle Art of Not Giving a F*ck","author":"Mark Manson","year":"2016","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e02","title":"12 Rules for Life: An Antidote to Chaos","author":"Jordan B. Peterson","year":"2018","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e03","title":"The Four Agreements","author":"Don Miguel Ruiz","year":"1997","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e04","title":"Ikigai: The Japanese Secret to a Long and Happy Life","author":"Hector Garcia and Francesc Miralles","year":"2016","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e05","title":"Mindset: The New Psychology of Success","author":"Carol S. Dweck","year":"2006","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e06","title":"Deep Work","author":"Cal Newport","year":"2016","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e07","title":"Essentialism: The Disciplined Pursuit of Less","author":"Greg McKeown","year":"2014","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e08","title":"Daring Greatly","author":"Brene Brown","year":"2012","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e09","title":"The Road Less Traveled","author":"M. Scott Peck","year":"1978","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e10","title":"Rich Dad Poor Dad","author":"Robert Kiyosaki","year":"1997","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e11","title":"The 4-Hour Workweek","author":"Tim Ferriss","year":"2007","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e12","title":"How to Stop Worrying and Start Living","author":"Dale Carnegie","year":"1948","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e13","title":"The Prince","author":"Niccolo Machiavelli","year":"1532","period":"1500 to 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e14","title":"The Prophet","author":"Kahlil Gibran","year":"1923","period":"1500 to 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e15","title":"The Alchemist","author":"Paulo Coelho","year":"1988","period":"after 1945","region":"Western (Europe and the Americas)","kind":"novel"},
-{"id":"e16","title":"Who Moved My Cheese?","author":"Spencer Johnson","year":"1998","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e17","title":"Tuesdays with Morrie","author":"Mitch Albom","year":"1997","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e18","title":"The Last Lecture","author":"Randy Pausch","year":"2008","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e19","title":"This Is Water (Kenyon College commencement speech)","author":"David Foster Wallace","year":"2005","period":"after 1945","region":"Western (Europe and the Americas)","kind":"speech"},
-{"id":"e20","title":"Stanford commencement address (Stay Hungry, Stay Foolish)","author":"Steve Jobs","year":"2005","period":"after 1945","region":"Western (Europe and the Americas)","kind":"speech"},
-{"id":"e21","title":"Desiderata","author":"Max Ehrmann","year":"1927","period":"1500 to 1945","region":"Western (Europe and the Americas)","kind":"poem"},
-{"id":"e22","title":"Ego Is the Enemy","author":"Ryan Holiday","year":"2016","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e23","title":"Grit: The Power of Passion and Perseverance","author":"Angela Duckworth","year":"2016","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"},
-{"id":"e24","title":"The Happiness Hypothesis","author":"Jonathan Haidt","year":"2006","period":"after 1945","region":"Western (Europe and the Americas)","kind":"book"}
+{
+"id": "e01",
+"title": "The Subtle Art of Not Giving a F*ck",
+"author": "Mark Manson",
+"year": "2016",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e02",
+"title": "12 Rules for Life: An Antidote to Chaos",
+"author": "Jordan B. Peterson",
+"year": "2018",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e03",
+"title": "The Four Agreements",
+"author": "Don Miguel Ruiz",
+"year": "1997",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e04",
+"title": "Ikigai: The Japanese Secret to a Long and Happy Life",
+"author": "Hector Garcia and Francesc Miralles",
+"year": "2016",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e05",
+"title": "Mindset: The New Psychology of Success",
+"author": "Carol S. Dweck",
+"year": "2006",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e06",
+"title": "Deep Work",
+"author": "Cal Newport",
+"year": "2016",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e07",
+"title": "Essentialism: The Disciplined Pursuit of Less",
+"author": "Greg McKeown",
+"year": "2014",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e08",
+"title": "Daring Greatly",
+"author": "Brene Brown",
+"year": "2012",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e09",
+"title": "The Road Less Traveled",
+"author": "M. Scott Peck",
+"year": "1978",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e10",
+"title": "Rich Dad Poor Dad",
+"author": "Robert Kiyosaki",
+"year": "1997",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e11",
+"title": "The 4-Hour Workweek",
+"author": "Tim Ferriss",
+"year": "2007",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e12",
+"title": "How to Stop Worrying and Start Living",
+"author": "Dale Carnegie",
+"year": "1948",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e13",
+"title": "The Prince",
+"author": "Niccolo Machiavelli",
+"year": "1532",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e14",
+"title": "The Prophet",
+"author": "Kahlil Gibran",
+"year": "1923",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e15",
+"title": "The Alchemist",
+"author": "Paulo Coelho",
+"year": "1988",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "novel"
+},
+{
+"id": "e16",
+"title": "Who Moved My Cheese?",
+"author": "Spencer Johnson",
+"year": "1998",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e17",
+"title": "Tuesdays with Morrie",
+"author": "Mitch Albom",
+"year": "1997",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e18",
+"title": "The Last Lecture",
+"author": "Randy Pausch",
+"year": "2008",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e19",
+"title": "This Is Water (Kenyon College commencement speech)",
+"author": "David Foster Wallace",
+"year": "2005",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "speech"
+},
+{
+"id": "e20",
+"title": "Stanford commencement address (Stay Hungry, Stay Foolish)",
+"author": "Steve Jobs",
+"year": "2005",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "speech"
+},
+{
+"id": "e21",
+"title": "Desiderata",
+"author": "Max Ehrmann",
+"year": "1927",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "poem"
+},
+{
+"id": "e22",
+"title": "Ego Is the Enemy",
+"author": "Ryan Holiday",
+"year": "2016",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e23",
+"title": "Grit: The Power of Passion and Perseverance",
+"author": "Angela Duckworth",
+"year": "2016",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e24",
+"title": "The Happiness Hypothesis",
+"author": "Jonathan Haidt",
+"year": "2006",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book"
+},
+{
+"id": "e25",
+"title": "Thus Spoke Zarathustra",
+"author": "Friedrich Nietzsche",
+"year": "1883",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e26",
+"title": "The Myth of Sisyphus",
+"author": "Albert Camus",
+"year": "1942",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e27",
+"title": "Letters to a Young Poet",
+"author": "Rainer Maria Rilke",
+"year": "1929",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e28",
+"title": "Candide",
+"author": "Voltaire",
+"year": "1759",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e29",
+"title": "The Autobiography of Benjamin Franklin",
+"author": "Benjamin Franklin",
+"year": "1791",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e30",
+"title": "On the Shortness of Life",
+"author": "Seneca",
+"year": "c. 49",
+"period": "before 1500",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e31",
+"title": "Letter to Menoeceus",
+"author": "Epicurus",
+"year": "c. 300 BCE",
+"period": "before 1500",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e32",
+"title": "Book of Proverbs",
+"author": "attributed to Solomon",
+"year": "c. 700-300 BCE",
+"period": "before 1500",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e33",
+"title": "Ecclesiastes",
+"author": "attributed to Solomon",
+"year": "c. 450-200 BCE",
+"period": "before 1500",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e34",
+"title": "Sermon on the Mount (Gospel of Matthew 5-7)",
+"author": "Gospel of Matthew",
+"year": "c. 80-90",
+"period": "before 1500",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e35",
+"title": "Apology of Socrates",
+"author": "Plato",
+"year": "c. 399 BCE",
+"period": "before 1500",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e36",
+"title": "Siddhartha",
+"author": "Hermann Hesse",
+"year": "1922",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e37",
+"title": "The Little Prince",
+"author": "Antoine de Saint-Exupery",
+"year": "1943",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e38",
+"title": "A Confession",
+"author": "Leo Tolstoy",
+"year": "1882",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e39",
+"title": "The Path of Life",
+"author": "Leo Tolstoy",
+"year": "1910",
+"period": "1500 to 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e40",
+"title": "The Importance of Living",
+"author": "Lin Yutang",
+"year": "1937",
+"period": "1500 to 1945",
+"region": "East Asia",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e41",
+"title": "The Art of Happiness",
+"author": "Dalai Lama and Howard Cutler",
+"year": "1998",
+"period": "after 1945",
+"region": "East Asia",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e42",
+"title": "The Miracle of Mindfulness",
+"author": "Thich Nhat Hanh",
+"year": "1975",
+"period": "after 1945",
+"region": "East Asia",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e43",
+"title": "Jonathan Livingston Seagull",
+"author": "Richard Bach",
+"year": "1970",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e44",
+"title": "The Secret",
+"author": "Rhonda Byrne",
+"year": "2006",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e45",
+"title": "A New Earth",
+"author": "Eckhart Tolle",
+"year": "2005",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e46",
+"title": "The Power of Habit",
+"author": "Charles Duhigg",
+"year": "2012",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e47",
+"title": "Getting Things Done",
+"author": "David Allen",
+"year": "2001",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e48",
+"title": "Quiet: The Power of Introverts",
+"author": "Susan Cain",
+"year": "2012",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e49",
+"title": "The Monk Who Sold His Ferrari",
+"author": "Robin Sharma",
+"year": "1997",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e50",
+"title": "The 5 Love Languages",
+"author": "Gary Chapman",
+"year": "1992",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e51",
+"title": "Make Your Bed",
+"author": "William H. McRaven",
+"year": "2017",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e52",
+"title": "Can't Hurt Me",
+"author": "David Goggins",
+"year": "2018",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e53",
+"title": "The Happiness Project",
+"author": "Gretchen Rubin",
+"year": "2009",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e54",
+"title": "The Virtue of Selfishness",
+"author": "Ayn Rand",
+"year": "1964",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e55",
+"title": "Flow: The Psychology of Optimal Experience",
+"author": "Mihaly Csikszentmihalyi",
+"year": "1990",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e56",
+"title": "The Road to Character",
+"author": "David Brooks",
+"year": "2015",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e57",
+"title": "Eat Pray Love",
+"author": "Elizabeth Gilbert",
+"year": "2006",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e58",
+"title": "Courage: The Joy of Living Dangerously",
+"author": "Osho",
+"year": "1999",
+"period": "after 1945",
+"region": "South Asia",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e59",
+"title": "Wherever You Go, There You Are",
+"author": "Jon Kabat-Zinn",
+"year": "1994",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e60",
+"title": "The Little Book of Hygge",
+"author": "Meik Wiking",
+"year": "2016",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e61",
+"title": "Wings of Fire",
+"author": "A. P. J. Abdul Kalam",
+"year": "1999",
+"period": "after 1945",
+"region": "South Asia",
+"kind": "book",
+"batch": 2
+},
+{
+"id": "e62",
+"title": "Rework",
+"author": "Jason Fried and David Heinemeier Hansson",
+"year": "2010",
+"period": "after 1945",
+"region": "Western (Europe and the Americas)",
+"kind": "book",
+"batch": 2
+}
 ]

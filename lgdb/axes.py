@@ -175,28 +175,36 @@ def statements(work: Path) -> list[dict]:
 
 
 def code(q_by_rater: dict, work: Path) -> dict:
-    """Code the statements of axes K01..K12 into codes.jsonl, later axes into codes_more.jsonl."""
+    """Code every row on both statement sets (S201-S224 -> codes.jsonl, S225+ -> codes_more.jsonl).
+    Rows already coded in a file are kept; only new rows (e.g. added titles) are queued."""
     allst = statements(work)
-    if (work / "codes.jsonl").exists():
-        done = {c["sid"] for c in load_jsonl(work / "codes.jsonl")}
-        stmts, out = [s for s in allst if s["sid"] not in done], "codes_more.jsonl"
-    else:
-        stmts, out = allst, "codes.jsonl"
-    sids = {s["sid"] for s in stmts}
-    cells, missing = [], Counter()
-    for rater, q in q_by_rater.items():
-        for r in rows(work):
-            ans = q.call(st.coding_prompt(rater, r, stmts))
-            if ans is None:
-                missing[rater] += 1
-                continue
-            p = st.parse_codes(ans, {e["id"].lower() for e in r["entries"]}, sids)
-            for sid in sorted(sids):
-                cells.append({"rater": rater, "row": r["row"], "sid": sid,
-                              **p.get(sid, {"code": "N", "cond": False, "ev": "", "flag": "missing_line"})})
-    if not missing:
-        save_jsonl(work / out, cells)
-    return {"cells": len(cells), "missing": dict(missing), "file": out}
+    sets = [("codes.jsonl", [s for s in allst if int(s["sid"][1:]) <= 224]),
+            ("codes_more.jsonl", [s for s in allst if int(s["sid"][1:]) > 224])]
+    report = {}
+    for fname, stmts in sets:
+        if not stmts:
+            continue
+        path = work / fname
+        old = load_jsonl(path) if path.exists() else []
+        done = {(c["rater"], c["row"]) for c in old}
+        sids = {s["sid"] for s in stmts}
+        cells, missing = [], Counter()
+        for rater, q in q_by_rater.items():
+            for r in rows(work):
+                if (rater, r["row"]) in done:
+                    continue
+                ans = q.call(st.coding_prompt(rater, r, stmts))
+                if ans is None:
+                    missing[rater] += 1
+                    continue
+                p = st.parse_codes(ans, {e["id"].lower() for e in r["entries"]}, sids)
+                for sid in sorted(sids):
+                    cells.append({"rater": rater, "row": r["row"], "sid": sid,
+                                  **p.get(sid, {"code": "N", "cond": False, "ev": "", "flag": "missing_line"})})
+        if not missing and cells:
+            save_jsonl(path, old + cells)
+        report[fname] = {"new_cells": len(cells), "missing": dict(missing)}
+    return report
 
 
 SIGN = {"A": 1, "B": -1}
