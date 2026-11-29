@@ -50,3 +50,4 @@
 {"label": "mcode_r2_09", "agent": "a0caba02e7c4458c8", "model": "claude-opus-5-5", "context_tokens": 89859, "output_tokens": 8544, "total": 98403, "note": ""}
 {"label": "mcode_r1_01", "agent": "a0eda151becd5a744", "model": "claude-sonnet-5-5", "context_tokens": 90520, "output_tokens": 14144, "total": 104664, "note": ""}
 {"label": "xrecall2_02", "agent": "a6c09e0d727a93d31", "model": "claude-opus-5-5", "context_tokens": 62264, "output_tokens": 24905, "total": 87169, "note": ""}
+{"label": "xrecall2_01", "agent": "a1a6de57cc37a4182", "model": "claude-opus-5-5", "context_tokens": 62909, "output_tokens": 27766, "total": 90675, "note": ""}
